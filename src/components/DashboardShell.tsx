@@ -82,15 +82,15 @@ export function DashboardShell({
   }, [loaded, tab, reduced]);
   return (
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
-      <div className="min-h-screen bg-[#eef2f6] pb-16 font-['DM_Sans_Variable'] text-[#102238] [&_button]:cursor-pointer">
+      <div className="min-h-screen bg-[#090a0c] bg-[url(./grain.svg)] pb-16 font-['DM_Sans_Variable'] text-[#102238] [&_button]:cursor-pointer">
         <StickyHeader
           minimize={profile.reduce}
-          className="sticky top-0 z-30 border-b border-black/7 bg-white"
+          className="sticky top-0 z-30 border-b border-white/10 bg-[#090a0c] bg-[url(./grain.svg)]"
         >
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-4 sm:px-9 xl:flex-nowrap">
             <Link
               href="/"
-              className="flex items-center gap-2 text-2xl font-['DM_Sans_Variable'] font-extrabold tracking-[-1.2px]"
+              className="flex items-center gap-2 text-white text-2xl font-['DM_Sans_Variable'] font-extrabold tracking-[-1.2px]"
             >
               <BrandMark />
               Subtrack
@@ -111,7 +111,7 @@ export function DashboardShell({
                       "relative flex flex-col items-center gap-1.5 rounded-full px-1 py-2 text-[13px] font-semibold sm:flex-row sm:px-3 sm:text-base " +
                       (tab === i
                         ? "text-[#101414]"
-                        : "text-neutral-600 hover:text-[#07574e]")
+                        : "text-neutral-300 hover:text-white")
                     }
                   >
                     {tab === i && (
@@ -130,7 +130,7 @@ export function DashboardShell({
               <AccountMenu name={profile.name} email={initial.email} />
               <button
                 aria-label="Workspace settings"
-                className="rounded-full p-2 hover:bg-[#e4f5f0]"
+                className="rounded-full p-2 text-white hover:bg-white/10"
                 onClick={() => toggle(true)}
               >
                 <Settings2 size={19} />
@@ -142,9 +142,9 @@ export function DashboardShell({
           <div className="flex items-center justify-between gap-2">
             <h1
               aria-label={loaded ? tabs[tab] : "Welcome"}
-              className="text-2xl font-bold tracking-[-1px] sm:text-[34px]"
+              className="text-2xl font-bold text-white tracking-[-1px] sm:text-[34px]"
             >
-              <span className="mb-2 block text-sm font-semibold tracking-normal text-[#016e61]">
+              <span className="mb-2 block text-sm font-semibold tracking-normal text-[#93dfca]">
                 <span className="block max-w-[50vw] truncate">
                   {profile.name}
                 </span>
@@ -154,7 +154,7 @@ export function DashboardShell({
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => open(null)}
-              className="flex items-center gap-1 rounded-xl bg-[#00695c] px-2 sm:px-4 py-3 text-base font-semibold text-white hover:bg-[#092d29]"
+              className="flex items-center gap-1 rounded-xl bg-[#97efd3] px-2 sm:px-4 py-3 text-base font-semibold text-[#092d29] hover:bg-[#bcf6e4]"
             >
               <Plus size={18} />
               <span>
