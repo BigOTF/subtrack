@@ -59,3 +59,29 @@ test("first bill keeps a draft after a failed save without a banner", async ({
   await page.getByText("Save subscription").click();
   await expect(page.getByText("Monthly spend")).toBeVisible();
 });
+
+test("renewal emails require opt-in and remember lead time", async ({
+  page,
+}) => {
+  await page.goto("/dashboard");
+  const settings = page.getByLabel("Workspace settings", { exact: true });
+  await settings.click();
+  const toggle = page.getByRole("switch", { name: "Renewal emails" });
+  await expect(toggle).not.toBeChecked();
+  await toggle.click();
+  await page.getByText("7 days before").click();
+  await page.getByText("Save settings").click();
+  await expect(page.locator("dialog")).toHaveCount(0);
+  await page.reload();
+  await settings.click();
+  await expect(page.getByText("7 days before")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await toggle.click();
+  await page.getByText("Save settings").click();
+  await expect(page.locator("dialog")).toHaveCount(0);
+  await page.reload();
+  await settings.click();
+  await expect(toggle).not.toBeChecked();
+});

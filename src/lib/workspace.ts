@@ -10,6 +10,22 @@ const workspace = z.object({
     budget: z.number().nonnegative().max(99999999),
     currency: currency.optional(),
     reduce: z.boolean().optional(),
+    reminder: z
+      .object({
+        days: z.union([z.literal(1), z.literal(3), z.literal(7)]),
+        zone: z
+          .string()
+          .max(80)
+          .refine((zone) => {
+            try {
+              new Intl.DateTimeFormat("en", { timeZone: zone });
+              return true;
+            } catch {
+              return false;
+            }
+          }),
+      })
+      .optional(),
     rates: z
       .partialRecord(
         currency,
@@ -63,6 +79,13 @@ export async function loadWorkspace() {
     ...data,
     owner: user.id,
     email: user.email,
+    reminderStatus: !user.emailVerified
+      ? "Verify your account email to receive reminders."
+      : process.env.RESEND_API_KEY &&
+          process.env.REMINDER_FROM &&
+          process.env.CRON_SECRET
+        ? ""
+        : "Email delivery is not configured yet.",
     version: Number(row?.version ?? 0),
     profile: {
       ...data.profile,

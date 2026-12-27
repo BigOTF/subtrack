@@ -227,3 +227,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Savings preview** Compare [dark](docs/savings-1440.png) and [light](docs/light-1440.png) backgrounds. The ring shows the percentage of monthly spending saved. TypeScript and seven targeted browser tests passed.
 
 **Live verification** Run node src/tests/neon-live.mjs with the configured server environment. It checks anonymous Auth, table access, temporary records, owner filtering and version conflicts. All passed. This does not verify inbox delivery or authenticated sessions for two actual users.
+
+**Email preferences** Open workspace settings and enable Renewal emails after verifying your address and configuring delivery. Pick 1, 3 or 7 days. The saved device time zone sets the calendar date. Disable the switch and save to opt out.

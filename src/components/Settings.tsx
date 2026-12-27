@@ -1,3 +1,4 @@
+import { ReminderFields } from "./ReminderFields";
 import { type Currency } from "@/types/subscription";
 
 import { ActionSpinner, ActionMessage } from "./ActionFeedback";
@@ -12,8 +13,11 @@ export type Profile = {
   name: string;
   budget: number;
   reduce?: boolean;
+  reminder?: { days: 1 | 3 | 7; zone: string };
 };
 export function Settings({
+  email,
+  reminderStatus,
   profile,
   save,
   busy = false,
@@ -21,6 +25,8 @@ export function Settings({
   close,
   reset,
 }: {
+  email: string;
+  reminderStatus: string;
   profile: Profile;
   save: (p: Profile) => void;
   busy?: boolean;
@@ -32,6 +38,7 @@ export function Settings({
   const [currency, change] = useState(original);
 
   const [reduce, set] = useState(!!profile.reduce);
+  const [reminder, update] = useState(profile.reminder);
   const [confirm, ask] = useState(false);
   return (
     <Modal busy={busy} label="Workspace settings" close={close}>
@@ -45,6 +52,7 @@ export function Settings({
             name: profile.name,
             budget: Number(data.get("budget")),
             reduce,
+            reminder,
           });
         }}
       >
@@ -64,6 +72,12 @@ export function Settings({
           Foreign bills use published CBN exchange rates automatically. Your
           original prices stay unchanged.
         </p>
+        <ReminderFields
+          email={email}
+          status={reminderStatus}
+          value={reminder}
+          change={update}
+        />
         <button
           role="switch"
           type="button"

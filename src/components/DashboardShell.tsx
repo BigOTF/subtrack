@@ -212,6 +212,8 @@ export function DashboardShell({
         </main>
         {settings && (
           <Settings
+            reminderStatus={initial.reminderStatus}
+            email={initial.email}
             profile={profile}
             close={() => {
               if (!busy) {
