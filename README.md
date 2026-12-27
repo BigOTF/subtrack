@@ -18,7 +18,7 @@ The portfolio goal is a two-minute demo. A visitor should be able to see what th
 | `1097abd` | Overview, Subscriptions, Renewals and Savings views | `src/app/page.tsx`, `src/components/Breakdown.tsx` |
 | `0fc5f07` | Scroll progress, back-to-top control and three billing tests | `src/components/ScrollProgress.tsx`, `src/tests` |
 
-The current app opens directly on Overview at `/`. All four views share one URL. Renewals shows the next charge per active plan. The category chart shows current monthly equivalents. Full browser testing is still pending.
+The landing page at `/` opens the demo or personal workspace. The dashboard views have separate URLs. Renewals shows the next charge per active plan. The category chart shows current monthly equivalents. Run npm run e2e for the Edge regression suite. Cross-browser and physical-device testing remain pending.
 
 ### Proposed frontend milestones
 
@@ -34,7 +34,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 
 - [x] **4. Build the landing page at `/`.** Show a real dashboard preview, a short explanation of upcoming charges and a working savings example. Reuse the landscape, typography and palette. “Explore demo” should open a populated dashboard in one click.
 - [x] **5. Build onboarding at `/onboarding`.** Let visitors start with an empty workspace, set a monthly budget and add their first service. Keep demo data separate from personal entries. Verify switching to the demo and back preserves both workspaces.
-- [ ] **6. Add settings.** Replace the sample profile with an editable display name, budget and reduced-motion preference. Persist changes locally. Confirm that resetting the demo leaves personal entries untouched.
+- [x] **6. Add settings.** Replace the sample profile with an editable display name, budget and reduced-motion preference. Persist changes locally. Confirm that resetting the demo leaves personal entries untouched.
 
 #### C. Add the features that make the demo worth presenting
 
@@ -83,13 +83,15 @@ Tailwind runs through PostCSS. globals.css only imports Tailwind. Use GSAP for e
 
 ## 4. Run the dashboard demo
 
-1. Open Overview. Compare monthly spend with the annual estimate and category chart. The three largest groups appear separately.
+1. Choose Explore demo to open Overview. Compare monthly spend with the annual estimate and category chart. The three largest groups appear separately.
 2. Choose Add subscription, enter a name, category and price, choose Monthly or Yearly, set the billing date and save.
 3. Refresh, open Subscriptions and search by name or category. Click a row to edit, pause or delete. Save after toggling pause.
 4. Open Renewals to see the next occurrence of each active plan in date order.
 5. Open Savings and check several plans. Monthly and yearly projections update without editing your subscriptions.
 
-The workspace and profile are illustrative. Prices are in USD. Tracking a change does not modify any actual service or send notifications. Navigation uses local state. The GSAP entrance and Motion interactions respect reduced motion.
+Demo entries are illustrative. Profile and budget settings are local to each workspace. Prices are in USD. Tracking a change does not modify any actual service or send notifications. Navigation uses Next.js routes. The GSAP entrance and Motion interactions respect reduced motion.
+
+Open Workspace settings using the sliders icon beside the workspace link. The budget is a monthly target. Reset demo replaces all demo subscriptions including legacy edits, leaving personal entries intact.
 
 ## 5. Verification
 
@@ -117,3 +119,5 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 **4.3** /onboarding collects a display name and monthly limit. Verified an initial subscription is saved in local storage.
 
 **4.4** Choose Personal workspace to launch onboarding. Returning users go directly to their plans. Switching to demo and back and refreshing preserved the personal service. Existing subtrack.v1 entries stay under demo.
+
+**4.5** Verified personal settings survive reload and a confirmed demo reset. All nine Edge regression tests, three billing tests and the production build passed.

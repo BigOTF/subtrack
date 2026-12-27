@@ -1,4 +1,8 @@
 "use client";
+import { Settings, type Profile } from "@/components/Settings";
+import { Settings2 } from "lucide-react";
+import { demo } from "@/constants/demo";
+import { money } from "@/utils/billing";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DashboardContext } from "@/hooks/useDashboard";
@@ -29,9 +33,24 @@ const paths = [
 ];
 export default function Layout({ children }: { children: React.ReactNode }) {
   const tab = paths.indexOf(usePathname());
-  const { plans, save, warning,space } = usePlans();
+  const { plans, save, warning, space } = usePlans();
   const [edit, open] = useState<Plan | null>();
-  const reduced = useReducedMotion();
+  const [settings, toggle] = useState(false);
+  const [profile, setProfile] = useState<Profile>({
+    name: "Demo",
+    budget: 200,
+  });
+  const [error, warn] = useState(false);
+  const key = space === "demo" ? "subtrack.demo.profile" : "subtrack.profile";
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) setProfile(JSON.parse(raw));
+    } catch {
+      warn(true);
+    }
+  }, [key]);
+  const reduced = useReducedMotion() || profile.reduce;
   const loaded = !!plans;
   useEffect(() => {
     if (!loaded || reduced) return;
@@ -53,9 +72,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </main>
     );
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
       <div className="min-h-screen bg-[#f6f8f7] pb-16 font-['DM_Sans_Variable'] text-[#152925] [&_button]:cursor-pointer">
-        <ScrollProgress />
+        <ScrollProgress minimize={profile.reduce} />
         <header className="border-b border-black/7 bg-white">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-9 lg:flex-nowrap">
             <Link
@@ -96,13 +115,39 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 );
               })}
             </nav>
-            <a className="flex items-center gap-2 rounded-full bg-teal-50 px-3 py-2 text-xs font-bold text-teal-900" href={space==="demo"?"/dashboard?workspace=personal":"/dashboard?workspace=demo"}>{space==="demo"?"Personal workspace":"Explore demo"} <Layers size={15}/></a>
+            <div className="flex items-center gap-1">
+              <a
+                className="flex items-center gap-2 rounded-full bg-teal-50 px-3 py-2 text-xs font-bold text-teal-900"
+                href={
+                  space === "demo"
+                    ? "/dashboard?workspace=personal"
+                    : "/dashboard?workspace=demo"
+                }
+              >
+                {space === "demo" ? "Personal workspace" : "Explore demo"}
+              </a>
+              <button
+                aria-label="Workspace settings"
+                className="rounded-full p-2 hover:bg-teal-50"
+                onClick={() => toggle(true)}
+              >
+                <Settings2 size={19} />
+              </button>
+            </div>
           </div>
         </header>
         <main className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-9 sm:pt-10">
           <div className="flex items-center justify-between gap-2">
-            <h1 aria-label={tabs[tab]} className="text-xl font-bold tracking-[-1px] sm:text-[34px]">
-              <span className="mb-2 block text-xs font-semibold tracking-normal text-teal-700">{space==="demo"?"Demo workspace":"Personal workspace"}</span>{tabs[tab]}
+            <h1
+              aria-label={tabs[tab]}
+              className="text-xl font-bold tracking-[-1px] sm:text-[34px]"
+            >
+              <span className="mb-2 block text-xs font-semibold tracking-normal text-teal-700">
+                <span className="block max-w-[40vw] truncate">
+                  {profile.name} ? {money(profile.budget)} budget
+                </span>
+              </span>
+              {tabs[tab]}
             </h1>
             <motion.button
               whileTap={{ scale: 0.96 }}
@@ -115,13 +160,36 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </span>
             </motion.button>
           </div>
-          {warning && (
+          {(warning || error) && (
             <p>Storage unavailable. Changes may be lost after refresh.</p>
           )}
           <DashboardContext.Provider value={{ plans, open }}>
             {children}
           </DashboardContext.Provider>
         </main>
+        {settings && (
+          <Settings
+            profile={profile}
+            close={() => toggle(false)}
+            save={(value) => {
+              setProfile(value);
+              try {
+                localStorage.setItem(key, JSON.stringify(value));
+              } catch {
+                warn(true);
+              }
+              toggle(false);
+            }}
+            reset={
+              space === "demo"
+                ? () => {
+                    save(demo(new Date()));
+                    toggle(false);
+                  }
+                : undefined
+            }
+          />
+        )}
         {edit !== undefined && (
           <Editor
             plan={edit ?? undefined}

@@ -65,7 +65,8 @@ export function Editor({
               onChange={(e) => setService(e.target.value)}
               required
               pattern=".*\S.*"
-              aria-label="Service" name="name"
+              aria-label="Service"
+              name="name"
               maxLength={40}
               defaultValue={plan?.name}
             />

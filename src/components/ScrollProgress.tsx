@@ -1,11 +1,11 @@
-﻿import { motion, useScroll, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { useState } from "react";
 import { useMotionValueEvent } from "framer-motion";
-export function ScrollProgress() {
+export function ScrollProgress({ minimize = false }: { minimize?: boolean }) {
   const { scrollY, scrollYProgress } = useScroll();
   const [show, set] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion() || minimize;
   useMotionValueEvent(scrollY, "change", (value) => set(value > 240));
   return (
     <>
