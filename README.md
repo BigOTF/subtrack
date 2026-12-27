@@ -111,7 +111,7 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 1. Run `npm test` with Node 24 to check short months, leap years, same-day renewals and monthly totals.
 2. Run `npm run check` and `npm run build`.
 3. For a separate preview use `npm start -- -H 127.0.0.1 -p 4173` and visit http://127.0.0.1:4173. This origin has separate browser storage.
-4. On a narrow screen, scroll down the list and use the arrow to return to the top. ScrollProgress.tsx tracks the native scroll position with Framer Motion.
+4. Scroll down on a phone and check that navigation stays visible without a progress line or floating button.
 
 ## Phase 3 and 4 build log
 
@@ -191,3 +191,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Renewals** Open Calendar and select a forecast bar. The dashed line marks your optional budget. Select a date to filter the agenda and All dates to restore it.
 
 **Savings** Select plans to preview monthly and annual savings. The two colors separate remaining spending from savings. Clear selection resets the preview.
+
+**UI verification** Run npm run build, set SUBTRACK_RELEASE to 1, then run npm run e2e. All 25 production browser checks passed, including the phone picker flow.

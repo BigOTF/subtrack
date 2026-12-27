@@ -1,5 +1,3 @@
-import Image from "next/image";
-import icon from "@/app/icon.svg";
 import {
   motion,
   useScroll,
@@ -7,7 +5,28 @@ import {
   useReducedMotion,
 } from "framer-motion";
 export function BrandMark() {
-  return <Image alt="" src={icon} width={36} height={36} unoptimized />;
+  return (
+    <svg
+      aria-hidden
+      className="size-9 shrink-0"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 40 40"
+    >
+      <rect width="40" height="40" rx="12" fill="#063f38" />
+      <path
+        d="M30 10H17a7 7 0 0 0 0 14h6"
+        fill="none"
+        stroke="#7de9cb"
+        strokeWidth="5"
+      />
+      <path
+        d="M10 30h13a7 7 0 0 0 0-14h-6"
+        fill="none"
+        stroke="white"
+        strokeWidth="5"
+      />
+    </svg>
+  );
 }
 export function StickyHeader({
   children,

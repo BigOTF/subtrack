@@ -1,5 +1,5 @@
+"use client";
 import { SavingsPanel } from "./SavingsPanel";
-("use client");
 import { useExchange } from "@/hooks/useExchange";
 import { useState } from "react";
 import { motion } from "framer-motion";

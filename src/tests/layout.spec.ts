@@ -66,3 +66,16 @@ test("scrollable modals dismiss on backdrop and discard drafts", async ({
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByText("Draft")).toHaveCount(0);
 });
+
+test("select a category and billing date on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 630 });
+  await page.goto("/dashboard");
+  await page.getByRole("button", { name: "Add subscription" }).click();
+  await page.getByLabel("Category", { exact: true }).click();
+  await page.getByRole("option", { name: "Music" }).click();
+  await expect(page.locator("input[name=category]")).toHaveValue("Music");
+  await page.getByLabel("Billing date", { exact: true }).click();
+  await page.getByLabel("Next month").click();
+  await page.getByRole("button", { name: /^\d{4}-\d{2}-14$/ }).click();
+  await expect(page.locator("input[name=date]")).toHaveValue(/-14$/);
+});
