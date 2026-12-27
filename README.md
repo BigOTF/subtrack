@@ -47,7 +47,7 @@ Use Tailwind utilities for styling, GSAP for coordinated entrances and Framer Mo
 
 #### D. Prepare the portfolio release
 
-- [ ] **11. Rehearse the demo.** Start at the landing page, open the demo, find the next charge, simulate removing two plans and show the annual savings. Confirm the walkthrough works without an account on desktop and mobile.
+- [x] **11. Rehearse the demo.** Start at the landing page, open the demo, find the next charge, simulate removing two plans and show the annual savings. Confirm the walkthrough works without an account on desktop and mobile.
 - [ ] **12. Package the project.** Capture desktop and mobile screenshots, document the billing edge cases and run the full verification checklist. After deployment is approved, add the live URL and test direct links in a fresh browser.
 
 ### Optional follow-up after the frontend release
@@ -156,3 +156,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Auth verification** TypeScript and the local fallback test passed. Live login requires the branch settings above.
 
 5. With DATABASE_URL set, open the account workspace from /account. The first visit creates subtrack_workspaces if missing, so use a role allowed to create that table. Import local plans optionally before the first save. Use Save to account after edits and before leaving. This is explicit persistence, without automatic sync. Each save checks the current owner and version. Signed-out access and local fallback tests passed. Verify save, reload, conflicting tabs and two distinct users against a configured Neon branch before release.
+
+**6.1** Tested 390 and 1440 pixel widths. Open Explore demo, find Spotify in Renewals, select Spotify and Netflix in Savings, then return to Overview. Projected annual savings are 359.76 USD. Original spend remains 145.95 USD.
