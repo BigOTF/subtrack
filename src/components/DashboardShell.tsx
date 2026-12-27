@@ -2,7 +2,8 @@
 import { BrandMark, StickyHeader } from "@/components/BrandMark";
 import { storeWorkspace, type loadWorkspace } from "@/lib/workspace";
 import { Settings, type Profile } from "@/components/Settings";
-import { UserRound, Settings2 } from "lucide-react";
+import { AccountMenu } from "./AccountMenu";
+import { Settings2 } from "lucide-react";
 import { money } from "@/utils/billing";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -66,7 +67,7 @@ export function DashboardShell({
     }
   }
   const reduced = useReducedMotion() || profile.reduce;
-  const loaded = workspace.version > 0;
+  const loaded = workspace.plans.length > 0 || initial.version > 0;
   useEffect(() => {
     if (!loaded || reduced) return;
     const ctx = gsap.context(() => {
@@ -82,10 +83,10 @@ export function DashboardShell({
   }, [loaded, tab, reduced]);
   return (
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
-      <div className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] pb-16 font-['Segoe_UI',Arial,sans-serif] text-[#17191a] [&_button]:cursor-pointer">
+      <div className="min-h-screen bg-[#eef2f6] pb-16 font-['DM_Sans_Variable'] text-[#102238] [&_button]:cursor-pointer">
         <StickyHeader
           minimize={profile.reduce}
-          className="sticky top-0 z-30 border-b border-black/7 bg-white bg-[url(./grain.svg)]"
+          className="sticky top-0 z-30 border-b border-black/7 bg-white"
         >
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-4 sm:px-9 xl:flex-nowrap">
             <Link
@@ -117,7 +118,7 @@ export function DashboardShell({
                     {tab === i && (
                       <motion.span
                         layoutId="nav"
-                        className="absolute inset-0 rounded-2xl bg-[#d4f2eb] bg-[url(./grain.svg)] sm:rounded-full"
+                        className="absolute inset-0 rounded-2xl bg-[#daf4eb] sm:rounded-full"
                       />
                     )}
                     <Icon className="relative" size={17} />
@@ -127,13 +128,7 @@ export function DashboardShell({
               })}
             </nav>
             <div className="flex items-center gap-1">
-              <a
-                className="p-1 [[data-accounts=disabled]_&]:hidden"
-                href="/account"
-                aria-label="Account"
-              >
-                <UserRound size={20} />
-              </a>
+              <AccountMenu name={profile.name} email={initial.email} />
               <button
                 aria-label="Workspace settings"
                 className="rounded-full p-2 hover:bg-[#e4f5f0]"
@@ -147,7 +142,7 @@ export function DashboardShell({
         <main className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-9 sm:pt-10">
           <div className="flex items-center justify-between gap-2">
             <h1
-              aria-label={tabs[tab]}
+              aria-label={loaded ? tabs[tab] : "Welcome"}
               className="text-xl font-bold tracking-[-1px] sm:text-[34px]"
             >
               <span className="mb-2 block text-sm font-semibold tracking-normal text-[#016e61]">
@@ -163,7 +158,7 @@ export function DashboardShell({
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => open(null)}
-              className="flex items-center gap-1 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] px-2 sm:px-4 py-3 text-base font-semibold text-white hover:bg-[#092d29]"
+              className="flex items-center gap-1 rounded-xl bg-[#00695c] px-2 sm:px-4 py-3 text-base font-semibold text-white hover:bg-[#092d29]"
             >
               <Plus size={18} />
               <span>

@@ -49,19 +49,25 @@ export async function loadWorkspace() {
   await sql`CREATE TABLE IF NOT EXISTS subtrack_workspaces (owner_id text primary key, version integer not null, content jsonb not null)`;
   const [row] =
     await sql`SELECT version,content FROM subtrack_workspaces WHERE owner_id=${user.id}`;
-  return {
-    owner: user.id,
-    version: Number(row?.version ?? 0),
-    ...workspace.parse(
-      row?.content ?? {
-        profile: {
-          name: user.name?.slice(0, 32) || "Personal",
-          budget: 0,
-          currency: "NGN",
-        },
-        plans: [],
+  const data = workspace.parse(
+    row?.content ?? {
+      profile: {
+        name: user.name?.slice(0, 32) || "Personal",
+        budget: 0,
+        currency: "NGN",
       },
-    ),
+      plans: [],
+    },
+  );
+  return {
+    ...data,
+    owner: user.id,
+    email: user.email,
+    version: Number(row?.version ?? 0),
+    profile: {
+      ...data.profile,
+      name: user.name?.slice(0, 32) || data.profile.name,
+    },
   };
 }
 export async function storeWorkspace(

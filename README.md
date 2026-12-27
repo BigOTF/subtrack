@@ -199,3 +199,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Renewal calendar** Open Calendar to start in the next payment month. The highlighted next payment jumps to its date. The six bars scale to the largest scheduled amount. The production build and four targeted browser tests passed.
 
 **Account-first onboarding** All dashboard URLs require authentication. Explore demo opens a sample preview. New workspaces start with the editor, and failed saves retain the draft.
+
+**Account menu** Select the avatar to edit the Neon display name, change the password using the current password, or sign out. Budget and currency remain in workspace settings.

@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { redirect } from "next/navigation";
 import { getAuth } from "@/lib/auth";
 import { loadWorkspace } from "@/lib/workspace";
@@ -14,8 +15,8 @@ export default async function Layout({
     return (
       <main className="mx-auto max-w-xl p-10">
         Unable to load subscriptions.{" "}
-        <a href="/account" className="underline">
-          Check account
+        <a href="/dashboard" className="underline">
+          Retry
         </a>
       </main>
     );

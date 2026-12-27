@@ -41,7 +41,7 @@ export function Settings({
           const data = new FormData(e.currentTarget);
           save({
             currency,
-            name: String(data.get("name")).trim(),
+            name: profile.name,
             budget: Number(data.get("budget")),
             reduce,
           });

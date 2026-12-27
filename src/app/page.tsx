@@ -1,4 +1,5 @@
 "use client";
+import { LandingAccount } from "@/components/AccountMenu";
 import { BrandMark, StickyHeader } from "@/components/BrandMark";
 import { WorkspaceGuide } from "@/components/WorkspaceGuide";
 import Link from "next/link";
@@ -34,12 +35,7 @@ export default function Landing() {
             Subtrack
           </div>
           <div className="flex items-center gap-4">
-            <Link
-              href="/account"
-              className="text-sm font-semibold text-teal-900 [[data-accounts=disabled]_&]:hidden"
-            >
-              Account
-            </Link>
+            <LandingAccount />
             <Link
               href="/dashboard"
               className="flex items-center gap-2 text-sm font-bold"
