@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, CalendarDays, List } from "lucide-react";
 import { motion } from "framer-motion";
 import { useDashboard } from "@/hooks/useDashboard";
 import {
+  renewal,
   cashFlow,
   convertPlans,
   chargesInMonth,
@@ -48,7 +49,12 @@ export function RenewalCalendar({
   complete: boolean;
 }) {
   const { plans, open, budget = 200, currency = "USD" } = useDashboard();
-  const [selected, select] = useState(() => new Date());
+  const today = new Date();
+  const next = plans
+    .filter((p) => !p.paused)
+    .map((plan) => ({ plan, date: renewal(plan, today) }))
+    .sort((a, b) => +a.date - +b.date)[0];
+  const [selected, select] = useState(() => next?.date ?? today);
   const y = selected.getFullYear(),
     m = selected.getMonth();
   const start = new Date(y, m, 1);
@@ -68,63 +74,181 @@ export function RenewalCalendar({
     const month = new Date(y, m + i, 1);
     return { month, amount: cashFlow(included, month).scheduled };
   });
-  const peak = Math.max(0.01, budget, ...forecast.map((f) => f.amount));
+  const peak = Math.max(0.01, ...forecast.map((f) => f.amount));
+  const monthName = start.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
+  const card =
+    "min-w-0 rounded-3xl border border-teal-950/10 bg-white bg-[url(./grain.svg)] p-5 sm:p-6";
   return (
-    <section className="rounded-3xl border border-black/10 bg-white bg-[url(./grain.svg)] p-4 sm:p-7">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-semibold">
-          {start.toLocaleDateString("en-US", {
-            month: "long",
-            year: "numeric",
+    <section className="grid items-start gap-5 lg:grid-cols-[minmax(340px,0.85fr)_1.45fr]">
+      <div className={card}>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-xl font-bold tracking-tight">{monthName}</h2>
+          <div className="flex items-center text-teal-900 [&_button]:rounded-full [&_button]:p-1.5 [&_button:hover]:bg-teal-50">
+            <button aria-label="Previous month" onClick={() => move(-1)}>
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              className="text-sm font-semibold"
+              onClick={() => {
+                select(today);
+                filter(true);
+              }}
+            >
+              Today
+            </button>
+            <button aria-label="Next month" onClick={() => move(1)}>
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        </div>
+        <motion.div
+          key={monthName}
+          initial={{ opacity: 0.5 }}
+          animate={{ opacity: 1 }}
+          className="mt-5 grid grid-cols-7 gap-y-1 text-center text-sm"
+        >
+          {"Mo Tu We Th Fr Sa Su".split(" ").map((d) => (
+            <span className="mb-2 text-neutral-500" key={d}>
+              {d}
+            </span>
+          ))}
+          {Array.from({ length: days }, (_, i) => {
+            const date = new Date(y, m, i + 1),
+              items = bills.filter((b) => b.day === i + 1);
+            const current = filtered && i + 1 === selected.getDate();
+            return (
+              <motion.button
+                key={i}
+                style={{
+                  gridColumnStart: i
+                    ? undefined
+                    : ((start.getDay() + 6) % 7) + 1,
+                }}
+                aria-label={dayKey(date) + ", " + items.length + " scheduled"}
+                aria-pressed={current}
+                whileTap={{ scale: 0.92 }}
+                onClick={() => {
+                  select(date);
+                  filter(!current);
+                }}
+                className={
+                  "relative mx-auto grid size-9 place-items-center rounded-full sm:size-10 " +
+                  (current
+                    ? "bg-teal-900 text-white"
+                    : items.length
+                      ? "bg-teal-100 font-bold text-teal-950"
+                      : "hover:bg-neutral-100") +
+                  (dayKey(date) === dayKey(today)
+                    ? " ring-1 ring-inset ring-teal-600"
+                    : "")
+                }
+              >
+                {i + 1}
+                {items.length > 0 && (
+                  <span className="absolute bottom-1 size-1 rounded-full bg-current" />
+                )}
+              </motion.button>
+            );
           })}
-        </h2>
-        <div className="flex items-center gap-2 [&_button]:rounded-lg [&_button]:border [&_button]:border-black/10 [&_button]:p-2">
-          <button aria-label="Previous month" onClick={() => move(-1)}>
-            <ChevronLeft />
-          </button>
+        </motion.div>
+        <div className="mt-4 flex items-center justify-between border-t border-black/10 pt-4 text-sm">
+          <span className="flex items-center gap-2">
+            <span className="size-3 rounded-full bg-teal-200" />
+            Payment due
+          </span>
           <button
-            onClick={() => {
-              filter(true);
-              select(new Date());
-            }}
+            className="font-semibold text-teal-800 disabled:text-neutral-500"
+            disabled={!filtered}
+            onClick={() => filter(false)}
           >
-            Today
-          </button>
-          <button aria-label="Next month" onClick={() => move(1)}>
-            <ChevronRight />
+            All dates
           </button>
         </div>
       </div>
-      {complete && (
-        <section className="mb-7 grid items-center gap-6 rounded-2xl bg-[#e4f5ef] bg-[url(./grain.svg)] p-5 text-teal-950 md:grid-cols-[1fr_1.6fr]">
-          <div>
-            <h3 className="font-semibold">Projected cash flow</h3>
-            <p className="mt-2 text-3xl font-bold tracking-tight">
-              {money(scheduled, currency)}
-            </p>
-            <p className="mb-4 text-sm">Scheduled this month</p>
-            <p className="text-sm">
-              Monthly average &middot; {money(average, currency)}
-            </p>
-            {budget > 0 && (
-              <p className="mt-1 text-sm font-semibold">
-                {money(Math.abs(budget - scheduled), currency)}{" "}
-                {scheduled > budget ? "over" : "under"} budget
-              </p>
+      <div className="grid min-w-0 gap-5">
+        {next && (
+          <button
+            className="flex flex-wrap items-center gap-4 rounded-3xl bg-[#c9efe2] bg-[url(./grain.svg)] p-5 text-left text-teal-950 hover:bg-[#baebda] sm:p-6"
+            onClick={() => {
+              select(next.date);
+              filter(true);
+            }}
+          >
+            <Brand name={next.plan.name} />
+            <span className="min-w-0">
+              <span className="text-sm font-medium">
+                Next payment &middot;{" "}
+                {next.date.toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </span>
+              <b className="block truncate text-xl">{next.plan.name}</b>
+            </span>
+            <b className="ml-auto text-2xl tracking-tight">
+              {money(next.plan.price, next.plan.currency)}
+            </b>
+            <ChevronRight size={18} />
+          </button>
+        )}
+        <aside className={card}>
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
+            <h3 className="text-xl font-bold tracking-tight">
+              {filtered
+                ? selected.toLocaleDateString("en-GB", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "short",
+                  })
+                : "Payments in " +
+                  start.toLocaleDateString("en-US", { month: "long" })}
+            </h3>
+            {complete && !filtered && (
+              <b className="text-teal-800">{money(scheduled, currency)}</b>
             )}
           </div>
-          <div>
-            <div className="relative grid h-32 grid-cols-6 gap-2 border-b border-teal-900/20">
-              {budget > 0 && (
-                <div
-                  style={{ bottom: (100 * budget) / peak + "%" }}
-                  className="pointer-events-none absolute inset-x-0 z-10 border-t border-dashed border-teal-950/60"
+          {!due.length && (
+            <p className="text-neutral-600">
+              No payments scheduled {filtered ? "on this date" : "this month"}.
+              {filtered && (
+                <button
+                  className="ml-2 font-semibold text-teal-800"
+                  onClick={() => filter(false)}
                 >
-                  <span className="absolute right-0 bottom-0 text-xs">
-                    Budget
-                  </span>
-                </div>
+                  View month
+                </button>
               )}
+            </p>
+          )}
+          {due.map(({ plan, day }) => (
+            <button
+              key={plan.id}
+              onClick={() => open(plan)}
+              className="flex w-full flex-wrap items-center gap-3 border-t border-black/10 py-3 text-left last:pb-0 hover:text-teal-800"
+            >
+              <span className="w-6 text-center font-semibold tabular-nums text-neutral-500">
+                {day}
+              </span>
+              <Brand name={plan.name} />
+              <span className="min-w-0 flex-1 truncate font-semibold">
+                {plan.name}
+                <span className="block text-sm font-normal text-neutral-500">
+                  {plan.annual ? "Yearly" : "Monthly"}
+                </span>
+              </span>
+              <b className="tabular-nums">{money(plan.price, plan.currency)}</b>
+              <ChevronRight size={16} />
+            </button>
+          ))}
+        </aside>
+        {complete && (
+          <section className={card}>
+            <h3 className="font-bold">Projected cash flow</h3>
+            <div className="mt-4 grid grid-cols-6 gap-1 sm:gap-3">
               {forecast.map(({ month, amount }, i) => {
                 const name = month.toLocaleDateString("en-US", {
                   month: "short",
@@ -132,127 +256,39 @@ export function RenewalCalendar({
                 return (
                   <button
                     key={i}
+                    title={money(amount, currency)}
                     aria-label={name + " " + money(amount, currency)}
                     onClick={() => move(i)}
-                    className="group relative flex items-end justify-center rounded-lg hover:bg-white/50"
+                    className="group flex min-w-0 flex-col items-center gap-1 text-xs"
                   >
-                    <motion.span
-                      animate={{ height: (100 * amount) / peak + "%" }}
-                      className={
-                        "w-3/5 max-w-14 rounded-t-lg " +
-                        (i ? "bg-teal-500/50" : "bg-teal-900")
-                      }
-                    />
-                    <span className="absolute top-full mt-2 text-sm font-medium">
-                      {name}
+                    <span className="text-neutral-600">
+                      {amount.toLocaleString("en-US", {
+                        notation: "compact",
+                        maximumFractionDigits: 1,
+                      })}
                     </span>
-                    <span
-                      className={
-                        "absolute top-0 z-20 hidden rounded-lg bg-teal-950 p-2 text-xs text-white group-hover:block group-focus-visible:block " +
-                        (i < 3 ? "left-0" : "right-0")
-                      }
-                    >
-                      {money(amount, currency)}
+                    <span className="flex h-14 w-full items-end">
+                      <motion.span
+                        animate={{ height: (100 * amount) / peak + "%" }}
+                        className={
+                          "mx-auto w-3/4 rounded-t-md group-hover:bg-teal-600 " +
+                          (i ? "bg-teal-200" : "bg-teal-900")
+                        }
+                      />
+                    </span>
+                    <span className="w-full border-t border-black/10 pt-2 font-semibold">
+                      {name}
                     </span>
                   </button>
                 );
               })}
             </div>
-            <p className="mt-10 text-xs">Select a month to see its payments.</p>
-          </div>
-        </section>
-      )}
-      <div className="grid items-start gap-7 lg:grid-cols-[1.35fr_1fr]">
-        <div className="grid grid-cols-7 gap-1 text-center sm:gap-2">
-          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((s) => (
-            <span key={s} className="mb-2 text-sm text-neutral-600">
-              {s}
-            </span>
-          ))}
-          {Array.from({ length: (start.getDay() + 6) % 7 }, (_, i) => (
-            <span key={"gap" + i} />
-          ))}
-          {Array.from({ length: days }, (_, i) => {
-            const day = i + 1,
-              date = new Date(y, m, day),
-              items = bills.filter((b) => b.day === day);
-            const current = filtered && day === selected.getDate();
-            return (
-              <motion.button
-                key={day}
-                whileTap={{ scale: 0.95 }}
-                aria-label={dayKey(date) + ", " + items.length + " scheduled"}
-                aria-pressed={current}
-                onClick={() => {
-                  filter(true);
-                  select(date);
-                }}
-                className={
-                  "flex h-12 flex-col items-center gap-1 rounded-xl py-2 font-semibold sm:h-16 " +
-                  (current
-                    ? "bg-teal-800 text-white"
-                    : items.length
-                      ? "bg-teal-100"
-                      : "hover:bg-teal-50")
-                }
-              >
-                {day}
-                {items.length > 0 && (
-                  <span className="hidden sm:flex -space-x-1">
-                    {items.slice(0, 2).map(({ plan }) => (
-                      <span key={plan.id} className="[zoom:.65]">
-                        <Brand name={plan.name} />
-                      </span>
-                    ))}
-                    {items.length > 2 && <span>+{items.length - 2}</span>}
-                  </span>
-                )}
-                {items.length > 0 && (
-                  <span className="flex gap-0.5 sm:hidden">
-                    {items.slice(0, 3).map(({ plan }) => (
-                      <span
-                        key={plan.id}
-                        className="size-1 rounded-full bg-current"
-                      />
-                    ))}
-                  </span>
-                )}
-              </motion.button>
-            );
-          })}
-        </div>
-        <aside className="min-w-0 border-teal-900/15 lg:border-l lg:pl-6">
-          <h3 className="mb-4 text-xl font-bold">
-            {filtered && (
-              <button
-                onClick={() => filter(false)}
-                className="float-right text-sm text-teal-800 underline"
-              >
-                All dates
-              </button>
-            )}
-            {!filtered
-              ? "Monthly agenda"
-              : selected.toLocaleDateString("en-US", {
-                  weekday: "long",
-                  month: "short",
-                  day: "numeric",
-                })}
-          </h3>
-          {!due.length && <p>No payments scheduled.</p>}
-          {due.map(({ plan, day }) => (
-            <button
-              className="flex w-full flex-wrap items-center gap-2 border-t border-black/10 py-3"
-              key={plan.id}
-              onClick={() => open(plan)}
-            >
-              <b className="w-6 text-teal-800">{day}</b>
-              <Brand name={plan.name} />
-              <span className="truncate">{plan.name}</span>
-              <b className="ml-auto">{money(plan.price, plan.currency)}</b>
-            </button>
-          ))}
-        </aside>
+            <p className="mt-4 text-sm text-neutral-600">
+              Monthly average {money(average, currency)}
+              {budget > 0 && <> &middot; Budget {money(budget, currency)}</>}
+            </p>
+          </section>
+        )}
       </div>
     </section>
   );

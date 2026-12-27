@@ -188,10 +188,12 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 
 **Subscription lists** Search by service or category. A result count shows how many plans match and shared columns align prices across rows.
 
-**Renewals** Open Calendar and select a forecast bar. The dashed line marks your optional budget. Select a date to filter the agenda and All dates to restore it.
+**Renewals** Open Calendar and select a forecast bar. The optional budget appears below the chart. Select a date to filter the agenda and All dates to restore it.
 
 **Savings** Select plans to preview monthly and annual savings. The two colors separate remaining spending from savings. Clear selection resets the preview.
 
 **UI verification** Run npm run build, set SUBTRACK_RELEASE to 1, then run npm run e2e. All 25 production browser checks passed, including the phone picker flow.
 
 **Scrolling** The document hides the scrollbar. Header tests check the computed style and wheel navigation.
+
+**Renewal calendar** Open Calendar to start in the next payment month. The highlighted next payment jumps to its date. The six bars scale to the largest scheduled amount. The production build and four targeted browser tests passed.
