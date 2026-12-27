@@ -219,3 +219,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Header** The sticky header uses a Tailwind shadow with Framer Motion opacity. Both sticky navigation checks passed.
 
 **Dashboard background** The header and dashboard share a charcoal grain texture. Both mobile and desktop walkthroughs passed.
+
+**Save feedback** The active action shows a spinner. Failed saves keep the draft and show a short inline prompt. Three isolated editor and onboarding tests passed, including a simulated server failure and retry.

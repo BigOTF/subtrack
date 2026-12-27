@@ -3,11 +3,13 @@ import { useRef, useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, LogOut, UserRound, X } from "lucide-react";
 import { createAuthClient } from "@neondatabase/auth/next";
+import { ActionSpinner, ActionMessage } from "./ActionFeedback";
 import { Modal } from "./Modal";
 const client = createAuthClient();
 export function AccountMenu({ name, email }: { name: string; email: string }) {
   const [open, toggle] = useState(false);
   const [details, show] = useState(false);
+  const [active, activate] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, notify] = useState("");
   const menu = useRef<HTMLDivElement>(null);
@@ -24,6 +26,7 @@ export function AccountMenu({ name, email }: { name: string; email: string }) {
     action: "name" | "password" | "logout",
     form?: HTMLFormElement,
   ) {
+    activate(action);
     setBusy(true);
     notify("");
     const data = new FormData(form);
@@ -39,7 +42,7 @@ export function AccountMenu({ name, email }: { name: string; email: string }) {
           name: String(data.get("name")).trim(),
         });
         if (result.error) {
-          notify(result.error.message || "Could not update name.");
+          notify("Could not update your name. Please try again.");
           return;
         }
         location.reload();
@@ -56,7 +59,7 @@ export function AccountMenu({ name, email }: { name: string; email: string }) {
         revokeOtherSessions: true,
       });
       if (result.error) {
-        notify(result.error.message || "Check your current password.");
+        notify("Check your current password and try again.");
         return;
       }
       form?.reset();
@@ -164,7 +167,10 @@ export function AccountMenu({ name, email }: { name: string; email: string }) {
                   defaultValue={name}
                 />
               </label>
-              <button>Update name</button>
+              {active === "name" && <ActionMessage message={message} />}
+              <button>
+                {busy && active === "name" && <ActionSpinner />} Update name
+              </button>
             </form>
             <form
               className="border-t border-slate-200 pt-4"
@@ -191,16 +197,19 @@ export function AccountMenu({ name, email }: { name: string; email: string }) {
                   />
                 </label>
               ))}
-              <button>Change password</button>
+              {active === "password" &&
+                (message === "Password changed." ? (
+                  <p role="status" className="text-sm text-teal-800">
+                    {message}
+                  </p>
+                ) : (
+                  <ActionMessage message={message} />
+                ))}
+              <button>
+                {busy && active === "password" && <ActionSpinner />} Change
+                password
+              </button>
             </form>
-            {message && (
-              <p
-                role="status"
-                className="sticky bottom-0 rounded-xl bg-slate-100 p-3"
-              >
-                {message}
-              </p>
-            )}
           </div>
         </Modal>
       )}

@@ -2,13 +2,11 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 export function Modal({
   busy,
-  error,
   label,
   close,
   children,
 }: {
   busy?: boolean;
-  error?: string;
   label: string;
   close: () => void;
   children: ReactNode;
@@ -68,14 +66,6 @@ export function Modal({
         className="max-h-[88dvh] overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div inert={busy}>{children}</div>
-        {(busy || error) && (
-          <p
-            role="status"
-            className="sticky bottom-0 bg-slate-900 p-3 text-center text-white"
-          >
-            {busy ? "Saving..." : error}
-          </p>
-        )}
       </motion.div>
       {size < 1 && (
         <div

@@ -1,5 +1,6 @@
 import { type Currency } from "@/types/subscription";
 
+import { ActionSpinner, ActionMessage } from "./ActionFeedback";
 import { Modal } from "./Modal";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -33,7 +34,7 @@ export function Settings({
   const [reduce, set] = useState(!!profile.reduce);
   const [confirm, ask] = useState(false);
   return (
-    <Modal busy={busy} error={error} label="Workspace settings" close={close}>
+    <Modal busy={busy} label="Workspace settings" close={close}>
       <form
         className="grid grid-cols-1 gap-5 p-5 sm:p-7"
         onSubmit={(e) => {
@@ -85,8 +86,12 @@ export function Settings({
             </motion.span>
           </span>
         </button>
-        <button className="rounded-xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-3 font-semibold text-white">
-          Save settings
+        <ActionMessage message={error} />
+        <button
+          aria-busy={busy}
+          className="rounded-xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-3 font-semibold text-white"
+        >
+          {busy && <ActionSpinner />} Save settings
         </button>
         {reset && (
           <div className="border-t border-neutral-200 pt-4 text-base">

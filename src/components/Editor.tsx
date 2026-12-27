@@ -5,6 +5,7 @@ import type { Currency } from "@/types/subscription";
 import { Brand } from "./Brand";
 import { motion } from "framer-motion";
 import { Check, X, Trash2, Pause, Play } from "lucide-react";
+import { ActionSpinner, ActionMessage } from "./ActionFeedback";
 import { Modal } from "./Modal";
 import { useState } from "react";
 import { dayKey } from "@/utils/billing";
@@ -39,15 +40,17 @@ export function Editor({
 
   const [annual, cycle] = useState(plan?.annual ?? false);
   const [paused, pause] = useState(plan?.paused ?? false);
+  const [deleting, setDeleting] = useState(false);
   const [confirm, ask] = useState(false);
   return (
-    <Modal busy={busy} error={error} label="Subscription details" close={close}>
+    <Modal busy={busy} label="Subscription details" close={close}>
       <motion.form
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         className="grid grid-cols-1 gap-3 p-5 text-base [&_input]:mt-1 [&_input]:block [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-neutral-200 [&_input]:p-3 [&_button]:cursor-pointer"
         onSubmit={(e) => {
           e.preventDefault();
+          setDeleting(false);
           const data = new FormData(e.currentTarget);
           save({
             currency,
@@ -174,18 +177,25 @@ export function Editor({
             <button
               type="button"
               className="flex gap-2 text-red-700"
-              onClick={() => (confirm ? remove() : ask(true))}
+              onClick={() => {
+                if (confirm) {
+                  setDeleting(true);
+                  remove();
+                } else ask(true);
+              }}
             >
-              <Trash2 size={16} />
+              {busy && deleting ? <ActionSpinner /> : <Trash2 size={16} />}
               {confirm ? "Confirm deletion" : "Delete"}
             </button>
           </div>
         )}
+        <ActionMessage message={error} />
         <motion.button
+          aria-busy={busy && !deleting}
           whileTap={{ scale: 0.97 }}
           className="rounded-xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-3 font-semibold text-white"
         >
-          Save subscription
+          {busy && !deleting && <ActionSpinner />} Save subscription
         </motion.button>
       </motion.form>
     </Modal>

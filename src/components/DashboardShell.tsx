@@ -48,7 +48,7 @@ export function DashboardShell({
         profile: preferences,
       });
       if (!version) {
-        warn("Another tab updated this account. Reload before saving again.");
+        warn("Your plans changed in another tab. Refresh to see them.");
         return;
       }
       setWorkspace({
@@ -60,7 +60,7 @@ export function DashboardShell({
       open(undefined);
       toggle(false);
     } catch {
-      warn("Could not save. Check your connection and sign-in, then retry.");
+      warn("Changes weren't saved. Please try again.");
     } finally {
       setBusy(false);
     }
