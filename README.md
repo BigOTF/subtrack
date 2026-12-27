@@ -177,3 +177,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Currency data** /api/rates reads CBN NFEM weighted USD and central GBP and EUR quotes for the latest common date. The server refreshes hourly and rejects records ten days old. A dated fallback follows the same expiry. Verified the live response and six unit tests.
 
 **Automatic conversions** Removed manual quote entry. The dashboard shows the reference date and rates. Tests covered automatic conversion, original prices and fallback totals.
+
+**Budget** This is a target for monthly subscription costs. Leave the field blank to hide the meter and budget comparisons. Automatic conversion, budget-free onboarding and saved profile tests passed.

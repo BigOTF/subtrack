@@ -1,4 +1,4 @@
-﻿import { Breakdown } from "./Breakdown";
+import { Breakdown } from "./Breakdown";
 import { motion } from "framer-motion";
 import type { Plan } from "@/types/subscription";
 import { total, money } from "@/utils/billing";
@@ -7,7 +7,7 @@ import { useDashboard } from "@/hooks/useDashboard";
 export function Summary({ active, count }: { active: Plan[]; count: number }) {
   const { budget = 200, currency = "USD" } = useDashboard();
   const spent = total(active);
-  const percent = Math.round((100 * spent) / budget);
+  const percent = budget ? Math.round((100 * spent) / budget) : 0;
   const amount = money(spent, currency);
   return (
     <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
@@ -31,44 +31,57 @@ export function Summary({ active, count }: { active: Plan[]; count: number }) {
           >
             {amount}
           </div>
-          <div className="mt-6 flex flex-wrap justify-between gap-2 text-base font-medium">
-            <span>
-              {money(Math.abs(budget - spent), currency)}{" "}
-              {spent > budget ? "over budget" : "left this month"}
-            </span>
-            <span className="text-neutral-600">
-              <b>{percent}%</b> used
-            </span>
-          </div>
-          <div
-            role="meter"
-            aria-label="Budget usage"
-            aria-valuenow={Math.min(100, percent)}
-            aria-valuetext={percent + "% used"}
-            className="mt-3 flex h-4 gap-1"
-          >
-            {Array.from({ length: 40 }, (_, i) => (
-              <span
-                key={i}
-                className="flex-1 overflow-hidden rounded-sm bg-black/10"
+          {budget > 0 ? (
+            <>
+              <div className="mt-6 flex flex-wrap justify-between gap-2 text-base font-medium">
+                <span>
+                  {money(Math.abs(budget - spent), currency)}{" "}
+                  {spent > budget ? "over budget" : "under budget"}
+                </span>
+                <span className="text-neutral-600">
+                  <b>{percent}%</b> used
+                </span>
+              </div>
+              <div
+                role="meter"
+                aria-label="Budget usage"
+                aria-valuenow={Math.min(100, percent)}
+                aria-valuetext={percent + "% used"}
+                className="mt-3 flex h-4 gap-1"
               >
-                <motion.span
-                  initial={false}
-                  animate={{
-                    scaleX: Math.min(1, Math.max(0, (40 * spent) / budget - i)),
-                  }}
-                  className={
-                    "block h-full origin-left " +
-                    (spent > budget ? "bg-orange-700" : "bg-[#087868]")
-                  }
-                />
-              </span>
-            ))}
-          </div>
+                {Array.from({ length: 40 }, (_, i) => (
+                  <span
+                    key={i}
+                    className="flex-1 overflow-hidden rounded-sm bg-black/10"
+                  >
+                    <motion.span
+                      initial={false}
+                      animate={{
+                        scaleX: Math.min(
+                          1,
+                          Math.max(0, (40 * spent) / budget - i),
+                        ),
+                      }}
+                      className={
+                        "block h-full origin-left " +
+                        (spent > budget ? "bg-orange-700" : "bg-[#087868]")
+                      }
+                    />
+                  </span>
+                ))}
+              </div>
+            </>
+          ) : (
+            <p className="mt-4 text-neutral-600">
+              Includes one twelfth of each yearly plan.
+            </p>
+          )}
         </div>
         <div className="grid grid-cols-2 gap-3 border-t border-teal-900/10 bg-[#ddf4ef] bg-[url(./grain.svg)] px-5 py-5 sm:px-7">
           {[
-            ["Monthly budget", money(budget, currency)],
+            budget
+              ? ["Monthly budget", money(budget, currency)]
+              : ["Display currency", currency],
             ["Annual estimate", money(spent * 12, currency)],
           ].map(([label, value]) => (
             <div

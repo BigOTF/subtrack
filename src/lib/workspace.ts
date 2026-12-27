@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 import { neon } from "@neondatabase/serverless";
 import { z } from "zod";
 import { getAuth } from "./auth";
@@ -7,7 +7,7 @@ const currency = z.enum(currencies);
 const workspace = z.object({
   profile: z.object({
     name: z.string().trim().min(1).max(32),
-    budget: z.number().positive().max(99999999),
+    budget: z.number().nonnegative().max(99999999),
     currency: currency.optional(),
     reduce: z.boolean().optional(),
     rates: z
@@ -56,7 +56,7 @@ export async function loadWorkspace() {
       row?.content ?? {
         profile: {
           name: user.name?.slice(0, 32) || "Personal",
-          budget: 50000,
+          budget: 0,
           currency: "NGN",
         },
         plans: [],

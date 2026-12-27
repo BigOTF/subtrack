@@ -89,7 +89,7 @@ export function RenewalCalendar({
           {[
             ["Monthly average", average],
             ["Scheduled charges", scheduled],
-            ["Monthly budget", budget],
+            ...(budget ? [["Monthly budget", budget]] : []),
           ].map(([label, value]) => (
             <div
               key={label}
@@ -101,13 +101,14 @@ export function RenewalCalendar({
                   initial={false}
                   animate={{
                     scaleX:
-                      Number(value) / Math.max(budget, average, scheduled),
+                      Number(value) /
+                      Math.max(0.01, budget, average, scheduled),
                   }}
                   className={
                     "h-full origin-left rounded-full " +
                     (label === "Monthly budget"
                       ? "bg-neutral-500"
-                      : Number(value) > budget
+                      : budget > 0 && Number(value) > budget
                         ? "bg-orange-600"
                         : "bg-teal-700")
                   }
@@ -116,10 +117,13 @@ export function RenewalCalendar({
               <b>{money(Number(value), currency)}</b>
             </div>
           ))}
-          <p className="text-sm font-semibold">
-            {money(Math.abs(budget - scheduled), currency)}{" "}
-            {scheduled > budget ? "above" : "below"} budget in scheduled charges
-          </p>
+          {budget > 0 && (
+            <p className="text-sm font-semibold">
+              {money(Math.abs(budget - scheduled), currency)}{" "}
+              {scheduled > budget ? "above" : "below"} budget in scheduled
+              charges
+            </p>
+          )}
         </section>
       )}
       <div className="grid gap-5 lg:grid-cols-[2fr_1fr]">

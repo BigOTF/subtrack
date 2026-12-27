@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 const questions = [
   [
     "How do I add my first subscription?",
-    "Set a monthly budget, then enter the service name, price and next billing date. Choose monthly or yearly billing. You can add more services whenever you like.",
+    "Choose a display currency, then enter the service name, price and next billing date. Choose monthly or yearly billing. You can add more services whenever you like.",
   ],
   [
     "Do I need to connect my bank?",

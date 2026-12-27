@@ -72,7 +72,7 @@ export default function Onboarding() {
               }}
             >
               <h1 className="mb-3 text-3xl font-bold tracking-tight">
-                Set your monthly limit
+                Set up your workspace
               </h1>
               <p className="mb-7 text-sm">
                 Your workspace stays in this browser. You can adjust your budget
@@ -96,8 +96,12 @@ export default function Onboarding() {
                 Ready, {profile.name}?
               </h1>
               <p className="mt-4">
-                Your budget is {money(profile.budget, currency)} per month. Add
-                a service now or start with an empty list.
+                {profile.budget
+                  ? "Your budget is " +
+                    money(profile.budget, currency) +
+                    " per month."
+                  : "Your totals will appear in " + currency + "."}{" "}
+                Add a service now or start with an empty list.
               </p>
               <button
                 onClick={() => edit(true)}

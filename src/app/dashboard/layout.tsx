@@ -168,7 +168,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <span className="mb-2 block text-sm font-semibold tracking-normal text-[#016e61]">
                 <span className="block max-w-[40vw] truncate">
                   {profile.name} &middot;{" "}
-                  {money(profile.budget, profile.currency)} budget
+                  {profile.budget
+                    ? money(profile.budget, profile.currency) + " budget"
+                    : (profile.currency ?? "USD")}
                 </span>
               </span>
               {tabs[tab]}

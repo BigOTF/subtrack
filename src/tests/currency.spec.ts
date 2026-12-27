@@ -18,7 +18,7 @@ test("naira budget and dollar charge use automatic CBN rates", async ({
   await page.getByLabel("Service", { exact: true }).fill("Gym");
   await page.getByLabel("Price (NGN)").fill("5000");
   await page.getByText("Save subscription").click();
-  await expect(page.getByText("₦45,000.00 left this month")).toBeVisible();
+  await expect(page.getByText("₦45,000.00 under budget")).toBeVisible();
   await page.getByRole("button", { name: "Add subscription" }).click();
   await page.getByLabel("Service", { exact: true }).fill("Hosting");
   await page.getByRole("button", { name: "USD", exact: true }).click();
@@ -26,7 +26,7 @@ test("naira budget and dollar charge use automatic CBN rates", async ({
   await page.getByText("Save subscription").click();
   await expect(page.getByText("CBN rates")).toBeVisible();
   await page.reload();
-  await expect(page.getByText("₦30,000.00 left this month")).toBeVisible();
+  await expect(page.getByText("₦30,000.00 under budget")).toBeVisible();
   await expect(page.getByText("$10.00").first()).toBeVisible();
 });
 
@@ -79,4 +79,14 @@ test("foreign bills stay visible during an outage", async ({ page }) => {
   await expect(page.getByText("Retry")).toBeVisible();
   await expect(page.getByText("$145.95 USD")).toBeVisible();
   await expect(page.getByText("0% used")).toHaveCount(0);
+});
+
+test("budget can be skipped", async ({ page }) => {
+  await page.goto("/onboarding");
+  await page.getByLabel("Display name").fill("Emeka");
+  await page.getByText("Continue").click();
+  await page.getByText("Skip for now").click();
+  await expect(page.getByText("Monthly spend", { exact: true })).toBeVisible();
+  await expect(page.getByRole("meter")).toHaveCount(0);
+  await expect(page.getByText("Annual estimate")).toBeVisible();
 });

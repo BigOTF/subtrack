@@ -26,23 +26,31 @@ export function ProfileFields({
         />
       </label>
       <CurrencyPicker
-        label="Budget currency"
+        label="Display currency"
         value={currency}
         change={change}
       />
       <label>
-        Monthly budget ({currency})
+        Monthly budget ({currency}){" "}
+        <span className="text-sm font-normal text-neutral-600">Optional</span>
         <input
           key={currency}
           name="budget"
-          required
+          aria-describedby="budget-help"
           type="number"
           min="0.01"
           step="0.01"
           max="99999999"
-          defaultValue={budget}
-          placeholder={currency === "NGN" ? "50000" : "150.00"}
+          defaultValue={budget || ""}
+          placeholder="No spending target"
         />
+        <span
+          id="budget-help"
+          className="mt-2 block text-sm font-normal text-neutral-600"
+        >
+          How much you want to spend on subscriptions each month. Leave blank to
+          track costs without a target.
+        </span>
       </label>
     </div>
   );

@@ -142,28 +142,30 @@ export default function DashboardView({
           {money(savings * 12, currency)} saved per year ·{" "}
           {money(Math.max(0, total(included) - savings), currency)} remaining
           per month
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            {[total(included), Math.max(0, total(included) - savings)].map(
-              (n, i) => (
-                <div key={i}>
-                  <div className="flex justify-between gap-2">
-                    <span>{i ? "Projected" : "Current"} budget usage</span>
-                    <b>{Math.round((n / budget) * 100)}%</b>
+          {budget > 0 && (
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              {[total(included), Math.max(0, total(included) - savings)].map(
+                (n, i) => (
+                  <div key={i}>
+                    <div className="flex justify-between gap-2">
+                      <span>{i ? "Projected" : "Current"} budget usage</span>
+                      <b>{Math.round((n / budget) * 100)}%</b>
+                    </div>
+                    <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/20">
+                      <motion.div
+                        initial={false}
+                        animate={{ scaleX: Math.min(1, n / budget) }}
+                        className={
+                          "h-full origin-left rounded-full " +
+                          (n > budget ? "bg-orange-300" : "bg-teal-300")
+                        }
+                      />
+                    </div>
                   </div>
-                  <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/20">
-                    <motion.div
-                      initial={false}
-                      animate={{ scaleX: Math.min(1, n / budget) }}
-                      className={
-                        "h-full origin-left rounded-full " +
-                        (n > budget ? "bg-orange-300" : "bg-teal-300")
-                      }
-                    />
-                  </div>
-                </div>
-              ),
-            )}
-          </div>
+                ),
+              )}
+            </div>
+          )}
           <button
             disabled={!selected.length}
             className="mt-5 rounded-xl border border-white/40 px-4 py-2 font-semibold disabled:opacity-50"
