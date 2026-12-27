@@ -39,18 +39,19 @@ export function StickyHeader({
 }) {
   const { scrollY } = useScroll();
   const reduce = useReducedMotion();
-  const shadow = useTransform(
+  const opacity = useTransform(
     scrollY,
     [0, 72],
-    [
-      "0 8px 24px #05382f00",
-      reduce || minimize ? "0 8px 24px #05382f00" : "0 8px 24px #05382f18",
-    ],
+    [0, reduce || minimize ? 0 : 1],
   );
-
   return (
-    <motion.header className={className} style={{ boxShadow: shadow }}>
+    <header className={className}>
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 shadow-[0_8px_24px_#05382f18]"
+        style={{ opacity }}
+      />
       {children}
-    </motion.header>
+    </header>
   );
 }

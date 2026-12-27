@@ -215,3 +215,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Access checks** All 11 production guest tests and 19 isolated member tests passed. The member tests simulate account storage and sign-out.
 
 **Visual verification** Updated the phone and desktop captures in docs. The release build, six billing tests and five focused interface checks passed.
+
+**Header** The sticky header uses a Tailwind shadow with Framer Motion opacity. Both sticky navigation checks passed.
