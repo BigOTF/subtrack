@@ -1,4 +1,4 @@
-# Subtrack
+﻿# Subtrack
 
 A personal subscription planner built with Next.js App Router and strict TypeScript.
 
@@ -26,7 +26,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 
 #### A. Make the existing demo reliable
 
-- [ ] **1. Verify the editor.** In a separate browser profile, add a $120 yearly plan. Refresh and confirm monthly spend rose by $10. Edit it, pause it, resume it and delete it. Confirm the original total returns. Fix any failures and record the results.
+- [x] **1. Verify the editor.** In a separate browser profile, add a $120 yearly plan. Refresh and confirm monthly spend rose by $10. Edit it, pause it, resume it and delete it. Confirm the original total returns. Fix any failures and record the results.
 - [ ] **2. Check responsive layouts and accessibility.** Test at 360, 768 and 1440 pixels. Try a long service name, an empty list and a search with no matches. Verify keyboard navigation, Escape, focus return, reduced motion and readable chart values.
 - [ ] **3. Split the dashboard into routes.** Move shared navigation and plan state into a dashboard layout. Extract the list and summary from `src/app/page.tsx`. Give Overview, Subscriptions, Renewals and Savings their own URLs under `/dashboard`. Verify refresh, direct links and browser Back preserve the expected view and data.
 
@@ -97,3 +97,7 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 2. Run `npm run check` and `npm run build`.
 3. For a separate preview use `npm start -- -H 127.0.0.1 -p 4173` and visit http://127.0.0.1:4173. This origin has separate browser storage.
 4. On a narrow screen, scroll down the list and use the arrow to return to the top. ScrollProgress.tsx tracks the native scroll position with Framer Motion.
+
+## Phase 3 and 4 build log
+
+**3.1** Run npm run e2e with Edge installed. The editor test verified annual pricing, reload, edit, pause, resume and deletion in a fresh browser context.

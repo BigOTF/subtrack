@@ -4,3 +4,6 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 *.log
+
+test-results/
+playwright-report/
