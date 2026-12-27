@@ -2,7 +2,7 @@
 import { SavingsPreview } from "@/components/SavingsPreview";
 import Link from "next/link";
 import { Layers, ArrowUpRight, ArrowRight } from "lucide-react";
-import { RenewalPreview } from "@/components/RenewalPreview";
+import { DashboardPreview } from "@/components/DashboardPreview";
 
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { useEffect, useRef } from "react";
@@ -81,8 +81,8 @@ export default function Landing() {
             </a>
           </div>
         </div>
-        <div data-rise className="mt-14 sm:mt-16">
-          <RenewalPreview />
+        <div data-rise className="mt-10 sm:mt-12">
+          <DashboardPreview />
         </div>
       </section>
       <section id="how" className="mx-auto max-w-5xl px-5 py-16">

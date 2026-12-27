@@ -17,12 +17,20 @@ import { useDashboard } from "@/hooks/useDashboard";
 import Link from "next/link";
 const grid =
   "grid grid-cols-[minmax(0,1fr)_auto_20px] sm:grid-cols-[1.4fr_1fr_1fr_auto_20px] items-center gap-3";
-export default function DashboardView({ tab }: { tab: number }) {
+export default function DashboardView({
+  tab,
+  today,
+  previewNavigate,
+}: {
+  tab: number;
+  today?: Date;
+  previewNavigate?: (tab: number) => void;
+}) {
   const { plans, open } = useDashboard();
   const [query, search] = useState("");
   const [selected, pick] = useState<string[]>([]);
   const active = plans.filter((p) => !p.paused);
-  const now = new Date();
+  const now = today ?? new Date();
   const due = (p: Plan) => renewal(p, now);
   const date = (p: Plan) =>
     due(p).toLocaleDateString("en-US", {
@@ -65,6 +73,14 @@ export default function DashboardView({ tab }: { tab: number }) {
               </h2>
               <Link
                 href="/dashboard/subscriptions"
+                onNavigate={
+                  previewNavigate
+                    ? (e) => {
+                        e.preventDefault();
+                        previewNavigate(1);
+                      }
+                    : undefined
+                }
                 className="flex items-center gap-2 text-sm font-semibold text-[#07574e]"
               >
                 View all <ArrowRight size={16} />
@@ -155,6 +171,14 @@ export default function DashboardView({ tab }: { tab: number }) {
               </h2>
               <Link
                 href="/dashboard/renewals"
+                onNavigate={
+                  previewNavigate
+                    ? (e) => {
+                        e.preventDefault();
+                        previewNavigate(2);
+                      }
+                    : undefined
+                }
                 aria-label="All renewals"
 
                 className="rounded-full border border-neutral-200 p-2"

@@ -1,6 +1,6 @@
 import { monthly, total, money } from "@/utils/billing";
 import type { Plan } from "@/types/subscription";
-import { motion } from "framer-motion";
+
 export function Breakdown({ plans }: { plans: Plan[] }) {
   const groups = new Map<string, number>();
   plans.forEach((p) =>
@@ -30,7 +30,7 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
               const start = offset;
               offset += (100 * n) / total(plans);
               return (
-                <motion.circle
+                <circle
                   key={i}
                   cx="50"
                   cy="50"
@@ -39,8 +39,7 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
                   strokeWidth="13"
                   fill="none"
                   pathLength="100"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
+
                   strokeDasharray={Math.max(0, offset - start - 0.5) + " 100"}
                   strokeDashoffset={-start}
                 />

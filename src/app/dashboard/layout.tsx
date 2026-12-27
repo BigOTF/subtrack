@@ -8,14 +8,7 @@ import { usePathname } from "next/navigation";
 import { DashboardContext } from "@/hooks/useDashboard";
 import { useState, useEffect } from "react";
 import { MotionConfig, motion, useReducedMotion } from "framer-motion";
-import {
-  Layers,
-  LayoutGrid,
-  WalletCards,
-  CalendarDays,
-  PiggyBank,
-  Plus,
-} from "lucide-react";
+import { Layers, Plus } from "lucide-react";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import gsap from "gsap";
 import { usePlans } from "@/hooks/usePlans";
@@ -23,8 +16,7 @@ import type { Plan } from "@/types/subscription";
 
 import { Editor } from "@/components/Editor";
 
-const tabs = ["Overview", "Subscriptions", "Renewals", "Savings"];
-const icons = [LayoutGrid, WalletCards, CalendarDays, PiggyBank];
+import { tabs, icons } from "@/constants/navigation";
 const paths = [
   "/dashboard",
   "/dashboard/subscriptions",

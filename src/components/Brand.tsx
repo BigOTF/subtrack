@@ -16,9 +16,7 @@ export function Brand({ name }: { name: string }) {
           "bg-blue-600 text-white",
           "bg-neutral-950 text-white",
         ][i] ||
-          (logo
-            ? "bg-slate-950 text-white"
-            : "bg-orange-100 text-orange-800"))
+          (logo ? "bg-slate-950 text-white" : "bg-orange-100 text-orange-800"))
       }
     >
       {i === 2 ? (

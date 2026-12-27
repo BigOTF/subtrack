@@ -127,3 +127,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Palette refinement** Warm gray backgrounds, cream panels and muted sage and clay accents replace the landscape treatment across the site. The production build and ten Edge checks passed. Landing tests capture three widths in test-results.
 
 **Texture update** Replaced beige tones with neutral whites, mint and charcoal. Tailwind applies src/app/grain.svg behind the contents of each surface. The landing tests and production build passed.
+
+**Interactive dashboard preview** Switch views, edit sample subscriptions and simulate savings in the landing page. Reset preview restores the fixtures. Changes stay in memory. All four landing tests and the production build passed.
