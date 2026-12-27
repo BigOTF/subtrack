@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 export const dynamic = "force-dynamic";
 import { redirect } from "next/navigation";
 import { getAuth } from "@/lib/auth";
@@ -21,7 +22,11 @@ export default async function Layout({
       </main>
     );
   return (
-    <DashboardShell key={initial.owner} initial={initial}>
+    <DashboardShell
+      initialLight={(await cookies()).get("subtrack-theme")?.value === "light"}
+      key={initial.owner}
+      initial={initial}
+    >
       {children}
     </DashboardShell>
   );

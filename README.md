@@ -221,3 +221,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Dashboard background** The header and dashboard share a charcoal grain texture. Both mobile and desktop walkthroughs passed.
 
 **Save feedback** The active action shows a spinner. Failed saves keep the draft and show a short inline prompt. Three isolated editor and onboarding tests passed, including a simulated server failure and retry.
+
+**Appearance** Use the sun or moon in the dashboard header to switch backgrounds. The dashboard cookie remembers the selection in this browser for one year. Cards stay light for readability.

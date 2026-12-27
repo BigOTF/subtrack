@@ -13,3 +13,14 @@ for (const path of ["/", "/dashboard"])
       .poll(async () => (await page.locator("header").boundingBox())?.y)
       .toBe(0);
   });
+
+test("theme survives reload", async ({ page }) => {
+  await page.goto("/dashboard");
+  const shell = page.locator("[data-light]");
+  await expect(shell).toHaveCSS("background-color", "rgb(9, 10, 12)");
+  await page.getByLabel("Switch to light mode").click();
+  await page.reload();
+  await expect(shell).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await page.getByLabel("Switch to dark mode").click();
+  await expect(shell).toHaveCSS("background-color", "rgb(9, 10, 12)");
+});

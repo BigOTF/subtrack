@@ -3,7 +3,7 @@ import { BrandMark, StickyHeader } from "@/components/BrandMark";
 import { storeWorkspace, type loadWorkspace } from "@/lib/workspace";
 import { Settings, type Profile } from "@/components/Settings";
 import { AccountMenu } from "./AccountMenu";
-import { Settings2 } from "lucide-react";
+import { Moon, Sun, Settings2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DashboardContext } from "@/hooks/useDashboard";
@@ -23,12 +23,17 @@ const paths = [
   "/dashboard/savings",
 ];
 export function DashboardShell({
+  initialLight,
   children,
   initial,
 }: {
+  initialLight: boolean;
   children: React.ReactNode;
   initial: Awaited<ReturnType<typeof loadWorkspace>>;
 }) {
+  const [light, setLight] = useState(initialLight);
+  const IconTheme = light ? Moon : Sun;
+  const themeLabel = light ? "Switch to dark mode" : "Switch to light mode";
   const tab = paths.indexOf(usePathname());
   const [workspace, setWorkspace] = useState(initial);
   const { plans, profile } = workspace;
@@ -82,15 +87,18 @@ export function DashboardShell({
   }, [loaded, tab, reduced]);
   return (
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
-      <div className="min-h-screen bg-[#090a0c] bg-[url(./grain.svg)] pb-16 font-['DM_Sans_Variable'] text-[#102238] [&_button]:cursor-pointer">
+      <div
+        data-light={light}
+        className="group/shell min-h-screen data-[light=true]:bg-[#fff] bg-[#090a0c] bg-[url(./grain.svg)] pb-16 font-['DM_Sans_Variable'] text-[#102238] [&_button]:cursor-pointer"
+      >
         <StickyHeader
           minimize={profile.reduce}
-          className="sticky top-0 z-30 border-b border-white/10 bg-[#090a0c] bg-[url(./grain.svg)]"
+          className="sticky top-0 z-30 border-b border-white/10 group-data-[light=true]/shell:border-black/10 group-data-[light=true]/shell:bg-white bg-[#090a0c] bg-[url(./grain.svg)]"
         >
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-4 sm:px-9 xl:flex-nowrap">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-2 sm:px-3 py-4 sm:px-9 xl:flex-nowrap">
             <Link
               href="/"
-              className="flex items-center gap-2 text-white text-2xl font-['DM_Sans_Variable'] font-extrabold tracking-[-1.2px]"
+              className="flex items-center gap-2 text-white group-data-[light=true]/shell:text-slate-950 text-xl sm:text-2xl font-['DM_Sans_Variable'] font-extrabold tracking-[-1.2px]"
             >
               <BrandMark />
               Subtrack
@@ -111,7 +119,7 @@ export function DashboardShell({
                       "relative flex flex-col items-center gap-1.5 rounded-full px-1 py-2 text-[13px] font-semibold sm:flex-row sm:px-3 sm:text-base " +
                       (tab === i
                         ? "text-[#101414]"
-                        : "text-neutral-300 hover:text-white")
+                        : "text-neutral-300 hover:text-white group-data-[light=true]/shell:text-slate-700")
                     }
                   >
                     {tab === i && (
@@ -127,10 +135,28 @@ export function DashboardShell({
               })}
             </nav>
             <div className="flex items-center gap-1">
+              <motion.button
+                key={themeLabel}
+                aria-label={themeLabel}
+                title={themeLabel}
+                whileTap={{ scale: 0.9 }}
+                initial={{ rotate: -25 }}
+                animate={{ rotate: 0 }}
+                className="rounded-full p-2 text-white hover:bg-white/10 group-data-[light=true]/shell:text-slate-900"
+                onClick={() => {
+                  document.cookie =
+                    "subtrack-theme=" +
+                    (light ? "dark" : "light") +
+                    "; Path=/dashboard; Max-Age=31536000; SameSite=Lax";
+                  setLight(!light);
+                }}
+              >
+                <IconTheme size={19} />
+              </motion.button>
               <AccountMenu name={profile.name} email={initial.email} />
               <button
                 aria-label="Workspace settings"
-                className="rounded-full p-2 text-white hover:bg-white/10"
+                className="rounded-full p-2 text-white group-data-[light=true]/shell:text-slate-900 hover:bg-white/10"
                 onClick={() => toggle(true)}
               >
                 <Settings2 size={19} />
@@ -142,9 +168,9 @@ export function DashboardShell({
           <div className="flex items-center justify-between gap-2">
             <h1
               aria-label={loaded ? tabs[tab] : "Welcome"}
-              className="text-2xl font-bold text-white tracking-[-1px] sm:text-[34px]"
+              className="text-2xl font-bold text-white group-data-[light=true]/shell:text-slate-950 tracking-[-1px] sm:text-[34px]"
             >
-              <span className="mb-2 block text-sm font-semibold tracking-normal text-[#93dfca]">
+              <span className="mb-2 block text-sm font-semibold tracking-normal text-[#93dfca] group-data-[light=true]/shell:text-teal-800">
                 <span className="block max-w-[50vw] truncate">
                   {profile.name}
                 </span>
@@ -154,7 +180,7 @@ export function DashboardShell({
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => open(null)}
-              className="flex items-center gap-1 rounded-xl bg-[#97efd3] px-2 sm:px-4 py-3 text-base font-semibold text-[#092d29] hover:bg-[#bcf6e4]"
+              className="flex items-center gap-1 rounded-xl bg-[#97efd3] group-data-[light=true]/shell:bg-teal-900 group-data-[light=true]/shell:text-white px-2 sm:px-4 py-3 text-base font-semibold text-[#092d29] hover:bg-[#bcf6e4]"
             >
               <Plus size={18} />
               <span>
