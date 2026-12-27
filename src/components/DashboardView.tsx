@@ -152,7 +152,7 @@ export default function DashboardView({
             !tab ? "grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]" : ""
           }
         >
-          <section className="min-w-0 rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-5 sm:p-6">
+          <section className="min-w-0 rounded-3xl border border-black/7 bg-white shadow-sm shadow-slate-900/5 p-5 sm:p-6">
             {!tab ? (
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-semibold tracking-tight">
@@ -266,7 +266,7 @@ export default function DashboardView({
             </div>
           </section>
           {!tab && (
-            <section className="min-w-0 rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-6">
+            <section className="min-w-0 rounded-3xl border border-black/7 bg-white shadow-sm shadow-slate-900/5 p-6">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-xl font-semibold tracking-tight">
                   Upcoming renewals

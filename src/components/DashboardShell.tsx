@@ -4,7 +4,6 @@ import { storeWorkspace, type loadWorkspace } from "@/lib/workspace";
 import { Settings, type Profile } from "@/components/Settings";
 import { AccountMenu } from "./AccountMenu";
 import { Settings2 } from "lucide-react";
-import { money } from "@/utils/billing";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DashboardContext } from "@/hooks/useDashboard";
@@ -143,14 +142,11 @@ export function DashboardShell({
           <div className="flex items-center justify-between gap-2">
             <h1
               aria-label={loaded ? tabs[tab] : "Welcome"}
-              className="text-xl font-bold tracking-[-1px] sm:text-[34px]"
+              className="text-2xl font-bold tracking-[-1px] sm:text-[34px]"
             >
               <span className="mb-2 block text-sm font-semibold tracking-normal text-[#016e61]">
-                <span className="block max-w-[40vw] truncate">
-                  {profile.name} &middot;{" "}
-                  {profile.budget
-                    ? money(profile.budget, profile.currency) + " budget"
-                    : (profile.currency ?? "USD")}
+                <span className="block max-w-[50vw] truncate">
+                  {profile.name}
                 </span>
               </span>
               {loaded ? tabs[tab] : "Welcome"}

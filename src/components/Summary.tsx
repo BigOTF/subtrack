@@ -11,7 +11,7 @@ export function Summary({ active, count }: { active: Plan[]; count: number }) {
   const amount = money(spent, currency);
   return (
     <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-      <section className="min-w-0 overflow-hidden rounded-3xl border border-black/10 bg-white bg-[url(./grain.svg)]">
+      <section className="min-w-0 overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm shadow-slate-900/5">
         <div className="p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-lg font-semibold tracking-tight text-neutral-700">

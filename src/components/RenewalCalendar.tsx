@@ -80,7 +80,7 @@ export function RenewalCalendar({
     year: "numeric",
   });
   const card =
-    "min-w-0 rounded-3xl border border-teal-950/10 bg-white bg-[url(./grain.svg)] p-5 sm:p-6";
+    "min-w-0 rounded-3xl border border-teal-950/10 bg-white shadow-sm shadow-slate-900/5 p-5 sm:p-6";
   return (
     <section className="grid items-start gap-5 lg:grid-cols-[minmax(340px,0.85fr)_1.45fr]">
       <div className={card}>

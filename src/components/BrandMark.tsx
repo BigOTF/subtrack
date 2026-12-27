@@ -38,17 +38,18 @@ export function StickyHeader({
   minimize?: boolean;
 }) {
   const { scrollY } = useScroll();
+  const reduce = useReducedMotion();
   const shadow = useTransform(
     scrollY,
     [0, 72],
-    ["0 8px 24px #05382f00", "0 8px 24px #05382f18"],
+    [
+      "0 8px 24px #05382f00",
+      reduce || minimize ? "0 8px 24px #05382f00" : "0 8px 24px #05382f18",
+    ],
   );
-  const reduce = useReducedMotion();
+
   return (
-    <motion.header
-      className={className}
-      style={{ boxShadow: reduce || minimize ? undefined : shadow }}
-    >
+    <motion.header className={className} style={{ boxShadow: shadow }}>
       {children}
     </motion.header>
   );

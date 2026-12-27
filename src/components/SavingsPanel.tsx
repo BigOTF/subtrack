@@ -16,7 +16,7 @@ export function SavingsPanel({
   const { currency = "USD", budget = 200 } = useDashboard();
   const remaining = Math.max(0, current - amount);
   return (
-    <section className="grid overflow-hidden rounded-3xl border border-teal-950/10 bg-white bg-[url(./grain.svg)] md:grid-cols-[1fr_1.25fr]">
+    <section className="grid overflow-hidden rounded-3xl border border-teal-950/10 bg-white shadow-sm shadow-slate-900/5 md:grid-cols-[1fr_1.25fr]">
       <div className="bg-[#ccede4] bg-[url(./grain.svg)] p-6 text-teal-950 sm:p-8">
         <h2 className="font-semibold">Potential savings</h2>
         <motion.p
