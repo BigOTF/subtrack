@@ -249,3 +249,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Account recovery** Use Forgot password or Verify email on /account. Neon sends recovery links to /account and verification links to /dashboard. Unverified members can also request a link in Account details. Allow the deployment origin in Neon. Dashboard branding returns to Overview.
 
 **Live isolation** Two approved Gmail aliases signed up in separate Edge contexts. Each saved one unique test bill, reloaded and saw only its own bill. Both bills were removed and sessions signed out. The two test identities remain in Neon. The opt-in isolation-live.mjs script creates new users on localhost port 3000.
+
+**Interface checks** Ten Edge checks passed across phone, tablet and desktop sizes. Keyboard users can skip to the workspace, focus the editor, use the picker and dismiss dialogs. The dashboard logo returns to Overview.

@@ -29,12 +29,12 @@ export default function Landing() {
   return (
     <main className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] font-['DM_Sans_Variable'] text-[#17191a]">
       <StickyHeader className="sticky top-0 z-30 border-b border-black/10 bg-[#fbfcfc] bg-[url(./grain.svg)]">
-        <div className="mx-auto flex h-16 sm:h-20 max-w-6xl items-center justify-between px-5 sm:px-10">
-          <div className="flex items-center gap-2 text-2xl font-extrabold tracking-tight">
+        <div className="mx-auto flex h-16 sm:h-20 max-w-6xl items-center justify-between gap-2 px-3 sm:px-10">
+          <div className="flex items-center gap-1 text-lg sm:text-2xl font-extrabold tracking-tight">
             <BrandMark />
             Subtrack
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <LandingAccount />
             <Link
               href="/dashboard"

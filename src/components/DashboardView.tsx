@@ -186,7 +186,10 @@ export default function DashboardView({
                     onChange={(e) => search(e.target.value)}
                   />
                 </label>
-                <span className="text-sm tabular-nums text-neutral-600">
+                <span
+                  aria-live="polite"
+                  className="text-sm tabular-nums text-neutral-600"
+                >
                   {tab === 3
                     ? selected.length + " of " + list.length + " selected"
                     : shown.length + " of " + list.length + " plans"}
@@ -205,11 +208,33 @@ export default function DashboardView({
                 <span className="text-right">Price</span>
               </div>
               {!shown.length && (
-                <p className="col-span-full py-6">
-                  {query
-                    ? "No matching subscriptions."
-                    : "No subscriptions yet. Add your first service."}
-                </p>
+                <div
+                  role="status"
+                  className="col-span-full rounded-2xl bg-slate-50 px-4 py-9 text-center"
+                >
+                  <p className="font-semibold">
+                    {query
+                      ? "No matching subscriptions."
+                      : plans.length
+                        ? "No active subscriptions."
+                        : "No subscriptions yet. Add your first service."}
+                  </p>
+                  {query ? (
+                    <button
+                      className="mt-3 text-teal-900 underline"
+                      onClick={() => search("")}
+                    >
+                      Clear search
+                    </button>
+                  ) : (
+                    <button
+                      className="mt-3 text-teal-900 underline"
+                      onClick={() => open(null)}
+                    >
+                      Track a service
+                    </button>
+                  )}
+                </div>
               )}
               {shown.map((p) => {
                 const checked = selected.includes(p.id);

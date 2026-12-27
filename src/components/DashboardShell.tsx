@@ -89,8 +89,14 @@ export function DashboardShell({
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
       <div
         data-light={light}
-        className="group/shell min-h-screen data-[light=true]:bg-[#fff] bg-[#090a0c] bg-[url(./grain.svg)] pb-16 font-['DM_Sans_Variable'] text-[#102238] [&_button]:cursor-pointer"
+        className="group/shell [&_button:focus-visible]:ring-2 [&_button:focus-visible]:ring-teal-500 [&_button:focus-visible]:ring-offset-2 min-h-screen data-[light=true]:bg-[#fff] bg-[#090a0c] bg-[url(./grain.svg)] pb-16 font-['DM_Sans_Variable'] text-[#102238] [&_button]:cursor-pointer"
       >
+        <a
+          href="#workspace"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-white focus:p-3"
+        >
+          Skip to workspace
+        </a>
         <StickyHeader
           minimize={profile.reduce}
           className="sticky top-0 z-30 border-b border-white/10 group-data-[light=true]/shell:border-black/10 group-data-[light=true]/shell:bg-white bg-[#090a0c] bg-[url(./grain.svg)]"
@@ -164,7 +170,11 @@ export function DashboardShell({
             </div>
           </div>
         </StickyHeader>
-        <main className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-9 sm:pt-10">
+        <main
+          id="workspace"
+          tabIndex={-1}
+          className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-9 sm:pt-10"
+        >
           <div className="flex items-center justify-between gap-2">
             <h1
               aria-label={loaded ? tabs[tab] : "Welcome"}
@@ -201,11 +211,17 @@ export function DashboardShell({
             {loaded ? (
               children
             ) : (
-              <section className="mx-auto max-w-xl rounded-3xl bg-white p-10 text-center">
+              <section className="mx-auto max-w-xl rounded-3xl bg-white p-7 text-center sm:p-12">
                 <h2 className="text-2xl font-bold">Track your first bill</h2>
                 <p className="mt-3">
                   Add a subscription to see your spending and next payment.
                 </p>
+                <button
+                  onClick={() => open(null)}
+                  className="mt-6 rounded-xl bg-teal-900 px-5 py-3 font-semibold text-white"
+                >
+                  Enter your first bill
+                </button>
               </section>
             )}
           </DashboardContext.Provider>

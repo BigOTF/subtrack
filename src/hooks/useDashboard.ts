@@ -6,7 +6,7 @@ export const DashboardContext = createContext<{
   currency?: Currency;
 
   settings?: () => void;
-  open: (plan: Plan) => void;
+  open: (plan: Plan | null) => void;
 } | null>(null);
 export function useDashboard() {
   const value = useContext(DashboardContext);
