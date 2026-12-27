@@ -67,21 +67,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [loaded, tab, reduced]);
   if (!plans)
     return (
-      <main className="grid min-h-screen place-items-center text-teal-800">
+      <main className="grid min-h-screen place-items-center text-[#434e40]">
         <Layers className="motion-safe:animate-pulse" />
       </main>
     );
   return (
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
-      <div className="min-h-screen bg-[#f6f8f7] pb-16 font-['DM_Sans_Variable'] text-[#152925] [&_button]:cursor-pointer">
+      <div className="min-h-screen bg-[#eeeae1] pb-16 font-['DM_Sans_Variable'] text-[#302f29] [&_button]:cursor-pointer">
         <ScrollProgress minimize={profile.reduce} />
-        <header className="border-b border-black/7 bg-white">
+        <header className="border-b border-black/7 bg-[#f8f5ed]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-9 lg:flex-nowrap">
             <Link
               href="/"
               className="flex items-center gap-2 text-2xl font-extrabold tracking-[-1.2px]"
             >
-              <Layers className="size-9 rounded-xl bg-teal-800 p-1.5 text-white" />
+              <Layers className="size-9 rounded-xl bg-[#434e40] p-1.5 text-[#faf7ef]" />
               Subtrack
             </Link>
             <nav
@@ -99,14 +99,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     className={
                       "relative flex flex-col items-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-semibold sm:flex-row sm:px-4 sm:text-sm " +
                       (tab === i
-                        ? "text-teal-900"
-                        : "text-gray-600 hover:text-teal-800")
+                        ? "text-[#353d32]"
+                        : "text-stone-600 hover:text-[#434e40]")
                     }
                   >
                     {tab === i && (
                       <motion.span
                         layoutId="nav"
-                        className="absolute inset-0 rounded-2xl bg-[#e1f3ed] sm:rounded-full"
+                        className="absolute inset-0 rounded-2xl bg-[#dfdfce] sm:rounded-full"
                       />
                     )}
                     <Icon className="relative" size={17} />
@@ -117,7 +117,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </nav>
             <div className="flex items-center gap-1">
               <a
-                className="flex items-center gap-2 rounded-full bg-teal-50 px-3 py-2 text-xs font-bold text-teal-900"
+                className="flex items-center gap-2 rounded-full bg-[#e5e5d9] px-3 py-2 text-xs font-bold text-[#353d32]"
                 href={
                   space === "demo"
                     ? "/dashboard?workspace=personal"
@@ -128,7 +128,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </a>
               <button
                 aria-label="Workspace settings"
-                className="rounded-full p-2 hover:bg-teal-50"
+                className="rounded-full p-2 hover:bg-[#e5e5d9]"
                 onClick={() => toggle(true)}
               >
                 <Settings2 size={19} />
@@ -142,9 +142,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               aria-label={tabs[tab]}
               className="text-xl font-bold tracking-[-1px] sm:text-[34px]"
             >
-              <span className="mb-2 block text-xs font-semibold tracking-normal text-teal-700">
+              <span className="mb-2 block text-xs font-semibold tracking-normal text-[#54624d]">
                 <span className="block max-w-[40vw] truncate">
-                  {profile.name} ? {money(profile.budget)} budget
+                  {profile.name} &middot; {money(profile.budget)} budget
                 </span>
               </span>
               {tabs[tab]}
@@ -152,7 +152,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => open(null)}
-              className="flex items-center gap-1 rounded-xl bg-[#096654] px-2 sm:px-4 py-3 text-sm font-semibold text-white hover:bg-teal-950"
+              className="flex items-center gap-1 rounded-xl bg-[#434e40] px-2 sm:px-4 py-3 text-sm font-semibold text-[#faf7ef] hover:bg-[#282e25]"
             >
               <Plus size={18} />
               <span>

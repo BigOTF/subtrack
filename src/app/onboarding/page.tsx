@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import { Editor } from "@/components/Editor";
 import { ProfileFields } from "@/components/ProfileFields";
-import { Landscape } from "@/components/Landscape";
 import { money } from "@/utils/billing";
 import type { Plan } from "@/types/subscription";
 export default function Onboarding() {
@@ -40,20 +39,17 @@ export default function Onboarding() {
   }
   return (
     <MotionConfig reducedMotion="user">
-      <main className="relative isolate grid min-h-svh place-items-center bg-[#dcf3e9] px-4 py-12 font-['DM_Sans_Variable'] text-[#103f37]">
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3">
-          <Landscape />
-        </div>
-        <div className="w-full max-w-md rounded-[32px] bg-white p-7 shadow-xl sm:p-10">
+      <main className="relative isolate grid min-h-svh place-items-center bg-[#eae5d9] px-4 py-12 font-['DM_Sans_Variable'] text-[#353d32]">
+        <div className="w-full max-w-md rounded-[32px] bg-[#f8f5ed] p-7 shadow-xl sm:p-10">
           <Link href="/" className="flex items-center gap-2 text-sm">
             <ArrowLeft size={16} />
             Subtrack
           </Link>
-          <div className="my-7 h-1 rounded-full bg-teal-50">
+          <div className="my-7 h-1 rounded-full bg-[#e5e5d9]">
             <motion.div
               initial={false}
               animate={{ width: step ? "100%" : "50%" }}
-              className="h-full rounded-full bg-teal-700"
+              className="h-full rounded-full bg-[#54624d]"
             />
           </div>
           {!step ? (
@@ -79,7 +75,7 @@ export default function Onboarding() {
                 name={profile.name}
                 budget={profile.budget || ""}
               />
-              <button className="mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-900 p-4 font-semibold text-white">
+              <button className="mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#353d32] p-4 font-semibold text-[#faf7ef]">
                 Continue <ArrowRight size={18} />
               </button>
             </form>
@@ -94,7 +90,7 @@ export default function Onboarding() {
               </p>
               <button
                 onClick={() => edit(true)}
-                className="my-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-900 p-4 font-semibold text-white"
+                className="my-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#353d32] p-4 font-semibold text-[#faf7ef]"
               >
                 <Plus size={18} />
                 Add first service

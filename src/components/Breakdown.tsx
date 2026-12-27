@@ -10,10 +10,10 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
   const rows = entries.slice(0, 3);
   if (entries.length > 3)
     rows.push(["Others", entries.slice(3).reduce((s, [, n]) => s + n, 0)]);
-  const colors = ["#09695b", "#71ceac", "#ffb675", "#b5adf6"];
+  const colors = ["#526048", "#9fa989", "#c58964", "#ad99a0"];
   let offset = 0;
   return (
-    <section className="rounded-3xl border border-black/7 bg-white p-6">
+    <section className="rounded-3xl border border-black/7 bg-[#f8f5ed] p-6">
       <h2 className="text-lg font-bold tracking-tight">Spending by category</h2>
       <div className="mt-5 flex items-center gap-3 max-[430px]:flex-col">
         <div className="relative w-[40%] max-w-39">
@@ -23,7 +23,7 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
               cy="50"
               r="43"
               fill="none"
-              stroke="#eef2f1"
+              stroke="#e4dfd3"
               strokeWidth="12"
             />
             {rows.map(([, n], i) => {
@@ -47,8 +47,8 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
               );
             })}
           </svg>
-          <div className="absolute inset-0 grid place-content-center text-center text-xs text-gray-500">
-            <b className="text-2xl text-black">{plans.length}</b>Active
+          <div className="absolute inset-0 grid place-content-center text-center text-xs text-stone-600">
+            <b className="text-2xl text-stone-900">{plans.length}</b>Active
           </div>
         </div>
         <div className="min-w-0 w-full flex-1 space-y-3">

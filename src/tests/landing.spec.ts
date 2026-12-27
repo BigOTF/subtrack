@@ -23,6 +23,10 @@ test("renewal preview updates without overflow", async ({ page }) => {
     await expect(preview).toContainText("$45.98");
     await preview.getByRole("button", { name: "14 days" }).click();
     await expect(preview).toContainText("$191.96");
+    await page.screenshot({
+      path: test.info().outputPath("landing-" + width + ".png"),
+      animations: "disabled",
+    });
     await expect(page.locator("body")).toHaveJSProperty("scrollWidth", width);
   }
 });

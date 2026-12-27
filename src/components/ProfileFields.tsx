@@ -1,4 +1,4 @@
-﻿export function ProfileFields({
+export function ProfileFields({
   name = "",
   budget = "",
 }: {
@@ -6,7 +6,7 @@
   budget?: number | string;
 }) {
   return (
-    <div className="grid gap-5 text-sm font-semibold [&_input]:mt-2 [&_input]:block [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-teal-950/20 [&_input]:p-3 [&_input]:font-normal">
+    <div className="grid gap-5 text-sm font-semibold [&_input]:mt-2 [&_input]:block [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-[#282e25]/20 [&_input]:p-3 [&_input]:font-normal">
       <label>
         Display name
         <input

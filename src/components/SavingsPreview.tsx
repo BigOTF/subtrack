@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import { Check, Minus } from "lucide-react";
 import { demo } from "@/constants/demo";
@@ -13,10 +13,10 @@ export function SavingsPreview() {
     <MotionConfig reducedMotion="user">
       <div className="mt-9">
         <Summary active={kept} />
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#103f37] p-6 text-white">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#353d32] p-6 text-[#faf7ef]">
           <div>
             <h3 className="text-xl font-semibold">What would you drop?</h3>
-            <p className="mt-1 text-sm text-teal-100">
+            <p className="mt-1 text-sm text-[#dddccc]">
               Choose a sample plan to see how the dashboard changes.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -35,8 +35,8 @@ export function SavingsPreview() {
                       )
                     }
                     className={
-                      "flex cursor-pointer items-center gap-2 rounded-2xl p-2 pr-3 text-sm font-semibold text-teal-950 " +
-                      (off ? "bg-[#a3e8cb]" : "bg-white")
+                      "flex cursor-pointer items-center gap-2 rounded-2xl p-2 pr-3 text-sm font-semibold text-[#282e25] " +
+                      (off ? "bg-[#c7cead]" : "bg-[#f8f5ed]")
                     }
                   >
                     <Brand name={p.name} />

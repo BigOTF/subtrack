@@ -6,17 +6,19 @@ export function Brand({ name }: { name: string }) {
     <span
       aria-hidden="true"
       className={
-        "grid size-10 shrink-0 place-items-center rounded-xl font-bold " +
+        "grid saturate-[.74] size-10 shrink-0 place-items-center rounded-xl font-bold " +
         ([
-          "bg-black text-green-400",
-          "bg-black text-red-600",
-          "bg-black",
-          "bg-white ring-1 ring-gray-200",
-          "bg-white text-red-600 ring-1 ring-gray-200",
-          "bg-blue-600 text-white",
-          "bg-black text-white",
+          "bg-stone-950 text-green-400",
+          "bg-stone-950 text-red-600",
+          "bg-stone-950",
+          "bg-[#f8f5ed] ring-1 ring-stone-200",
+          "bg-[#f8f5ed] text-red-600 ring-1 ring-stone-200",
+          "bg-blue-600 text-[#faf7ef]",
+          "bg-stone-950 text-[#faf7ef]",
         ][i] ||
-          (logo ? "bg-slate-950 text-white" : "bg-orange-100 text-orange-800"))
+          (logo
+            ? "bg-slate-950 text-[#faf7ef]"
+            : "bg-orange-100 text-orange-800"))
       }
     >
       {i === 2 ? (

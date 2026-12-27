@@ -32,7 +32,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 
 #### B. Give visitors a clear starting point
 
-- [x] **4. Build the landing page at `/`.** Show a real dashboard preview, a short explanation of upcoming charges and a working savings example. Reuse the landscape, typography and palette. “Explore demo” should open a populated dashboard in one click.
+- [x] **4. Build the landing page at `/`.** Show a real dashboard preview, a short explanation of upcoming charges and a working savings example. Use the shared typography and palette. “Explore demo” should open a populated dashboard in one click.
 - [x] **5. Build onboarding at `/onboarding`.** Let visitors start with an empty workspace, set a monthly budget and add their first service. Keep demo data separate from personal entries. Verify switching to the demo and back preserves both workspaces.
 - [x] **6. Add settings.** Replace the sample profile with an editable display name, budget and reduced-motion preference. Persist changes locally. Confirm that resetting the demo leaves personal entries untouched.
 
@@ -78,7 +78,7 @@ Tailwind runs through PostCSS. globals.css only imports Tailwind. Use GSAP for e
 
 1. src/hooks/usePlans.ts initializes sample services once and saves updates under subtrack.v1 in localStorage.
 2. src/components/Editor.tsx handles creation, changes, pause and deletion. Billing frequency uses an animated two-button selector.
-3. Brand.tsx renders local service marks from Simple Icons or an initial. Landscape.tsx draws the spending illustration with SVG.
+3. Brand.tsx renders local service marks from Simple Icons or an initial. The tiled grain in src/app/grain.svg gives the warm neutral surfaces a subtle texture.
 4. Use demo data only on shared devices. There is no server sync. Clearing site data resets all local changes.
 
 ## 4. Run the dashboard demo
@@ -123,3 +123,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **4.5** Verified personal settings survive reload and a confirmed demo reset. All nine Edge regression tests, three billing tests and the production build passed.
 
 **Landing refinement** The sample receipt switches between seven and fourteen days. Verified both totals and no horizontal overflow at 360, 768 and 1440 pixels.
+
+**Palette refinement** Warm gray backgrounds, cream panels and muted sage and clay accents replace the landscape treatment across the site. The production build and ten Edge checks passed. Landing tests capture three widths in test-results.

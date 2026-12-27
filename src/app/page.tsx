@@ -60,8 +60,8 @@ export default function Landing() {
             data-rise
             className="mx-auto mt-6 max-w-[29rem] text-base leading-relaxed text-stone-600 sm:text-lg"
           >
-            See what?s due next, track your monthly spending and try out savings
-            before you cancel a plan.
+            See upcoming bills, track monthly spending and check how much you
+            could save by dropping a plan.
           </p>
           <div
             data-rise
@@ -96,7 +96,7 @@ export default function Landing() {
         </p>
         <SavingsPreview />
       </section>
-      <footer className="mx-auto flex max-w-6xl justify-between border-t border-teal-950/10 px-6 py-8 text-sm">
+      <footer className="mx-auto flex max-w-6xl justify-between border-t border-[#282e25]/10 px-6 py-8 text-sm">
         <b>Subtrack</b>Stored in this browser
       </footer>
     </main>

@@ -31,12 +31,12 @@ export function Editor({
       aria-label="Subscription details"
       ref={dialog}
       onCancel={close}
-      className="m-auto w-[min(92vw,430px)] rounded-3xl backdrop:bg-black/35"
+      className="m-auto bg-[#f8f5ed] text-stone-900 w-[min(92vw,430px)] rounded-3xl backdrop:bg-stone-950/35"
     >
       <motion.form
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="grid gap-4 p-6 text-sm [&_input]:mt-1 [&_input]:block [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-gray-200 [&_input]:p-3 [&_button]:cursor-pointer"
+        className="grid gap-4 p-6 text-sm [&_input]:mt-1 [&_input]:block [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-stone-200 [&_input]:p-3 [&_button]:cursor-pointer"
         onSubmit={(e) => {
           e.preventDefault();
           const data = new FormData(e.currentTarget);
@@ -94,7 +94,7 @@ export function Editor({
             defaultValue={plan?.price}
           />
         </label>
-        <div className="flex rounded-xl bg-gray-100 p-1">
+        <div className="flex rounded-xl bg-[#eae6dc] p-1">
           {["Monthly", "Yearly"].map((label, i) => (
             <button
               type="button"
@@ -107,7 +107,7 @@ export function Editor({
                 <>
                   <motion.span
                     layoutId="cycle"
-                    className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                    className="absolute inset-0 rounded-lg bg-[#f8f5ed] shadow-sm"
                   />
                   <Check size={16} className="relative" />
                 </>
@@ -159,7 +159,7 @@ export function Editor({
         )}
         <motion.button
           whileTap={{ scale: 0.97 }}
-          className="rounded-xl bg-teal-900 p-3 font-semibold text-white"
+          className="rounded-xl bg-[#353d32] p-3 font-semibold text-[#faf7ef]"
         >
           Save subscription
         </motion.button>
