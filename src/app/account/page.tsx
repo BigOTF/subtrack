@@ -29,10 +29,7 @@ export default async function Account() {
             sign-in is unavailable until Neon Auth is configured.
           </div>
         )}
-        <a
-          className="mt-6 block text-sm underline"
-          href="/dashboard?workspace=demo"
-        >
+        <a className="mt-6 block text-sm underline" href="/#demo">
           Explore demo
         </a>
       </section>

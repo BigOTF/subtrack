@@ -20,7 +20,7 @@ export function AccountForm({ email }: { email?: string }) {
       const credentials = {
         email: String(data.get("email")).trim(),
         password: String(data.get("password")),
-        callbackURL: location.origin + "/account",
+        callbackURL: location.origin + "/dashboard",
       };
       const result = signup
         ? await client.signUp.email({
@@ -37,7 +37,7 @@ export function AccountForm({ email }: { email?: string }) {
         mode(false);
         return;
       }
-      location.replace("/account");
+      location.replace("/dashboard");
     } catch {
       show("Unable to connect. Please try again.");
     } finally {

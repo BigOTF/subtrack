@@ -15,11 +15,15 @@ export type Profile = {
 export function Settings({
   profile,
   save,
+  busy = false,
+  error = "",
   close,
   reset,
 }: {
   profile: Profile;
   save: (p: Profile) => void;
+  busy?: boolean;
+  error?: string;
   close: () => void;
   reset?: () => void;
 }) {
@@ -29,7 +33,7 @@ export function Settings({
   const [reduce, set] = useState(!!profile.reduce);
   const [confirm, ask] = useState(false);
   return (
-    <Modal label="Workspace settings" close={close}>
+    <Modal busy={busy} error={error} label="Workspace settings" close={close}>
       <form
         className="grid grid-cols-1 gap-5 p-5 sm:p-7"
         onSubmit={(e) => {

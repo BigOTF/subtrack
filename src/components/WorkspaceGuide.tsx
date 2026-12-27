@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 const questions = [
   [
     "How do I add my first subscription?",
-    "Choose a display currency, then enter the service name, price and next billing date. Choose monthly or yearly billing. You can add more services whenever you like.",
+    "Sign in, then enter the service name, price and next billing date. Choose monthly or yearly billing. You can add more services whenever you like.",
   ],
   [
     "Do I need to connect my bank?",
@@ -17,11 +17,11 @@ const questions = [
   ],
   [
     "Will my demo changes carry over?",
-    "Your personal workspace starts empty. Preview edits stay on this page, and the demo workspace keeps its own list.",
+    "The preview uses sample plans. Sign in to create your own subscriptions.",
   ],
   [
     "Where is my data saved?",
-    "Local plans stay in this browser. Clearing site data removes them. With an account, use Save to account to keep a separate copy in Neon.",
+    "Your subscriptions are saved to your account automatically.",
   ],
 ] as const;
 
@@ -43,11 +43,11 @@ export function WorkspaceGuide() {
           <em className="font-serif font-normal text-[#07695d]">yours.</em>
         </h2>
         <p className="mx-auto mt-4 max-w-sm text-base leading-relaxed text-neutral-600 lg:mx-0">
-          Start with one bill you already pay. You can track it here without
-          creating an account.
+          Start with one bill you already pay. Create an account to track
+          renewals.
         </p>
         <a
-          href="/dashboard?workspace=personal"
+          href="/dashboard"
           className="group mt-7 inline-flex items-center gap-3 rounded-full bg-[#07574e] bg-[url(./grain.svg)] px-6 py-3.5 font-semibold text-white hover:bg-[#092d29]"
         >
           Open my workspace{" "}

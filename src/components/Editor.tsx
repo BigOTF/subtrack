@@ -12,12 +12,16 @@ import type { Plan } from "@/types/subscription";
 export function Editor({
   defaultCurrency = "USD",
   plan,
+  busy = false,
+  error = "",
   close,
   save,
   remove,
 }: {
   defaultCurrency?: Currency;
   plan?: Plan;
+  busy?: boolean;
+  error?: string;
   close: () => void;
   save: (p: Plan) => void;
   remove: () => void;
@@ -37,7 +41,7 @@ export function Editor({
   const [paused, pause] = useState(plan?.paused ?? false);
   const [confirm, ask] = useState(false);
   return (
-    <Modal label="Subscription details" close={close}>
+    <Modal busy={busy} error={error} label="Subscription details" close={close}>
       <motion.form
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

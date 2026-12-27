@@ -7,13 +7,11 @@ import { tabs, icons } from "@/constants/navigation";
 import { DashboardContext } from "@/hooks/useDashboard";
 import type { Plan } from "@/types/subscription";
 import DashboardView from "./DashboardView";
-import { Editor } from "./Editor";
 
 const sampleDate = new Date(2026, 0, 1);
 const initialPlans = demo(sampleDate);
 export function DashboardPreview() {
   const [tab, navigate] = useState(0);
-  const [edit, open] = useState<Plan | null>();
   const [plans, setPlans] = useState<Plan[]>();
   const [version, refresh] = useState(0);
   useEffect(() => setPlans(demo(new Date())), []);
@@ -25,6 +23,7 @@ export function DashboardPreview() {
   return (
     <MotionConfig reducedMotion="user">
       <section
+        id="demo"
         aria-label="Interactive dashboard preview"
         className="rounded-[26px] border border-black/10 bg-[#c5eee6] bg-[url(./grain.svg)] p-1.5 shadow-[0_24px_60px_-34px_#07483c77] sm:p-3 [&_button]:cursor-pointer"
       >
@@ -73,7 +72,7 @@ export function DashboardPreview() {
                 {tabs[tab]}
               </h2>
               <button
-                onClick={() => open(null)}
+                onClick={() => location.assign("/dashboard")}
                 className="flex items-center gap-1 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] px-3 py-3 text-sm font-semibold text-white"
               >
                 <Plus size={17} />
@@ -81,7 +80,10 @@ export function DashboardPreview() {
               </button>
             </div>
             <DashboardContext.Provider
-              value={{ plans: plans ?? initialPlans, open }}
+              value={{
+                plans: plans ?? initialPlans,
+                open: () => location.assign("/dashboard"),
+              }}
             >
               <DashboardView
                 key={version + "-" + tab}
@@ -92,24 +94,6 @@ export function DashboardPreview() {
             </DashboardContext.Provider>
           </div>
         </div>
-        {plans && edit !== undefined && (
-          <Editor
-            plan={edit ?? undefined}
-            close={() => open(undefined)}
-            save={(p) => {
-              setPlans(
-                edit
-                  ? plans.map((item) => (item.id === p.id ? p : item))
-                  : [p, ...plans],
-              );
-              open(undefined);
-            }}
-            remove={() => {
-              setPlans(plans.filter((item) => item.id !== edit?.id));
-              open(undefined);
-            }}
-          />
-        )}
       </section>
     </MotionConfig>
   );

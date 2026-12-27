@@ -78,13 +78,13 @@ export default function Landing() {
             className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
           >
             <a
-              href="/dashboard?workspace=personal"
+              href="/dashboard"
               className="flex items-center gap-3 rounded-full bg-[#0d0e0e] bg-[url(./grain.svg)] px-6 py-3.5 font-semibold text-white hover:bg-neutral-800"
             >
               Get started <ArrowRight size={17} />
             </a>
             <a
-              href="/dashboard?workspace=demo"
+              href="/#demo"
               className="flex items-center gap-1.5 py-3 font-semibold hover:underline"
             >
               Explore demo <ArrowUpRight size={17} />
