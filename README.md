@@ -32,7 +32,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 
 #### B. Give visitors a clear starting point
 
-- [ ] **4. Build the landing page at `/`.** Show a real dashboard preview, a short explanation of upcoming charges and a working savings example. Reuse the landscape, typography and palette. “Explore demo” should open a populated dashboard in one click.
+- [x] **4. Build the landing page at `/`.** Show a real dashboard preview, a short explanation of upcoming charges and a working savings example. Reuse the landscape, typography and palette. “Explore demo” should open a populated dashboard in one click.
 - [ ] **5. Build onboarding at `/onboarding`.** Let visitors start with an empty workspace, set a monthly budget and add their first service. Keep demo data separate from personal entries. Verify switching to the demo and back preserves both workspaces.
 - [ ] **6. Add settings.** Replace the sample profile with an editable display name, budget and reduced-motion preference. Persist changes locally. Confirm that resetting the demo leaves personal entries untouched.
 
@@ -111,3 +111,5 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 **3.5** Summary and service matching are separate modules. The editor previews bundled logos for 19 services including plan suffixes such as Spotify Premium. Unknown services use an initial. TypeScript passed.
 
 **4.1** The landing page at / introduces renewal tracking. The Explore demo link reached Overview in the browser test.
+
+**4.2** The sample uses the dashboard Summary component. Selecting Spotify showed a yearly saving of 143.88 USD without writing any plans.

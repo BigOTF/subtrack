@@ -1,5 +1,5 @@
-﻿"use client"
-import Link from "next/link"
+"use client"
+import {SavingsPreview} from "@/components/SavingsPreview";import Link from "next/link"
 import {Layers,ArrowUpRight,ArrowRight,CalendarDays} from "lucide-react"
 import {Landscape} from "@/components/Landscape"
 import {Brand} from "@/components/Brand"
@@ -28,6 +28,6 @@ return <main className="min-h-screen bg-[#fafbf7] font-['DM_Sans_Variable'] text
 <div className="mb-3 flex items-center gap-2 text-sm font-bold"><CalendarDays size={18}/>Upcoming renewals</div>
 {[["Spotify","Tomorrow","$11.99"],["Netflix","In 3 days","$17.99"],["Figma","In 5 days","$16.00"]].map(([name,date,price])=><div key={name} className="flex items-center gap-3 border-b border-black/8 py-4"><Brand name={name}/><div><b>{name}</b><p className="text-xs text-teal-950/75">{date}</p></div><b className="ml-auto">{price}</b></div>)}
 <div className="flex justify-between pt-5 text-sm">Next 7 days <b>$45.98</b></div></div></div></section>
-<section id="how" className="mx-auto max-w-6xl px-6 py-20"><h2 className="text-4xl font-semibold tracking-tight">A clearer monthly total</h2><p className="mt-4 max-w-xl leading-relaxed">Enter each service and its billing date. Subtrack counts a $120 yearly subscription as $10 per month and shows the full $120 on its renewal date.</p></section>
+<section id="how" className="mx-auto max-w-6xl px-6 py-20"><h2 className="text-4xl font-semibold tracking-tight">A clearer monthly total</h2><p className="mt-4 max-w-xl leading-relaxed">Enter each service and its billing date. Subtrack counts a $120 yearly subscription as $10 per month and shows the full $120 on its renewal date.</p><SavingsPreview/></section>
 <footer className="mx-auto flex max-w-6xl justify-between border-t border-teal-950/10 px-6 py-8 text-sm"><b>Subtrack</b>Stored in this browser</footer></main>
 }
