@@ -26,11 +26,11 @@ export default function Landing() {
     return () => ctx.revert();
   }, [reduce]);
   return (
-    <main className="min-h-screen bg-[#eeeae1] font-['DM_Sans_Variable'] text-[#302f29]">
+    <main className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] font-['DM_Sans_Variable'] text-[#17191a]">
       <ScrollProgress />
-      <header className="mx-auto flex h-20 max-w-6xl border-b border-stone-400/40 items-center justify-between px-5 sm:px-10">
+      <header className="mx-auto flex h-20 max-w-6xl border-b border-neutral-400/40 items-center justify-between px-5 sm:px-10">
         <div className="flex items-center gap-2 text-2xl font-extrabold tracking-tight">
-          <Layers className="size-9 rounded-xl bg-[#434e40] p-1.5 text-[#faf7ef]" />
+          <Layers className="size-9 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] p-1.5 text-white" />
           Subtrack
         </div>
         <Link
@@ -52,13 +52,13 @@ export default function Landing() {
           >
             Your subscriptions,
             <br />
-            <em className="font-serif font-normal tracking-[-.055em] text-[#765541]">
+            <em className="font-serif font-normal tracking-[-.055em] text-[#07695d]">
               in plain sight.
             </em>
           </h1>
           <p
             data-rise
-            className="mx-auto mt-6 max-w-[29rem] text-base leading-relaxed text-stone-600 sm:text-lg"
+            className="mx-auto mt-6 max-w-[29rem] text-base leading-relaxed text-neutral-600 sm:text-lg"
           >
             See upcoming bills, track monthly spending and check how much you
             could save by dropping a plan.
@@ -69,7 +69,7 @@ export default function Landing() {
           >
             <a
               href="/dashboard?workspace=personal"
-              className="flex items-center gap-3 rounded-full bg-[#353d32] px-6 py-3.5 font-semibold text-[#faf7ef] hover:bg-stone-800"
+              className="flex items-center gap-3 rounded-full bg-[#0d0e0e] bg-[url(./grain.svg)] px-6 py-3.5 font-semibold text-white hover:bg-neutral-800"
             >
               Get started <ArrowRight size={17} />
             </a>
@@ -96,7 +96,7 @@ export default function Landing() {
         </p>
         <SavingsPreview />
       </section>
-      <footer className="mx-auto flex max-w-6xl justify-between border-t border-[#282e25]/10 px-6 py-8 text-sm">
+      <footer className="mx-auto flex max-w-6xl justify-between border-t border-[#092d29]/10 px-6 py-8 text-sm">
         <b>Subtrack</b>Stored in this browser
       </footer>
     </main>

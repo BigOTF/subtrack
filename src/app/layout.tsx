@@ -7,12 +7,8 @@ export const metadata = {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-[#eeeae1] selection:bg-[#d6bfaa]">
+      <body className="bg-[#fbfcfc] bg-[url(./grain.svg)] selection:bg-[#a1e2d6]">
         {children}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-50 bg-[url(./grain.svg)] opacity-[.065] mix-blend-multiply"
-        />
       </body>
     </html>
   );

@@ -11,7 +11,7 @@ export function ScrollProgress({ minimize = false }: { minimize?: boolean }) {
     <>
       <motion.div
         aria-hidden
-        className="fixed inset-x-0 top-0 z-10 h-0.5 origin-left bg-[#54624d]"
+        className="fixed inset-x-0 top-0 z-10 h-0.5 origin-left bg-[#016e61]"
         style={{ scaleX: scrollYProgress }}
       />
       {show && (
@@ -25,7 +25,7 @@ export function ScrollProgress({ minimize = false }: { minimize?: boolean }) {
               behavior: reduced ? "instant" : "smooth",
             })
           }
-          className="fixed bottom-4 right-4 z-10 rounded-full bg-[#353d32] p-3 text-[#faf7ef] shadow-lg"
+          className="fixed bottom-4 right-4 z-10 rounded-full bg-[#0d0e0e] bg-[url(./grain.svg)] p-3 text-white shadow-lg"
         >
           <ArrowUp size={18} />
         </motion.button>

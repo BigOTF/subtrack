@@ -39,17 +39,17 @@ export default function Onboarding() {
   }
   return (
     <MotionConfig reducedMotion="user">
-      <main className="relative isolate grid min-h-svh place-items-center bg-[#eae5d9] px-4 py-12 font-['DM_Sans_Variable'] text-[#353d32]">
-        <div className="w-full max-w-md rounded-[32px] bg-[#f8f5ed] p-7 shadow-xl sm:p-10">
+      <main className="relative isolate grid min-h-svh place-items-center bg-[#f9fbfb] bg-[url(./grain.svg)] px-4 py-12 font-['DM_Sans_Variable'] text-[#101414]">
+        <div className="w-full max-w-md rounded-[32px] bg-white bg-[url(./grain.svg)] p-7 shadow-xl sm:p-10">
           <Link href="/" className="flex items-center gap-2 text-sm">
             <ArrowLeft size={16} />
             Subtrack
           </Link>
-          <div className="my-7 h-1 rounded-full bg-[#e5e5d9]">
+          <div className="my-7 h-1 rounded-full bg-[#e4f5f0]">
             <motion.div
               initial={false}
               animate={{ width: step ? "100%" : "50%" }}
-              className="h-full rounded-full bg-[#54624d]"
+              className="h-full rounded-full bg-[#016e61]"
             />
           </div>
           {!step ? (
@@ -75,7 +75,7 @@ export default function Onboarding() {
                 name={profile.name}
                 budget={profile.budget || ""}
               />
-              <button className="mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#353d32] p-4 font-semibold text-[#faf7ef]">
+              <button className="mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-4 font-semibold text-white">
                 Continue <ArrowRight size={18} />
               </button>
             </form>
@@ -90,7 +90,7 @@ export default function Onboarding() {
               </p>
               <button
                 onClick={() => edit(true)}
-                className="my-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#353d32] p-4 font-semibold text-[#faf7ef]"
+                className="my-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-4 font-semibold text-white"
               >
                 <Plus size={18} />
                 Add first service

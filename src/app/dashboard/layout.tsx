@@ -67,21 +67,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [loaded, tab, reduced]);
   if (!plans)
     return (
-      <main className="grid min-h-screen place-items-center text-[#434e40]">
+      <main className="grid min-h-screen place-items-center text-[#07574e]">
         <Layers className="motion-safe:animate-pulse" />
       </main>
     );
   return (
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
-      <div className="min-h-screen bg-[#eeeae1] pb-16 font-['DM_Sans_Variable'] text-[#302f29] [&_button]:cursor-pointer">
+      <div className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] pb-16 font-['DM_Sans_Variable'] text-[#17191a] [&_button]:cursor-pointer">
         <ScrollProgress minimize={profile.reduce} />
-        <header className="border-b border-black/7 bg-[#f8f5ed]">
+        <header className="border-b border-black/7 bg-white bg-[url(./grain.svg)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-9 lg:flex-nowrap">
             <Link
               href="/"
               className="flex items-center gap-2 text-2xl font-extrabold tracking-[-1.2px]"
             >
-              <Layers className="size-9 rounded-xl bg-[#434e40] p-1.5 text-[#faf7ef]" />
+              <Layers className="size-9 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] p-1.5 text-white" />
               Subtrack
             </Link>
             <nav
@@ -99,14 +99,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     className={
                       "relative flex flex-col items-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-semibold sm:flex-row sm:px-4 sm:text-sm " +
                       (tab === i
-                        ? "text-[#353d32]"
-                        : "text-stone-600 hover:text-[#434e40]")
+                        ? "text-[#101414]"
+                        : "text-neutral-600 hover:text-[#07574e]")
                     }
                   >
                     {tab === i && (
                       <motion.span
                         layoutId="nav"
-                        className="absolute inset-0 rounded-2xl bg-[#dfdfce] sm:rounded-full"
+                        className="absolute inset-0 rounded-2xl bg-[#d4f2eb] bg-[url(./grain.svg)] sm:rounded-full"
                       />
                     )}
                     <Icon className="relative" size={17} />
@@ -117,7 +117,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </nav>
             <div className="flex items-center gap-1">
               <a
-                className="flex items-center gap-2 rounded-full bg-[#e5e5d9] px-3 py-2 text-xs font-bold text-[#353d32]"
+                className="flex items-center gap-2 rounded-full bg-[#e4f5f0] px-3 py-2 text-xs font-bold text-[#101414]"
                 href={
                   space === "demo"
                     ? "/dashboard?workspace=personal"
@@ -128,7 +128,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </a>
               <button
                 aria-label="Workspace settings"
-                className="rounded-full p-2 hover:bg-[#e5e5d9]"
+                className="rounded-full p-2 hover:bg-[#e4f5f0]"
                 onClick={() => toggle(true)}
               >
                 <Settings2 size={19} />
@@ -142,7 +142,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               aria-label={tabs[tab]}
               className="text-xl font-bold tracking-[-1px] sm:text-[34px]"
             >
-              <span className="mb-2 block text-xs font-semibold tracking-normal text-[#54624d]">
+              <span className="mb-2 block text-xs font-semibold tracking-normal text-[#016e61]">
                 <span className="block max-w-[40vw] truncate">
                   {profile.name} &middot; {money(profile.budget)} budget
                 </span>
@@ -152,7 +152,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => open(null)}
-              className="flex items-center gap-1 rounded-xl bg-[#434e40] px-2 sm:px-4 py-3 text-sm font-semibold text-[#faf7ef] hover:bg-[#282e25]"
+              className="flex items-center gap-1 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] px-2 sm:px-4 py-3 text-sm font-semibold text-white hover:bg-[#092d29]"
             >
               <Plus size={18} />
               <span>

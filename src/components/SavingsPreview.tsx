@@ -13,10 +13,10 @@ export function SavingsPreview() {
     <MotionConfig reducedMotion="user">
       <div className="mt-9">
         <Summary active={kept} />
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#353d32] p-6 text-[#faf7ef]">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-6 text-white">
           <div>
             <h3 className="text-xl font-semibold">What would you drop?</h3>
-            <p className="mt-1 text-sm text-[#dddccc]">
+            <p className="mt-1 text-sm text-[#d4f2eb]">
               Choose a sample plan to see how the dashboard changes.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -35,8 +35,8 @@ export function SavingsPreview() {
                       )
                     }
                     className={
-                      "flex cursor-pointer items-center gap-2 rounded-2xl p-2 pr-3 text-sm font-semibold text-[#282e25] " +
-                      (off ? "bg-[#c7cead]" : "bg-[#f8f5ed]")
+                      "flex cursor-pointer items-center gap-2 rounded-2xl p-2 pr-3 text-sm font-semibold text-[#092d29] " +
+                      (off ? "bg-[#aceadc] bg-[url(./grain.svg)]" : "bg-white bg-[url(./grain.svg)]")
                     }
                   >
                     <Brand name={p.name} />

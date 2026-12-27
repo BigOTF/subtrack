@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { CalendarDays, CalendarRange } from "lucide-react";
 import { motion, MotionConfig } from "framer-motion";
 import { demo } from "@/constants/demo";
@@ -13,11 +13,11 @@ export function RenewalPreview() {
     <MotionConfig reducedMotion="user">
       <section
         aria-label="Sample upcoming renewals"
-        className="mx-auto max-w-4xl rounded-[26px] border border-[#39362e]/15 bg-[#f8f5ed] px-5 py-5 shadow-[0_14px_40px_-25px_#493e32aa] sm:px-8 sm:py-7"
+        className="mx-auto max-w-4xl rounded-[26px] border border-[#1b3331]/15 bg-[#d5f3ec] bg-[url(./grain.svg)] px-5 py-5 shadow-[0_14px_40px_-25px_#243130aa] sm:px-8 sm:py-7"
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-stone-600">
+            <p className="text-sm font-medium text-neutral-600">
               Upcoming renewals
             </p>
             <div aria-live="polite" className="mt-1 flex items-baseline gap-2">
@@ -29,10 +29,10 @@ export function RenewalPreview() {
               >
                 {money(bills.reduce((sum, p) => sum + p.price, 0))}
               </motion.b>
-              <span className="text-sm text-stone-600">in {days} days</span>
+              <span className="text-sm text-neutral-600">in {days} days</span>
             </div>
           </div>
-          <div className="flex rounded-full bg-[#e9e5db] p-1">
+          <div className="flex rounded-full bg-[#b5e2d9] bg-[url(./grain.svg)] p-1">
             {[7, 14].map((n) => {
               const Icon = n === 7 ? CalendarDays : CalendarRange;
               return (
@@ -45,7 +45,7 @@ export function RenewalPreview() {
                   {days === n && (
                     <motion.span
                       layoutId="period"
-                      className="absolute inset-0 rounded-full bg-[#faf7ef] shadow-sm"
+                      className="absolute inset-0 rounded-full bg-white bg-[url(./grain.svg)] shadow-sm"
                     />
                   )}
                   <Icon size={16} className="relative" />
@@ -55,7 +55,7 @@ export function RenewalPreview() {
             })}
           </div>
         </div>
-        <div className="mt-5 grid gap-x-7 border-t border-dashed border-stone-400/60 sm:grid-cols-3">
+        <div className="mt-5 grid gap-x-7 border-t border-dashed border-teal-900/25 sm:grid-cols-3">
           {bills.map((plan) => {
             const day = Number(plan.date.slice(-2)) - 1;
             return (
@@ -68,7 +68,7 @@ export function RenewalPreview() {
                 <Brand name={plan.name} />
                 <div>
                   <b className="text-sm">{plan.name}</b>
-                  <p className="text-xs text-stone-600">
+                  <p className="text-xs text-neutral-600">
                     {day === 1 ? "Tomorrow" : "In " + day + " days"}
                   </p>
                 </div>

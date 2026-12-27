@@ -5,8 +5,8 @@ import { total, money } from "@/utils/billing";
 export function Summary({ active }: { active: Plan[] }) {
   return (
     <div className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
-      <section className="relative isolate overflow-hidden rounded-3xl border border-stone-900/10 bg-[#dadbc9]">
-        <div className="p-7 text-[#353d32] sm:p-8">
+      <section className="relative isolate overflow-hidden rounded-3xl border border-neutral-900/10 bg-[#c5eee6] bg-[url(./grain.svg)]">
+        <div className="p-7 text-[#101414] sm:p-8">
           <p className="flex items-center gap-2 text-sm font-semibold">
             <WalletCards size={19} />
             Monthly spend
@@ -14,12 +14,12 @@ export function Summary({ active }: { active: Plan[] }) {
           <div className="mt-1 text-[clamp(1.6rem,9vw,3rem)] break-words font-bold tracking-[-2.5px] sm:text-[58px]">
             {money(total(active))}
           </div>
-          <div className="mt-8 border-t border-stone-800/15 pt-5 flex gap-5 text-xs font-medium sm:gap-8 sm:text-sm">
+          <div className="mt-8 border-t border-neutral-800/15 pt-5 flex gap-5 text-xs font-medium sm:gap-8 sm:text-sm">
             <div>
               Annual estimate
               <b className="mt-1 block text-lg">{money(total(active) * 12)}</b>
             </div>
-            <div className="border-l border-[#282e25]/20 pl-5">
+            <div className="border-l border-[#092d29]/20 pl-5">
               Active plans
               <b className="mt-1 block text-lg">{active.length}</b>
             </div>

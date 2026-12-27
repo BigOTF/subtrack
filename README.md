@@ -125,3 +125,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Landing refinement** The sample receipt switches between seven and fourteen days. Verified both totals and no horizontal overflow at 360, 768 and 1440 pixels.
 
 **Palette refinement** Warm gray backgrounds, cream panels and muted sage and clay accents replace the landscape treatment across the site. The production build and ten Edge checks passed. Landing tests capture three widths in test-results.
+
+**Texture update** Replaced beige tones with neutral whites, mint and charcoal. Tailwind applies src/app/grain.svg behind the contents of each surface. The landing tests and production build passed.

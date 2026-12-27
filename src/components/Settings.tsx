@@ -25,7 +25,7 @@ export function Settings({
   return (
     <dialog
       aria-label="Workspace settings"
-      className="m-auto bg-[#f8f5ed] text-stone-900 w-[min(92vw,440px)] rounded-3xl p-7 backdrop:bg-stone-950/35"
+      className="m-auto bg-white bg-[url(./grain.svg)] text-neutral-900 w-[min(92vw,440px)] rounded-3xl p-7 backdrop:bg-neutral-950/35"
       ref={ref}
       onCancel={close}
     >
@@ -59,22 +59,22 @@ export function Settings({
           <span
             className={
               "flex w-12 rounded-full p-1 " +
-              (reduce ? "justify-end bg-[#54624d]" : "bg-stone-300")
+              (reduce ? "justify-end bg-[#016e61]" : "bg-neutral-300")
             }
           >
             <motion.span
               layout
-              className="grid size-5 place-items-center rounded-full bg-[#f8f5ed]"
+              className="grid size-5 place-items-center rounded-full bg-white bg-[url(./grain.svg)]"
             >
               {reduce && <Check size={14} />}
             </motion.span>
           </span>
         </button>
-        <button className="rounded-xl bg-[#353d32] p-3 font-semibold text-[#faf7ef]">
+        <button className="rounded-xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-3 font-semibold text-white">
           Save settings
         </button>
         {reset && (
-          <div className="border-t border-stone-200 pt-4 text-sm">
+          <div className="border-t border-neutral-200 pt-4 text-sm">
             {confirm && (
               <p className="mb-3">
                 Replace all demo entries, including edits, with sample
