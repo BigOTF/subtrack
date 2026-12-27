@@ -1,8 +1,14 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight, CalendarDays, List } from "lucide-react";
 import { motion } from "framer-motion";
 import { useDashboard } from "@/hooks/useDashboard";
-import { chargesInMonth, dayKey, money } from "@/utils/billing";
+import {
+  cashFlow,
+  convertPlans,
+  chargesInMonth,
+  dayKey,
+  money,
+} from "@/utils/billing";
 import { Brand } from "./Brand";
 export function RenewalSwitcher({
   calendar,
@@ -34,11 +40,13 @@ export function RenewalSwitcher({
   );
 }
 export function RenewalCalendar() {
-  const { plans, open } = useDashboard();
+  const { plans, open, budget = 200, currency = "USD", rates } = useDashboard();
   const [selected, select] = useState(() => new Date());
   const y = selected.getFullYear(),
     m = selected.getMonth();
   const start = new Date(y, m, 1);
+  const { included } = convertPlans(plans, currency, rates);
+  const { average, scheduled } = cashFlow(included, start);
   const bills = chargesInMonth(plans, start);
   const days = new Date(y, m + 1, 0).getDate();
   const due = bills.filter((b) => b.day === selected.getDate());
@@ -64,6 +72,46 @@ export function RenewalCalendar() {
           </button>
         </div>
       </div>
+      <section className="mb-6 rounded-2xl border border-black/10 bg-white/60 p-5">
+        <h3 className="text-lg font-semibold">Projected cash flow</h3>
+        <p className="mb-4 text-sm text-neutral-600">
+          Annual bills count in full when due and contribute one twelfth to the
+          monthly average.
+        </p>
+        {[
+          ["Monthly average", average],
+          ["Scheduled charges", scheduled],
+          ["Monthly budget", budget],
+        ].map(([label, value]) => (
+          <div
+            key={label}
+            className="my-3 grid gap-2 sm:grid-cols-[11rem_1fr_auto] sm:items-center"
+          >
+            <span>{label}</span>
+            <div className="h-3 overflow-hidden rounded-full bg-neutral-200">
+              <motion.div
+                initial={false}
+                animate={{
+                  scaleX: Number(value) / Math.max(budget, average, scheduled),
+                }}
+                className={
+                  "h-full origin-left rounded-full " +
+                  (label === "Monthly budget"
+                    ? "bg-neutral-500"
+                    : Number(value) > budget
+                      ? "bg-orange-600"
+                      : "bg-teal-700")
+                }
+              />
+            </div>
+            <b>{money(Number(value), currency)}</b>
+          </div>
+        ))}
+        <p className="text-sm font-semibold">
+          {money(Math.abs(budget - scheduled), currency)}{" "}
+          {scheduled > budget ? "above" : "below"} budget in scheduled charges
+        </p>
+      </section>
       <div className="grid gap-5 lg:grid-cols-[2fr_1fr]">
         <div className="grid grid-cols-7 gap-1 text-center sm:gap-2">
           {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((s) => (

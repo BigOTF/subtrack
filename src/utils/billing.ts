@@ -64,3 +64,19 @@ export function chargesInMonth(plans: Plan[], month: Date) {
     })
     .sort((a, b) => a.day - b.day);
 }
+
+export function cashFlow(plans: Plan[], month: Date) {
+  const recurring = plans.filter(
+    (p) =>
+      !p.paused &&
+      new Date(p.date + "T00:00:00") <=
+        new Date(month.getFullYear(), month.getMonth() + 1, 0),
+  );
+  return {
+    scheduled: chargesInMonth(plans, month).reduce(
+      (sum, b) => sum + b.plan.price,
+      0,
+    ),
+    average: total(recurring),
+  };
+}

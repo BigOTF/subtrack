@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chargesInMonth, renewal, dayKey, total } from "../utils/billing.ts";
+import {
+  cashFlow,
+  chargesInMonth,
+  renewal,
+  dayKey,
+  total,
+} from "../utils/billing.ts";
 test("short months preserve the original day", () => {
   const p = { date: "2026-01-31" };
   assert.equal(dayKey(renewal(p, new Date(2026, 1, 1))), "2026-02-28");
@@ -35,4 +41,16 @@ test("calendar clamps dates and groups same-day charges", () => {
   assert.deepEqual(days(2024, 1), [29, 29]);
   assert.deepEqual(days(2025, 1), [28, 28]);
   assert.deepEqual(days(2025, 2), [31]);
+});
+
+test("annual bill counts once and averages across the year", () => {
+  const plan = { date: "2025-02-10", annual: true, price: 120 };
+  assert.deepEqual(cashFlow([plan], new Date(2026, 1, 1)), {
+    average: 10,
+    scheduled: 120,
+  });
+  assert.deepEqual(cashFlow([plan], new Date(2026, 2, 1)), {
+    average: 10,
+    scheduled: 0,
+  });
 });
