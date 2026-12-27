@@ -14,6 +14,7 @@ import {
   Search,
   ArrowUpRight,
 } from "lucide-react";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import gsap from "gsap";
 import { usePlans } from "@/hooks/usePlans";
 import type { Plan } from "@/types/subscription";
@@ -77,6 +78,7 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#f6f8f7] pb-16 font-['DM_Sans_Variable'] text-[#152925] [&_button]:cursor-pointer">
+        <ScrollProgress />
         <header className="border-b border-black/7 bg-white">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-9 lg:flex-nowrap">
             <button

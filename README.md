@@ -36,3 +36,10 @@ Tailwind runs through PostCSS. globals.css only imports Tailwind. Use GSAP for e
 5. Open Savings and check several plans. Monthly and yearly projections update without editing your subscriptions.
 
 The workspace and profile are illustrative. Prices are in USD. Tracking a change does not modify any actual service or send notifications. Navigation uses local state. The GSAP entrance and Motion interactions respect reduced motion.
+
+## 5. Verification
+
+1. Run `npm test` with Node 24 to check short months, leap years, same-day renewals and monthly totals.
+2. Run `npm run check` and `npm run build`.
+3. For a separate preview use `npm start -- -H 127.0.0.1 -p 4173` and visit http://127.0.0.1:4173. This origin has separate browser storage.
+4. On a narrow screen, scroll down the list and use the arrow to return to the top. ScrollProgress.tsx tracks the native scroll position with Framer Motion.
