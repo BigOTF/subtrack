@@ -225,3 +225,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Appearance** Use the sun or moon in the dashboard header to switch backgrounds. The dashboard cookie remembers the selection in this browser for one year. Cards stay light for readability.
 
 **Savings preview** Compare [dark](docs/savings-1440.png) and [light](docs/light-1440.png) backgrounds. The ring shows the percentage of monthly spending saved. TypeScript and seven targeted browser tests passed.
+
+**Live verification** Run node src/tests/neon-live.mjs with the configured server environment. It checks anonymous Auth, table access, temporary records, owner filtering and version conflicts. All passed. This does not verify inbox delivery or authenticated sessions for two actual users.
