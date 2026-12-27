@@ -183,3 +183,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Modal interactions** Framer Motion handles currency switching and scroll feedback. Outside click or Escape discards unsaved changes.
 
 **Site identity** The folded S appears in the header, preview and footer. Framer Motion shades sticky headers on scroll while preserving browser scrolling.
+
+**Plan editor** Choose a category or keep the existing label. Open Billing date to browse months, select a day or jump to today.

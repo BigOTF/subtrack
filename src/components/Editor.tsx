@@ -1,3 +1,4 @@
+import { PlanField } from "./PlanField";
 import { PriceSuggestions } from "./PriceSuggestions";
 import { CurrencyPicker } from "./CurrencyPicker";
 import type { Currency } from "@/types/subscription";
@@ -80,16 +81,7 @@ export function Editor({
             />
           </div>
         </label>
-        <label>
-          Category
-          <input
-            required
-            pattern=".*\S.*"
-            name="category"
-            maxLength={30}
-            defaultValue={plan?.category ?? "Other"}
-          />
-        </label>
+        <PlanField initial={plan?.category || "Other"} />
         <CurrencyPicker
           label="Billing currency"
           value={currency}
@@ -154,17 +146,7 @@ export function Editor({
             }}
           />
         )}
-        <label>
-          Billing date
-          <input
-            required
-            type="date"
-            min="1900-01-01"
-            max="9999-12-31"
-            name="date"
-            defaultValue={plan?.date ?? dayKey(new Date())}
-          />
-        </label>
+        <PlanField date initial={plan?.date ?? dayKey(new Date())} />
         {plan && (
           <div className="flex justify-between">
             <button

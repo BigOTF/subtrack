@@ -1,4 +1,4 @@
-import {BrandMark} from "@/components/BrandMark"
+import { BrandMark } from "@/components/BrandMark";
 import { useEffect, useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
 import { Plus, RotateCcw } from "lucide-react";
@@ -31,7 +31,7 @@ export function DashboardPreview() {
         <div className="overflow-hidden rounded-[20px] border border-black/10 bg-[#fbfcfc] bg-[url(./grain.svg)] text-left [zoom:.86] lg:[zoom:.8]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 bg-white bg-[url(./grain.svg)] px-4 py-3 sm:px-7">
             <span className="flex items-center gap-2 text-xl font-extrabold tracking-tight">
-              <BrandMark/>
+              <BrandMark />
               Subtrack
             </span>
             <nav

@@ -1,5 +1,5 @@
 "use client";
-import {BrandMark,StickyHeader} from "@/components/BrandMark"
+import { BrandMark, StickyHeader } from "@/components/BrandMark";
 import { CloudControls } from "@/components/CloudControls";
 import { Settings, type Profile } from "@/components/Settings";
 import { UserRound, Settings2 } from "lucide-react";
@@ -88,13 +88,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
       <div className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] pb-16 font-['Segoe_UI',Arial,sans-serif] text-[#17191a] [&_button]:cursor-pointer">
-        <StickyHeader minimize={profile.reduce}  className="sticky top-0 z-30 border-b border-black/7 bg-white bg-[url(./grain.svg)]">
+        <StickyHeader
+          minimize={profile.reduce}
+          className="sticky top-0 z-30 border-b border-black/7 bg-white bg-[url(./grain.svg)]"
+        >
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-4 sm:px-9 xl:flex-nowrap">
             <Link
               href="/"
               className="flex items-center gap-2 text-2xl font-['DM_Sans_Variable'] font-extrabold tracking-[-1.2px]"
             >
-              <BrandMark/>
+              <BrandMark />
               Subtrack
             </Link>
             <nav
