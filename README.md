@@ -75,8 +75,8 @@ Use Tailwind utilities for styling, GSAP for coordinated entrances and Framer Mo
 
 ### Optional follow-up after the frontend release
 
-1. Verify live Neon account isolation, email delivery and account import with configured credentials.
-2. Add opt-in renewal reminders with a time zone, lead time and delivery history. Verify retries cannot send duplicate reminders.
+1. Verify two real Neon sessions and inbox delivery before publishing.
+2. Activate the scheduled renewal emails after provider configuration and approval to deploy.
 3. Add historical analytics once price changes and payments are recorded. Keep estimated spending separate from confirmed payments.
 
 ## 1. Set up the project
@@ -229,3 +229,15 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Live verification** Run node src/tests/neon-live.mjs with the configured server environment. It checks anonymous Auth, table access, temporary records, owner filtering and version conflicts. All passed. This does not verify inbox delivery or authenticated sessions for two actual users.
 
 **Email preferences** Open workspace settings and enable Renewal emails after verifying your address and configuring delivery. Pick 1, 3 or 7 days. The saved device time zone sets the calendar date. Disable the switch and save to opt out.
+
+## Scheduled renewal emails
+
+1. Set up Neon as above. Use Node 24 for the test scripts. Run node src/tests/neon-live.mjs for the anonymous endpoint and temporary database checks. No test emails are sent.
+2. Verify a sending domain in Resend. In the server environment set RESEND_API_KEY, REMINDER_FROM (a verified sender address) and CRON_SECRET (a random private value, at least 32 bytes). Keep these out of client code and Git. Restart the server after changing values.
+3. Verify the user email with Neon. In dashboard settings enable Renewal emails and set the lead time. The workspace stores the device time zone at opt-in. When travelling, settings can adopt the current zone.
+4. Run npm test for the simulated provider and scheduling tests. Run npm run e2e -- onboarding for the isolated opt-in and opt-out tests.
+5. Publishing remains deferred. On a production Vercel deployment, vercel.json requests GET /api/cron/renewals daily at 08:00 UTC (09:00 Lagos). The job expects Authorization Bearer with CRON_SECRET. See [Vercel cron configuration](https://vercel.com/docs/cron-jobs/manage-cron-jobs). A local dev server alone does not run a scheduler. Invoking the configured endpoint can send real email to all eligible users.
+6. The first run creates subtrack_reminder_log. It retains a hashed event key, renewal date, timestamps, status and provider ID. Accepted means provider acceptance. Check Resend for actual delivery. Only active plans coming due tomorrow through the selected window qualify. Enabling late can cause shorter notice.
+7. Inspect failed jobs. An authorized rerun after five minutes and within 23 hours can retry failed or interrupted claims while the plan is eligible. Accepted claims stay blocked. The same [Resend idempotency key](https://resend.com/docs/dashboard/emails/idempotency-keys) is reused. There is no automatic same-day retry schedule. This serial worker targets a small portfolio deployment. Move larger batches to a queue before the 60-second runtime becomes a constraint.
+
+**Reminder verification** Production build, eight automated tests, three browser flows and four live Neon checks passed. Provider delivery was simulated. No emails were sent.

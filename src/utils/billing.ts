@@ -80,3 +80,27 @@ export function cashFlow(plans: Plan[], month: Date) {
     average: total(recurring),
   };
 }
+
+export function reminderDates(
+  plans: Plan[],
+  preference: { days: number; zone: string },
+  now: Date,
+) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: preference.zone,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(now);
+  const part = (name: string) =>
+    Number(parts.find((item) => item.type === name)?.value);
+  const today = new Date(part("year"), part("month") - 1, part("day"));
+  const end = new Date(today);
+  end.setDate(end.getDate() + preference.days);
+  return plans
+    .filter((plan) => !plan.paused)
+    .flatMap((plan) => {
+      const next = renewal(plan, today);
+      return next > today && next <= end ? [{ plan, due: dayKey(next) }] : [];
+    });
+}

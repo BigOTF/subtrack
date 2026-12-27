@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  reminderDates,
   cashFlow,
   chargesInMonth,
   renewal,
@@ -81,4 +82,26 @@ test("CBN common publication date, cross rates and expiry", () => {
   assert.equal(relativeRates(q, "USD").GBP.value, 1.2);
   assert.equal(latestQuotes(usd, [], now), null);
   assert.equal(usable(snapshot, now + 10 * 86400000), false);
+});
+
+test("renewal window uses account date, excludes paused and catches up before due", () => {
+  const plans = [
+    { date: "2026-01-31" },
+    { date: "2026-02-28", paused: true },
+    { date: "2026-03-02" },
+  ];
+  const now = new Date("2026-02-24T23:30Z");
+  const run = (zone, date = now) =>
+    reminderDates(plans, { zone, days: 3 }, date);
+  assert.deepEqual(run("UTC"), []);
+  assert.deepEqual(
+    run("Africa/Lagos").map((r) => r.due),
+    ["2026-02-28"],
+  );
+  assert.equal(run("UTC", new Date("2026-02-27T12:00Z"))[0].due, "2026-02-28");
+  assert.ok(
+    !run("UTC", new Date("2026-02-28T09:00Z")).some(
+      (r) => r.due === "2026-02-28",
+    ),
+  );
 });

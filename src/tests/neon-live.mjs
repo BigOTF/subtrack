@@ -1,3 +1,9 @@
+import {
+  createLog,
+  getAccounts,
+  claimEvent,
+  finishEvent,
+} from "../lib/reminderSql.ts";
 import { neon } from "@neondatabase/serverless";
 import env from "@next/env";
 import assert from "node:assert/strict";
@@ -74,5 +80,61 @@ await check(
     assert.equal(results[2][0].content.plans[0].price, 1600);
     assert.equal(results[3].length, 0);
     assert.deepEqual(results[4], [{ version: 1, content: { plans: [] } }]);
+  },
+);
+
+await check(
+  "Temporary reminder job: eligibility, duplicate and retry claims",
+  async () => {
+    const sql = neon(process.env.DATABASE_URL);
+    function local(query, params = []) {
+      return sql.query(
+        query
+          .replace("CREATE TABLE IF NOT EXISTS", "CREATE TEMPORARY TABLE")
+          .replaceAll("subtrack_reminder_log", "pg_temp.test_log")
+          .replaceAll("subtrack_workspaces", "pg_temp.test_plans")
+          .replaceAll('neon_auth."user"', "pg_temp.test_users"),
+        params,
+      );
+    }
+    const args = ["demo", "2027-01-01", "a", 1, "test@example.invalid"];
+    const claim = () => local(claimEvent, args);
+    const result = await sql.transaction([
+      sql.query(
+        'create temporary table test_users(id text,email text,"emailVerified" boolean,banned boolean) on commit drop',
+      ),
+      sql.query(
+        "create temporary table test_plans(owner_id text,version int,content jsonb) on commit drop",
+      ),
+      sql.query(
+        "insert into pg_temp.test_users values ('a','test@example.invalid',true,false),('b','other@example.invalid',false,false)",
+      ),
+      sql.query(
+        "insert into pg_temp.test_plans select id,1,$1::jsonb from pg_temp.test_users",
+        [
+          JSON.stringify({
+            profile: { reminder: { days: 3, zone: "Africa/Lagos" } },
+          }),
+        ],
+      ),
+      local(createLog + " ON COMMIT DROP"),
+      local(getAccounts),
+      claim(),
+      claim(),
+      local(finishEvent, ["demo", "failed", null]),
+      sql.query(
+        "update pg_temp.test_log set attempted_at=now()-interval '6 minutes'",
+      ),
+      claim(),
+      local(finishEvent, ["demo", "accepted", "simulated"]),
+      sql.query(
+        "update pg_temp.test_log set attempted_at=now()-interval '6 minutes'",
+      ),
+      claim(),
+    ]);
+    assert.deepEqual(
+      [5, 6, 7, 10, 13].map((i) => result[i].length),
+      [1, 1, 0, 1, 0],
+    );
   },
 );
