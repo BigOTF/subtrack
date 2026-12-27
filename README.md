@@ -113,3 +113,5 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 **4.1** The landing page at / introduces renewal tracking. The Explore demo link reached Overview in the browser test.
 
 **4.2** The sample uses the dashboard Summary component. Selecting Spotify showed a yearly saving of 143.88 USD without writing any plans.
+
+**4.3** /onboarding collects a display name and monthly limit. Verified an initial subscription is saved in local storage.
