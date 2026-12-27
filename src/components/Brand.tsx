@@ -1,25 +1,6 @@
-import {
-  siSpotify,
-  siNetflix,
-  siFigma,
-  siGithub,
-  siNotion,
-  siYoutube,
-  siDropbox,
-} from "simple-icons";
-const logos = [
-  siSpotify,
-  siNetflix,
-  siFigma,
-  siNotion,
-  siYoutube,
-  siDropbox,
-  siGithub,
-];
+import { logos, serviceIndex } from "@/constants/services";
 export function Brand({ name }: { name: string }) {
-  const i = logos.findIndex(
-    (l) => l.title.toLowerCase() === name.toLowerCase(),
-  );
+  const i = serviceIndex(name);
   const logo = logos[i];
   return (
     <span
@@ -34,7 +15,8 @@ export function Brand({ name }: { name: string }) {
           "bg-white text-red-600 ring-1 ring-gray-200",
           "bg-blue-600 text-white",
           "bg-black text-white",
-        ][i] || "bg-orange-100 text-orange-800")
+        ][i] ||
+          (logo ? "bg-slate-950 text-white" : "bg-orange-100 text-orange-800"))
       }
     >
       {i === 2 ? (
@@ -50,7 +32,7 @@ export function Brand({ name }: { name: string }) {
           <path d={logo.path} />
         </svg>
       ) : (
-        name[0].toUpperCase()
+        name.trim()[0]?.toUpperCase() || "?"
       )}
     </span>
   );

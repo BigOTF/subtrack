@@ -17,6 +17,9 @@ test("annual plan survives reload, edits, pause, resume and deletion", async ({
   await click("Add subscription");
   await page.getByLabel("Service", { exact: true }).fill("Spotify Premium");
   await page.getByLabel("Price (USD)").fill("120");
+  await expect(
+    page.getByRole("dialog").locator("label svg path").first(),
+  ).toBeAttached();
   await click("Yearly");
   await click("Save subscription");
   await check(10);

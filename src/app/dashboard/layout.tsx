@@ -11,21 +11,14 @@ import {
   CalendarDays,
   PiggyBank,
   Plus,
-  ArrowRight,
-  ChevronRight,
-  Check,
-  Search,
-  ArrowUpRight,
 } from "lucide-react";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import gsap from "gsap";
 import { usePlans } from "@/hooks/usePlans";
 import type { Plan } from "@/types/subscription";
-import { Brand } from "@/components/Brand";
-import { Landscape } from "@/components/Landscape";
+
 import { Editor } from "@/components/Editor";
-import { Breakdown } from "@/components/Breakdown";
-import { total, money, renewal } from "@/utils/billing";
+
 const tabs = ["Overview", "Subscriptions", "Renewals", "Savings"];
 const icons = [LayoutGrid, WalletCards, CalendarDays, PiggyBank];
 const paths = [

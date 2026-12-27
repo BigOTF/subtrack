@@ -1,27 +1,17 @@
 "use client";
-import { useState, useEffect } from "react";
-import { MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import {
-  Layers,
-  LayoutGrid,
-  WalletCards,
-  CalendarDays,
-  PiggyBank,
-  Plus,
   ArrowRight,
   ChevronRight,
   Check,
   Search,
   ArrowUpRight,
 } from "lucide-react";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import gsap from "gsap";
-import { usePlans } from "@/hooks/usePlans";
+import { Summary } from "./Summary";
 import type { Plan } from "@/types/subscription";
 import { Brand } from "@/components/Brand";
-import { Landscape } from "@/components/Landscape";
-import { Editor } from "@/components/Editor";
-import { Breakdown } from "@/components/Breakdown";
+
 import { total, money, renewal } from "@/utils/billing";
 import { useDashboard } from "@/hooks/useDashboard";
 import Link from "next/link";
@@ -51,37 +41,7 @@ export default function DashboardView({ tab }: { tab: number }) {
   return (
     <>
       {" "}
-      {!tab && (
-        <div className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
-          <section className="relative isolate overflow-hidden rounded-3xl bg-teal-100">
-            <div className="absolute inset-0 -z-10 max-sm:-right-32">
-              <Landscape />
-            </div>
-            <div className="p-7 text-[#103f37] sm:p-8">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <WalletCards size={19} />
-                Monthly spend
-              </p>
-              <div className="mt-1 text-[clamp(1.6rem,9vw,3rem)] break-words font-bold tracking-[-2.5px] sm:text-[58px]">
-                {money(total(active))}
-              </div>
-              <div className="mt-10 flex gap-5 text-xs font-medium sm:gap-8 sm:text-sm">
-                <div>
-                  Annual estimate
-                  <b className="mt-1 block text-lg">
-                    {money(total(active) * 12)}
-                  </b>
-                </div>
-                <div className="border-l border-teal-950/20 pl-5">
-                  Active plans
-                  <b className="mt-1 block text-lg">{active.length}</b>
-                </div>
-              </div>
-            </div>
-          </section>
-          <Breakdown plans={active} />
-        </div>
-      )}
+      {!tab && <Summary active={active} />}
       {tab === 3 && (
         <section className="rounded-2xl bg-teal-900 p-6 text-white">
           <h2>Select plans to preview savings without changing them.</h2>

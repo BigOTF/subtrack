@@ -1,3 +1,4 @@
+import { Brand } from "./Brand";
 import { motion } from "framer-motion";
 import { Check, X, Trash2, Pause, Play } from "lucide-react";
 import { useRef, useLayoutEffect, useState } from "react";
@@ -14,6 +15,7 @@ export function Editor({
   save: (p: Plan) => void;
   remove: () => void;
 }) {
+  const [service, setService] = useState(plan?.name ?? "");
   const dialog = useRef<HTMLDialogElement>(null);
   const [annual, cycle] = useState(plan?.annual ?? false);
   const [paused, pause] = useState(plan?.paused ?? false);
@@ -57,13 +59,17 @@ export function Editor({
         </div>
         <label>
           Service
-          <input
-            required
-            pattern=".*\S.*"
-            name="name"
-            maxLength={40}
-            defaultValue={plan?.name}
-          />
+          <div className="flex items-center gap-2">
+            <Brand name={service} />
+            <input
+              onChange={(e) => setService(e.target.value)}
+              required
+              pattern=".*\S.*"
+              name="name"
+              maxLength={40}
+              defaultValue={plan?.name}
+            />
+          </div>
         </label>
         <label>
           Category

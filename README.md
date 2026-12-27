@@ -28,7 +28,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 
 - [x] **1. Verify the editor.** In a separate browser profile, add a $120 yearly plan. Refresh and confirm monthly spend rose by $10. Edit it, pause it, resume it and delete it. Confirm the original total returns. Fix any failures and record the results.
 - [x] **2. Check responsive layouts and accessibility.** Test at 360, 768 and 1440 pixels. Try a long service name, an empty list and a search with no matches. Verify keyboard navigation, Escape, focus return, reduced motion and readable chart values.
-- [ ] **3. Split the dashboard into routes.** Move shared navigation and plan state into a dashboard layout. Extract the list and summary from `src/app/page.tsx`. Give Overview, Subscriptions, Renewals and Savings their own URLs under `/dashboard`. Verify refresh, direct links and browser Back preserve the expected view and data.
+- [x] **3. Split the dashboard into routes.** Move shared navigation and plan state into a dashboard layout. Extract the list and summary from `src/app/page.tsx`. Give Overview, Subscriptions, Renewals and Savings their own URLs under `/dashboard`. Verify refresh, direct links and browser Back preserve the expected view and data.
 
 #### B. Give visitors a clear starting point
 
@@ -107,3 +107,5 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 **3.3** Verified keyboard entry, Tab order, Escape, restored focus and zero plans with reduced motion enabled.
 
 **3.4** Deep links, refresh and browser Back passed for Subscriptions, Renewals and Savings. Overview lives at /dashboard.
+
+**3.5** Summary and service matching are separate modules. The editor previews bundled logos for 19 services including plan suffixes such as Spotify Premium. Unknown services use an initial. TypeScript passed.
