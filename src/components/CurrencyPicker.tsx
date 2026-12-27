@@ -1,5 +1,4 @@
-﻿import { useId } from "react";
-import { Check } from "lucide-react";
+﻿import { Check } from "lucide-react";
 import { motion } from "framer-motion";
 import { currencies, type Currency } from "@/types/subscription";
 export function CurrencyPicker({
@@ -11,31 +10,42 @@ export function CurrencyPicker({
   change: (c: Currency) => void;
   label: string;
 }) {
-  const id = useId();
   return (
-    <fieldset>
-      <legend className="mb-2 text-sm font-semibold">{label}</legend>
-      <div className="flex rounded-xl bg-neutral-100 p-1">
-        {currencies.map((c) => (
-          <button
-            key={c}
-            type="button"
-            aria-pressed={value === c}
-            className="relative flex flex-1 cursor-pointer items-center justify-center gap-1 py-2 text-xs font-semibold"
-            onClick={() => change(c)}
-          >
-            {value === c && (
-              <>
+    <fieldset className="min-w-0">
+      <legend className="mb-2 text-base font-semibold">{label}</legend>
+      <div className="rounded-2xl border border-black/5 bg-neutral-100 p-1">
+        <div className="relative grid grid-cols-4">
+          <motion.span
+            aria-hidden
+            initial={false}
+            animate={{ x: currencies.indexOf(value) * 100 + "%" }}
+            transition={{ type: "spring", stiffness: 460, damping: 36 }}
+            className="absolute inset-y-0 left-0 w-1/4 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] shadow-sm"
+          />
+          {currencies.map((c) => (
+            <motion.button
+              key={c}
+              type="button"
+              aria-pressed={value === c}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => change(c)}
+              className="relative flex min-h-11 cursor-pointer items-center justify-center gap-1 text-sm font-semibold"
+              initial={false}
+              animate={{ color: c === value ? "#ffffff" : "#383e3b" }}
+              transition={{ duration: 0.15 }}
+            >
+              {value === c && (
                 <motion.span
-                  layoutId={id}
-                  className="absolute inset-0 rounded-lg bg-teal-100"
-                />
-                <Check size={13} className="relative" />
-              </>
-            )}
-            <span className="relative">{c}</span>
-          </button>
-        ))}
+                  initial={{ scale: 0.65, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                >
+                  <Check size={15} />
+                </motion.span>
+              )}
+              {c}
+            </motion.button>
+          ))}
+        </div>
       </div>
     </fieldset>
   );

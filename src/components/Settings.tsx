@@ -1,6 +1,7 @@
 import { type Currency } from "@/types/subscription";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { Modal } from "./Modal";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { X, Check, RotateCcw } from "lucide-react";
 import { ProfileFields } from "./ProfileFields";
@@ -24,23 +25,13 @@ export function Settings({
 }) {
   const original = profile.currency ?? "USD";
   const [currency, change] = useState(original);
-  const ref = useRef<HTMLDialogElement>(null);
+
   const [reduce, set] = useState(!!profile.reduce);
   const [confirm, ask] = useState(false);
-  useLayoutEffect(() => {
-    const el = ref.current!;
-    el.showModal();
-    return () => el.close();
-  }, []);
   return (
-    <dialog
-      aria-label="Workspace settings"
-      className="m-auto bg-white bg-[url(./grain.svg)] text-neutral-900 w-[min(92vw,440px)] rounded-3xl p-7 backdrop:bg-neutral-950/35"
-      ref={ref}
-      onCancel={close}
-    >
+    <Modal label="Workspace settings" close={close}>
       <form
-        className="grid gap-6"
+        className="grid grid-cols-1 gap-5 p-5 sm:p-7"
         onSubmit={(e) => {
           e.preventDefault();
           const data = new FormData(e.currentTarget);
@@ -52,7 +43,7 @@ export function Settings({
           });
         }}
       >
-        <h2 className="flex justify-between text-xl font-bold">
+        <h2 className="sticky top-0 z-10 flex items-center justify-between bg-white bg-[url(./grain.svg)] py-2 text-2xl font-semibold tracking-tight">
           {reset ? "Demo" : "Personal"} settings
           <button aria-label="Close" type="button" onClick={close}>
             <X />
@@ -119,6 +110,6 @@ export function Settings({
           </div>
         )}
       </form>
-    </dialog>
+    </Modal>
   );
 }

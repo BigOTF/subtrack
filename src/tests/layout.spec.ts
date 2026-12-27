@@ -35,3 +35,34 @@ test("keyboard dialog and empty workspace", async ({ page }) => {
   await expect(add).toBeFocused();
   await expect(page.getByText("$0.00").first()).toBeVisible();
 });
+
+test("scrollable modals dismiss on backdrop and discard drafts", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 520 });
+  await page.goto("/dashboard");
+  const settings = page.getByRole("button", { name: "Workspace settings" });
+  await settings.click();
+  await page.getByRole("button", { name: "NGN", exact: true }).click();
+  await expect(page.getByLabel("Monthly budget (NGN)")).toBeVisible();
+  await page.mouse.move(170, 250);
+  await page.mouse.wheel(0, 500);
+  await expect
+    .poll(() =>
+      page
+        .locator("dialog > div")
+        .first()
+        .evaluate((el) => el.scrollTop),
+    )
+    .toBeGreaterThan(0);
+  await page.mouse.click(3, 100);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await settings.click();
+  await expect(page.getByLabel("Monthly budget (USD)")).toHaveValue("200");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Add subscription" }).click();
+  await page.getByLabel("Service", { exact: true }).fill("Draft");
+  await page.mouse.click(3, 100);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByText("Draft")).toHaveCount(0);
+});

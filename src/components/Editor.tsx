@@ -4,7 +4,8 @@ import type { Currency } from "@/types/subscription";
 import { Brand } from "./Brand";
 import { motion } from "framer-motion";
 import { Check, X, Trash2, Pause, Play } from "lucide-react";
-import { useRef, useLayoutEffect, useState } from "react";
+import { Modal } from "./Modal";
+import { useState } from "react";
 import { dayKey } from "@/utils/billing";
 import type { Plan } from "@/types/subscription";
 export function Editor({
@@ -30,23 +31,12 @@ export function Editor({
     mark(false);
   }
   const [service, setService] = useState(plan?.name ?? "");
-  const dialog = useRef<HTMLDialogElement>(null);
+
   const [annual, cycle] = useState(plan?.annual ?? false);
   const [paused, pause] = useState(plan?.paused ?? false);
   const [confirm, ask] = useState(false);
-  useLayoutEffect(() => {
-    const modal = dialog.current!;
-    modal.showModal();
-    modal.querySelector("input")?.focus();
-    return () => modal.close();
-  }, []);
   return (
-    <dialog
-      aria-label="Subscription details"
-      ref={dialog}
-      onCancel={close}
-      className="m-auto bg-white bg-[url(./grain.svg)] text-neutral-900 w-[min(92vw,430px)] rounded-3xl backdrop:bg-neutral-950/35"
-    >
+    <Modal label="Subscription details" close={close}>
       <motion.form
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -66,7 +56,7 @@ export function Editor({
           });
         }}
       >
-        <div className="flex justify-between text-xl font-bold">
+        <div className="sticky top-0 z-10 flex items-center justify-between bg-white bg-[url(./grain.svg)] py-2 text-2xl font-semibold tracking-tight">
           {plan ? "Edit" : "Add"} subscription
           <button type="button" aria-label="Close" onClick={close}>
             <X />
@@ -212,6 +202,6 @@ export function Editor({
           Save subscription
         </motion.button>
       </motion.form>
-    </dialog>
+    </Modal>
   );
 }
