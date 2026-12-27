@@ -150,6 +150,7 @@ export function AccountMenu({ name, email }: { name: string; email: string }) {
               </button>
               <h2 className="text-2xl font-bold">Account details</h2>
               <p className="break-all text-slate-600">{email}</p>
+              <Verification email={email} />
             </div>
             <form
               onSubmit={(e) => {
@@ -225,5 +226,36 @@ export function LandingAccount() {
     <a className="text-sm font-semibold text-teal-900" href="/account">
       Sign in
     </a>
+  );
+}
+
+function Verification({ email }: { email: string }) {
+  const { data } = client.useSession();
+  const [note, set] = useState("");
+  if (!data?.user || data.user.emailVerified) return null;
+  return (
+    <button
+      className="text-sm text-teal-800 underline"
+      type="button"
+      disabled={!!note}
+      onClick={async () => {
+        set("Requesting link...");
+        try {
+          const r = await client.sendVerificationEmail({
+            email,
+            callbackURL: location.origin + "/dashboard",
+          });
+          set(
+            r.error
+              ? "Could not send. Reopen details to retry."
+              : "Check your inbox for a verification link.",
+          );
+        } catch {
+          set("Could not send. Reopen details to retry.");
+        }
+      }}
+    >
+      {note || "Send verification link"}
+    </button>
   );
 }

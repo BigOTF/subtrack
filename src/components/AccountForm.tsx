@@ -2,10 +2,35 @@
 import { useState } from "react";
 import { createAuthClient } from "@neondatabase/auth/next";
 const client = createAuthClient();
-export function AccountForm() {
+export function AccountForm({
+  token,
+  invalid = false,
+}: {
+  token?: string;
+  invalid?: boolean;
+}) {
+  const [stage, change] = useState<"login" | "forgot" | "reset" | "verify">(
+    token ? "reset" : invalid ? "forgot" : "login",
+  );
+  const reset = stage === "reset";
+  const login = stage === "login";
   const [signup, mode] = useState(false);
+  const title = {
+    login: signup ? "Create account" : "Sign in",
+    forgot: "Send reset link",
+    verify: "Resend verification email",
+    reset: "Reset password",
+  }[stage];
+  function switchTo(next: typeof stage) {
+    change(next);
+    mode(false);
+    show("");
+  }
+
   const [busy, pending] = useState(false);
-  const [message, show] = useState("");
+  const [message, show] = useState(
+    invalid ? "This link has expired. Request a new one." : "",
+  );
   async function submit(data: FormData) {
     pending(true);
     show("");
@@ -15,6 +40,42 @@ export function AccountForm() {
         password: String(data.get("password")),
         callbackURL: location.origin + "/dashboard",
       };
+      if (stage === "forgot" || stage === "verify") {
+        const result =
+          stage === "forgot"
+            ? await client.requestPasswordReset({
+                email: credentials.email,
+                redirectTo: location.origin + "/account",
+              })
+            : await client.sendVerificationEmail({
+                email: credentials.email,
+                callbackURL: credentials.callbackURL,
+              });
+        show(
+          result.error?.status === 429
+            ? "Please wait before trying again."
+            : "If this address is eligible, check your email for the link.",
+        );
+        return;
+      }
+      if (reset && token) {
+        if (credentials.password !== data.get("confirm")) {
+          show("The passwords must match.");
+          return;
+        }
+        const result = await client.resetPassword({
+          token,
+          newPassword: credentials.password,
+        });
+        if (result.error) {
+          show("This reset link may have expired. Request a new one.");
+          return;
+        }
+        history.replaceState(null, "", "/account");
+        switchTo("login");
+        show("Password updated. Sign in with your new password.");
+        return;
+      }
       const result = signup
         ? await client.signUp.email({
             ...credentials,
@@ -45,9 +106,7 @@ export function AccountForm() {
       }}
       className="mt-6 grid gap-4 [&_input]:mt-1 [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-black/20 [&_input]:p-3 [&_button]:cursor-pointer"
     >
-      <h1 className="text-3xl font-semibold">
-        {signup ? "Create account" : "Sign in"}
-      </h1>
+      <h1 className="text-3xl font-semibold">{title}</h1>
       <>
         {signup && (
           <label>
@@ -55,38 +114,88 @@ export function AccountForm() {
             <input name="name" autoComplete="name" required maxLength={32} />
           </label>
         )}
-        <label>
-          Email
-          <input name="email" type="email" autoComplete="email" required />
-        </label>
-        <label>
-          Password
-          <input
-            type="password"
-            name="password"
-            required
-            minLength={8}
-            autoComplete={signup ? "new-password" : "current-password"}
-          />
-        </label>
+        {!reset && (
+          <label>
+            Email
+            <input name="email" type="email" autoComplete="email" required />
+          </label>
+        )}
+        {(login || reset) && (
+          <label>
+            {reset ? "New password" : "Password"}
+            <input
+              type="password"
+              name="password"
+              required
+              minLength={8}
+              autoComplete={
+                signup || reset ? "new-password" : "current-password"
+              }
+            />
+          </label>
+        )}{" "}
+        {reset && (
+          <label>
+            Confirm new password
+            <input
+              name="confirm"
+              autoComplete="new-password"
+              type="password"
+              minLength={8}
+              required
+            />
+          </label>
+        )}
       </>
       {message && <p role="status">{message}</p>}
       <button
         disabled={busy}
         className="rounded-full bg-teal-900 p-3 font-bold text-white disabled:opacity-60"
       >
-        {busy ? "Please wait" : signup ? "Create account" : "Sign in"}
+        {busy ? "Please wait" : title}
       </button>
 
+      {login && !signup && (
+        <div className="flex flex-wrap justify-between gap-3 text-sm font-semibold text-teal-900">
+          <button
+            disabled={busy}
+            type="button"
+            onClick={() => switchTo("forgot")}
+          >
+            Forgot password?
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => switchTo("verify")}
+          >
+            Verify email
+          </button>
+        </div>
+      )}
+      {reset && (
+        <button type="button" onClick={() => switchTo("forgot")}>
+          Request another link
+        </button>
+      )}
       <button
         type="button"
         disabled={busy}
         onClick={() => {
+          if (!login) {
+            history.replaceState(null, "", "/account");
+            switchTo("login");
+            return;
+          }
           mode(!signup);
           show("");
         }}
       >
-        {signup ? "Already registered? Sign in" : "Create an account"}
+        {!login
+          ? "Back to sign in"
+          : signup
+            ? "Already registered? Sign in"
+            : "Create an account"}
       </button>
     </form>
   );

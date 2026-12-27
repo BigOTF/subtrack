@@ -3,10 +3,19 @@ import Link from "next/link";
 import { getAuth } from "@/lib/auth";
 import { AccountForm } from "@/components/AccountForm";
 export const dynamic = "force-dynamic";
-export default async function Account() {
+export const metadata = {
+  robots: { index: false, follow: false },
+  referrer: "no-referrer",
+};
+export default async function Account({
+  searchParams,
+}: {
+  searchParams: Promise<{ token?: string; error?: string }>;
+}) {
+  const { token, error } = await searchParams;
   const auth = getAuth();
   const session = auth ? (await auth.getSession()).data : null;
-  if (session?.user) redirect("/dashboard");
+  if (session?.user && !token && !error) redirect("/dashboard");
   return (
     <main className="grid min-h-svh place-items-center bg-[#eef2f6] text-[#102238] p-4 font-['DM_Sans_Variable']">
       <section className="w-full max-w-md rounded-3xl border border-black/10 bg-white p-7 shadow-lg">
@@ -14,7 +23,7 @@ export default async function Account() {
           Subtrack
         </Link>
         {auth ? (
-          <AccountForm />
+          <AccountForm token={token} invalid={!!error} />
         ) : (
           <div className="my-6">
             <h1 className="mb-3 text-3xl font-semibold">Sign-in unavailable</h1>

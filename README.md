@@ -245,3 +245,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Gmail verification** Production build, eight automated tests and four live Neon checks passed. The SMTP login check requires Gmail credentials. No email was sent.
 
 **Branded reminders** The production email uses the deployment domain for View renewals. Both HTML and plain text include the original amount. The template test covers escaped service names.
+
+**Account recovery** Use Forgot password or Verify email on /account. Neon sends recovery links to /account and verification links to /dashboard. Unverified members can also request a link in Account details. Allow the deployment origin in Neon. Dashboard branding returns to Overview.

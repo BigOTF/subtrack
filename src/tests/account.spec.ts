@@ -32,3 +32,38 @@ for (const path of [
     await expect(page).toHaveURL(/account/);
     await expect(page.getByLabel("Service", { exact: true })).toHaveCount(0);
   });
+
+test("recovery links and verification use Neon routes", async ({ page }) => {
+  await page.goto("/account");
+  test.skip(!!(await page.getByText("Sign-in unavailable").count()));
+  for (const [name, submit, path] of [
+    ["Forgot password?", "Send reset link", "request-password-reset"],
+    ["Verify email", "Resend verification email", "send-verification-email"],
+  ]) {
+    await page.route("**/api/auth/" + path + "*", (r) =>
+      r.fulfill({ json: { status: true } }),
+    );
+    await page.getByText(name, { exact: true }).click();
+    await page
+      .getByLabel("Email", { exact: true })
+      .fill("demo@example.invalid");
+    await page.getByRole("button", { name: submit }).click();
+    await expect(page.getByRole("status").first()).toContainText(
+      "check your email",
+    );
+    await page.getByText("Back to sign in").click();
+  }
+  await page.route("**/api/auth/reset-password*", (r) =>
+    r.fulfill({ json: { status: true } }),
+  );
+  await page.goto("/account?token=sample");
+  await page
+    .getByLabel("New password", { exact: true })
+    .fill("local-example-1");
+  await page.getByLabel("Confirm new password").fill("local-example-2");
+  await page.getByRole("button", { name: "Reset password" }).click();
+  await expect(page.getByText("The passwords must match.")).toBeVisible();
+  await page.getByLabel("Confirm new password").fill("local-example-1");
+  await page.getByRole("button", { name: "Reset password" }).click();
+  await expect(page.getByText(/Password updated/)).toBeVisible();
+});

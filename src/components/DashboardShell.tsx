@@ -97,7 +97,7 @@ export function DashboardShell({
         >
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-2 sm:px-3 py-4 sm:px-9 xl:flex-nowrap">
             <Link
-              href="/"
+              href="/dashboard"
               className="flex items-center gap-2 text-white group-data-[light=true]/shell:text-slate-950 text-xl sm:text-2xl font-['DM_Sans_Variable'] font-extrabold tracking-[-1.2px]"
             >
               <BrandMark />
