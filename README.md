@@ -27,7 +27,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 #### A. Make the existing demo reliable
 
 - [x] **1. Verify the editor.** In a separate browser profile, add a $120 yearly plan. Refresh and confirm monthly spend rose by $10. Edit it, pause it, resume it and delete it. Confirm the original total returns. Fix any failures and record the results.
-- [ ] **2. Check responsive layouts and accessibility.** Test at 360, 768 and 1440 pixels. Try a long service name, an empty list and a search with no matches. Verify keyboard navigation, Escape, focus return, reduced motion and readable chart values.
+- [x] **2. Check responsive layouts and accessibility.** Test at 360, 768 and 1440 pixels. Try a long service name, an empty list and a search with no matches. Verify keyboard navigation, Escape, focus return, reduced motion and readable chart values.
 - [ ] **3. Split the dashboard into routes.** Move shared navigation and plan state into a dashboard layout. Extract the list and summary from `src/app/page.tsx`. Give Overview, Subscriptions, Renewals and Savings their own URLs under `/dashboard`. Verify refresh, direct links and browser Back preserve the expected view and data.
 
 #### B. Give visitors a clear starting point
@@ -103,3 +103,5 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 **3.1** Run npm run e2e with Edge installed. The editor test verified annual pricing, reload, edit, pause, resume and deletion in a fresh browser context.
 
 **3.2** Layout checks passed at 360, 768 and 1440 pixels with long names and empty search results.
+
+**3.3** Verified keyboard entry, Tab order, Escape, restored focus and zero plans with reduced motion enabled.

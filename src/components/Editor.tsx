@@ -1,6 +1,6 @@
-﻿import { motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Check, X, Trash2, Pause, Play } from "lucide-react";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useLayoutEffect, useState } from "react";
 import { dayKey } from "@/utils/billing";
 import type { Plan } from "@/types/subscription";
 export function Editor({
@@ -18,8 +18,8 @@ export function Editor({
   const [annual, cycle] = useState(plan?.annual ?? false);
   const [paused, pause] = useState(plan?.paused ?? false);
   const [confirm, ask] = useState(false);
-  useEffect(() => {
-    dialog.current?.showModal();
+  useLayoutEffect(() => {
+    const modal=dialog.current!; modal.showModal(); modal.querySelector("input")?.focus(); return ()=>modal.close();
   }, []);
   return (
     <dialog
@@ -122,7 +122,7 @@ export function Editor({
             <button
               className="flex gap-2"
               type="button"
-              onClick={() => pause(!paused)}
+              aria-pressed={paused} onClick={() => pause(!paused)}
             >
               {paused ? (
                 <>

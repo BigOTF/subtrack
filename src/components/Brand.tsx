@@ -1,4 +1,4 @@
-﻿import {
+import {
   siSpotify,
   siNetflix,
   siFigma,
@@ -22,7 +22,7 @@ export function Brand({ name }: { name: string }) {
   );
   const logo = logos[i];
   return (
-    <span
+    <span aria-hidden="true"
       className={
         "grid size-10 shrink-0 place-items-center rounded-xl font-bold " +
         ([

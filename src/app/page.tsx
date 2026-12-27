@@ -51,7 +51,7 @@ export default function Home() {
   if (!plans)
     return (
       <main className="grid min-h-screen place-items-center text-teal-800">
-        <Layers className="animate-pulse" />
+        <Layers className="motion-safe:animate-pulse" />
       </main>
     );
   const active = plans.filter((p) => !p.paused);
@@ -88,7 +88,7 @@ export default function Home() {
               <Layers className="size-9 rounded-xl bg-teal-800 p-1.5 text-white" />
               Subtrack
             </button>
-            <nav className="order-last flex w-full justify-around gap-1 lg:order-none lg:w-auto">
+            <nav aria-label="Dashboard" className="order-last flex w-full justify-around gap-1 lg:order-none lg:w-auto">
               {tabs.map((label, i) => {
                 const Icon = icons[i];
                 return (
@@ -100,7 +100,7 @@ export default function Home() {
                       "relative flex flex-col items-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-semibold sm:flex-row sm:px-4 sm:text-sm " +
                       (tab === i
                         ? "text-teal-900"
-                        : "text-gray-500 hover:text-teal-800")
+                        : "text-gray-600 hover:text-teal-800")
                     }
                   >
                     {tab === i && (
