@@ -28,17 +28,19 @@ export default function Landing() {
   return (
     <main className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] font-['DM_Sans_Variable'] text-[#17191a]">
       <ScrollProgress />
-      <header className="mx-auto flex h-20 max-w-6xl border-b border-neutral-400/40 items-center justify-between px-5 sm:px-10">
-        <div className="flex items-center gap-2 text-2xl font-extrabold tracking-tight">
-          <Layers className="size-9 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] p-1.5 text-white" />
-          Subtrack
+      <header className="sticky top-0 z-30 border-b border-black/10 bg-[#fbfcfc] bg-[url(./grain.svg)]">
+        <div className="mx-auto flex h-16 sm:h-20 max-w-6xl items-center justify-between px-5 sm:px-10">
+          <div className="flex items-center gap-2 text-2xl font-extrabold tracking-tight">
+            <Layers className="size-9 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] p-1.5 text-white" />
+            Subtrack
+          </div>
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-2 text-sm font-bold"
+          >
+            Open dashboard <ArrowUpRight size={17} />
+          </Link>
         </div>
-        <Link
-          href="/dashboard"
-          className="flex items-center gap-2 text-sm font-bold"
-        >
-          Open dashboard <ArrowUpRight size={17} />
-        </Link>
       </header>
 
       <section

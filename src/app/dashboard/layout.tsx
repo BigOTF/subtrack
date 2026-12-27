@@ -67,7 +67,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
       <div className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] pb-16 font-['DM_Sans_Variable'] text-[#17191a] [&_button]:cursor-pointer">
         <ScrollProgress minimize={profile.reduce} />
-        <header className="border-b border-black/7 bg-white bg-[url(./grain.svg)]">
+        <header className="sticky top-0 z-30 border-b border-black/7 bg-white bg-[url(./grain.svg)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-9 lg:flex-nowrap">
             <Link
               href="/"
@@ -155,7 +155,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {(warning || error) && (
             <p>Storage unavailable. Changes may be lost after refresh.</p>
           )}
-          <DashboardContext.Provider value={{ plans, open }}>
+          <DashboardContext.Provider
+            value={{ plans, open, budget: profile.budget }}
+          >
             {children}
           </DashboardContext.Provider>
         </main>

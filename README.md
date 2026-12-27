@@ -131,3 +131,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Interactive dashboard preview** Switch views, edit sample subscriptions and simulate savings in the landing page. Reset preview restores the fixtures. Changes stay in memory. All four landing tests and the production build passed.
 
 **Landing page guide** After the dashboard preview, visitors can expand five common questions and open their personal workspace. The Savings tab still supports simulations. Four landing tests and the production build passed.
+
+**Dashboard refinement** Sticky navigation and the budget gauge passed both mobile scroll checks and the editor lifecycle test.

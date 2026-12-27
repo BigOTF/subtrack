@@ -57,12 +57,10 @@ test("dashboard preview fits the landing page", async ({ page }) => {
       path: test.info().outputPath("landing-" + width + ".png"),
       animations: "disabled",
     });
-    await page
-      .locator("#how")
-      .screenshot({
-        path: test.info().outputPath("guide-" + width + ".png"),
-        animations: "disabled",
-      });
+    await page.locator("#how").screenshot({
+      path: test.info().outputPath("guide-" + width + ".png"),
+      animations: "disabled",
+    });
     await expect(page.locator("body")).toHaveJSProperty("scrollWidth", width);
   }
 });
