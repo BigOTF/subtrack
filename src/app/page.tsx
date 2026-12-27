@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect } from "react";
 import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import {
@@ -26,7 +26,7 @@ import { total, money, renewal } from "@/utils/billing";
 const tabs = ["Overview", "Subscriptions", "Renewals", "Savings"];
 const icons = [LayoutGrid, WalletCards, CalendarDays, PiggyBank];
 const grid =
-  "grid grid-cols-[1fr_auto_20px] sm:grid-cols-[1.4fr_1fr_1fr_auto_20px] items-center gap-3";
+  "grid grid-cols-[minmax(0,1fr)_auto_20px] sm:grid-cols-[1.4fr_1fr_1fr_auto_20px] items-center gap-3";
 export default function Home() {
   const { plans, save, warning } = usePlans();
   const [tab, go] = useState(0);
@@ -125,16 +125,16 @@ export default function Home() {
         </header>
         <main className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-9 sm:pt-10">
           <div className="flex items-center justify-between gap-2">
-            <h1 className="text-2xl font-bold tracking-[-1px] sm:text-[34px]">
+            <h1 className="text-xl font-bold tracking-[-1px] sm:text-[34px]">
               {tabs[tab]}
             </h1>
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => open(null)}
-              className="flex items-center gap-2 rounded-xl bg-[#096654] px-4 py-3 text-sm font-semibold text-white hover:bg-teal-950"
+              className="flex items-center gap-1 rounded-xl bg-[#096654] px-2 sm:px-4 py-3 text-sm font-semibold text-white hover:bg-teal-950"
             >
               <Plus size={18} />
-              Add subscription
+              <span>Add<span className="max-sm:sr-only"> subscription</span></span>
             </motion.button>
           </div>
           {warning && (
@@ -151,7 +151,7 @@ export default function Home() {
                     <WalletCards size={19} />
                     Monthly spend
                   </p>
-                  <div className="mt-1 text-5xl font-bold tracking-[-2.5px] sm:text-[58px]">
+                  <div className="mt-1 text-[clamp(1.6rem,9vw,3rem)] break-words font-bold tracking-[-2.5px] sm:text-[58px]">
                     {money(total(active))}
                   </div>
                   <div className="mt-10 flex gap-5 text-xs font-medium sm:gap-8 sm:text-sm">
@@ -221,7 +221,7 @@ export default function Home() {
                 <span className="hidden sm:block">Next payment</span>Price
               </div>
               {!shown.length && (
-                <p className="py-6">No matching subscriptions.</p>
+                <p className="py-6">{query ? "No matching subscriptions." : "No subscriptions yet. Add your first service."}</p>
               )}
               {shown.map((p) => {
                 const checked = selected.includes(p.id);
@@ -251,7 +251,7 @@ export default function Home() {
                         <span className="hidden truncate text-xs text-gray-500 sm:block">
                           {p.category}
                         </span>
-                        <span className="text-xs text-gray-500 sm:hidden">
+                        <span className="block text-xs text-gray-500 sm:hidden">
                           {p.paused ? "Paused" : date(p)}
                         </span>
                       </span>

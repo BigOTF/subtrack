@@ -1,4 +1,4 @@
-﻿import { monthly, total, money } from "@/utils/billing";
+import { monthly, total, money } from "@/utils/billing";
 import type { Plan } from "@/types/subscription";
 import { motion } from "framer-motion";
 export function Breakdown({ plans }: { plans: Plan[] }) {
@@ -15,7 +15,7 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
   return (
     <section className="rounded-3xl border border-black/7 bg-white p-6">
       <h2 className="text-lg font-bold tracking-tight">Spending by category</h2>
-      <div className="mt-5 flex items-center gap-5">
+      <div className="mt-5 flex items-center gap-3 max-[430px]:flex-col">
         <div className="relative w-[40%] max-w-39">
           <svg viewBox="0 0 100 100" className="-rotate-90">
             <circle
@@ -51,13 +51,13 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
             <b className="text-2xl text-black">{plans.length}</b>Active
           </div>
         </div>
-        <div className="min-w-0 flex-1 space-y-3">
+        <div className="min-w-0 w-full flex-1 space-y-3">
           {rows.map(([label, n], i) => (
             <div key={i} className="flex items-center gap-2 text-[13px]">
               <svg width="10" height="10" className="shrink-0">
                 <circle cx="5" cy="5" r="5" fill={colors[i]} />
               </svg>
-              <span className="truncate">{label}</span>
+              <span className="break-all">{label}</span>
               <b className="ml-auto">{money(n)}</b>
             </div>
           ))}

@@ -101,3 +101,5 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 ## Phase 3 and 4 build log
 
 **3.1** Run npm run e2e with Edge installed. The editor test verified annual pricing, reload, edit, pause, resume and deletion in a fresh browser context.
+
+**3.2** Layout checks passed at 360, 768 and 1440 pixels with long names and empty search results.
