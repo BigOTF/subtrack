@@ -187,3 +187,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Plan editor** Choose a category or keep the existing label. Open Billing date to browse months, select a day or jump to today.
 
 **Subscription lists** Search by service or category. A result count shows how many plans match and shared columns align prices across rows.
+
+**Renewals** Open Calendar and select a forecast bar. The dashed line marks your optional budget. Select a date to filter the agenda and All dates to restore it.
