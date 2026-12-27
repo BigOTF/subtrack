@@ -8,6 +8,7 @@ import {
   Search,
   ArrowUpRight,
 } from "lucide-react";
+import { RenewalCalendar, RenewalSwitcher } from "./RenewalCalendar";
 import { Summary } from "./Summary";
 import type { Plan } from "@/types/subscription";
 import { Brand } from "@/components/Brand";
@@ -27,6 +28,7 @@ export default function DashboardView({
   previewNavigate?: (tab: number) => void;
 }) {
   const { plans, open, currency = "USD", rates, settings } = useDashboard();
+  const [calendar, toggle] = useState(false);
   const [query, search] = useState("");
   const [selected, pick] = useState<string[]>([]);
   const active = plans.filter((p) => !p.paused);
@@ -78,155 +80,162 @@ export default function DashboardView({
           {money(total(included) - savings, currency)} remaining per month
         </section>
       )}
-      <div
-        className={
-          !tab ? "grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]" : ""
-        }
-      >
-        <section className="min-w-0 rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-5 sm:p-6">
-          {!tab ? (
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold tracking-tight">
-                My subscriptions
-              </h2>
-              <Link
-                href="/dashboard/subscriptions"
-                onNavigate={
-                  previewNavigate
-                    ? (e) => {
-                        e.preventDefault();
-                        previewNavigate(1);
-                      }
-                    : undefined
-                }
-                className="flex items-center gap-2 text-base font-semibold text-[#07574e]"
-              >
-                View all <ArrowRight size={16} />
-              </Link>
+      {tab === 2 && <RenewalSwitcher calendar={calendar} toggle={toggle} />}
+      {tab === 2 && calendar ? (
+        <RenewalCalendar />
+      ) : (
+        <div
+          className={
+            !tab ? "grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]" : ""
+          }
+        >
+          <section className="min-w-0 rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-5 sm:p-6">
+            {!tab ? (
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-semibold tracking-tight">
+                  My subscriptions
+                </h2>
+                <Link
+                  href="/dashboard/subscriptions"
+                  onNavigate={
+                    previewNavigate
+                      ? (e) => {
+                          e.preventDefault();
+                          previewNavigate(1);
+                        }
+                      : undefined
+                  }
+                  className="flex items-center gap-2 text-base font-semibold text-[#07574e]"
+                >
+                  View all <ArrowRight size={16} />
+                </Link>
+              </div>
+            ) : (
+              <label className="flex items-center gap-3">
+                <Search size={18} />
+                <input
+                  aria-label="Search"
+                  placeholder="Search services or categories"
+                  className="w-full p-2"
+                  value={query}
+                  onChange={(e) => search(e.target.value)}
+                />
+              </label>
+            )}
+            <div
+              className={
+                grid + " mt-5 pb-3 text-sm font-medium text-neutral-600"
+              }
+            >
+              <span>Service</span>
+              <span className="hidden sm:block">Billing cycle</span>
+              <span className="hidden sm:block">Next payment</span>Price
             </div>
-          ) : (
-            <label className="flex items-center gap-3">
-              <Search size={18} />
-              <input
-                aria-label="Search"
-                placeholder="Search services or categories"
-                className="w-full p-2"
-                value={query}
-                onChange={(e) => search(e.target.value)}
-              />
-            </label>
-          )}
-          <div
-            className={grid + " mt-5 pb-3 text-sm font-medium text-neutral-600"}
-          >
-            <span>Service</span>
-            <span className="hidden sm:block">Billing cycle</span>
-            <span className="hidden sm:block">Next payment</span>Price
-          </div>
-          {!shown.length && (
-            <p className="py-6">
-              {query
-                ? "No matching subscriptions."
-                : "No subscriptions yet. Add your first service."}
-            </p>
-          )}
-          {shown.map((p) => {
-            const checked = selected.includes(p.id);
-            return (
-              <motion.button
-                key={p.id}
-                whileTap={{ scale: 0.99 }}
-                aria-pressed={tab === 3 ? checked : undefined}
-                onClick={() =>
-                  tab === 3
-                    ? pick(
-                        checked
-                          ? selected.filter((id) => id !== p.id)
-                          : [...selected, p.id],
-                      )
-                    : open(p)
-                }
-                className={
-                  grid +
-                  " w-full border-t border-neutral-300/60 py-3.5 text-left text-base hover:bg-[#eaf3f1]"
-                }
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <Brand name={p.name} />
-                  <span className="min-w-0">
-                    <b className="block truncate">{p.name}</b>
-                    <span className="hidden truncate text-sm text-neutral-600 sm:block">
-                      {p.category}
-                    </span>
-                    <span className="block text-sm text-neutral-600 sm:hidden">
-                      {p.paused ? "Paused" : date(p)}
+            {!shown.length && (
+              <p className="py-6">
+                {query
+                  ? "No matching subscriptions."
+                  : "No subscriptions yet. Add your first service."}
+              </p>
+            )}
+            {shown.map((p) => {
+              const checked = selected.includes(p.id);
+              return (
+                <motion.button
+                  key={p.id}
+                  whileTap={{ scale: 0.99 }}
+                  aria-pressed={tab === 3 ? checked : undefined}
+                  onClick={() =>
+                    tab === 3
+                      ? pick(
+                          checked
+                            ? selected.filter((id) => id !== p.id)
+                            : [...selected, p.id],
+                        )
+                      : open(p)
+                  }
+                  className={
+                    grid +
+                    " w-full border-t border-neutral-300/60 py-3.5 text-left text-base hover:bg-[#eaf3f1]"
+                  }
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    <Brand name={p.name} />
+                    <span className="min-w-0">
+                      <b className="block truncate">{p.name}</b>
+                      <span className="hidden truncate text-sm text-neutral-600 sm:block">
+                        {p.category}
+                      </span>
+                      <span className="block text-sm text-neutral-600 sm:hidden">
+                        {p.paused ? "Paused" : date(p)}
+                      </span>
                     </span>
                   </span>
-                </span>
-                <span className="hidden sm:block">
-                  {p.annual ? "Yearly" : "Monthly"}
-                </span>
-                <span className="hidden sm:block">
-                  {p.paused ? "Paused" : date(p)}
-                </span>
-                <b>{money(p.price, p.currency)}</b>
-                {tab === 3 ? (
-                  <span className="size-5 rounded border border-[#016e61]">
-                    {checked && <Check size={18} />}
-                  </span>
-                ) : (
-                  <ChevronRight size={16} className="text-neutral-400" />
-                )}
-              </motion.button>
-            );
-          })}
-        </section>
-        {!tab && (
-          <section className="min-w-0 rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-6">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xl font-semibold tracking-tight">
-                Upcoming renewals
-              </h2>
-              <Link
-                href="/dashboard/renewals"
-                onNavigate={
-                  previewNavigate
-                    ? (e) => {
-                        e.preventDefault();
-                        previewNavigate(2);
-                      }
-                    : undefined
-                }
-                aria-label="All renewals"
-
-                className="rounded-full border border-neutral-200 p-2"
-              >
-                <ArrowUpRight size={16} />
-              </Link>
-            </div>
-            {!active.length && "No upcoming payments."}
-            {sorted.slice(0, 5).map((p) => (
-              <button
-                key={p.id}
-                onClick={() => open(p)}
-                className="flex w-full items-center gap-4 border-b border-neutral-300/60 py-4 text-left text-base last:border-none hover:bg-[#eaf3f1]"
-              >
-                <span className="grid w-12 shrink-0 place-items-center rounded-xl bg-[#def2ed] bg-[url(./grain.svg)] py-1 text-xs font-bold uppercase text-[#101414]">
-                  {due(p).toLocaleDateString("en-US", { month: "short" })}
-                  <span className="text-lg">{due(p).getDate()}</span>
-                </span>
-                <span className="min-w-0">
-                  <b className="block truncate">{p.name}</b>
-                  <span className="text-sm text-neutral-600">
+                  <span className="hidden sm:block">
                     {p.annual ? "Yearly" : "Monthly"}
                   </span>
-                </span>
-                <b className="ml-auto">{money(p.price, p.currency)}</b>
-              </button>
-            ))}
+                  <span className="hidden sm:block">
+                    {p.paused ? "Paused" : date(p)}
+                  </span>
+                  <b>{money(p.price, p.currency)}</b>
+                  {tab === 3 ? (
+                    <span className="size-5 rounded border border-[#016e61]">
+                      {checked && <Check size={18} />}
+                    </span>
+                  ) : (
+                    <ChevronRight size={16} className="text-neutral-400" />
+                  )}
+                </motion.button>
+              );
+            })}
           </section>
-        )}
-      </div>
+          {!tab && (
+            <section className="min-w-0 rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-6">
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="text-xl font-semibold tracking-tight">
+                  Upcoming renewals
+                </h2>
+                <Link
+                  href="/dashboard/renewals"
+                  onNavigate={
+                    previewNavigate
+                      ? (e) => {
+                          e.preventDefault();
+                          previewNavigate(2);
+                        }
+                      : undefined
+                  }
+                  aria-label="All renewals"
+
+                  className="rounded-full border border-neutral-200 p-2"
+                >
+                  <ArrowUpRight size={16} />
+                </Link>
+              </div>
+              {!active.length && "No upcoming payments."}
+              {sorted.slice(0, 5).map((p) => (
+                <button
+                  key={p.id}
+                  onClick={() => open(p)}
+                  className="flex w-full items-center gap-4 border-b border-neutral-300/60 py-4 text-left text-base last:border-none hover:bg-[#eaf3f1]"
+                >
+                  <span className="grid w-12 shrink-0 place-items-center rounded-xl bg-[#def2ed] bg-[url(./grain.svg)] py-1 text-xs font-bold uppercase text-[#101414]">
+                    {due(p).toLocaleDateString("en-US", { month: "short" })}
+                    <span className="text-lg">{due(p).getDate()}</span>
+                  </span>
+                  <span className="min-w-0">
+                    <b className="block truncate">{p.name}</b>
+                    <span className="text-sm text-neutral-600">
+                      {p.annual ? "Yearly" : "Monthly"}
+                    </span>
+                  </span>
+                  <b className="ml-auto">{money(p.price, p.currency)}</b>
+                </button>
+              ))}
+            </section>
+          )}
+        </div>
+      )}
     </>
   );
 }

@@ -1,6 +1,6 @@
-﻿import test from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
-import { renewal, dayKey, total } from "../utils/billing.ts";
+import { chargesInMonth, renewal, dayKey, total } from "../utils/billing.ts";
 test("short months preserve the original day", () => {
   const p = { date: "2026-01-31" };
   assert.equal(dayKey(renewal(p, new Date(2026, 1, 1))), "2026-02-28");
@@ -21,4 +21,18 @@ test("annual costs are prorated and paused costs excluded", () => {
     22,
   );
   assert.equal(total([]), 0);
+});
+
+test("calendar clamps dates and groups same-day charges", () => {
+  const plans = [
+    { date: "2024-01-31" },
+    { date: "2024-02-29", annual: true },
+    { date: "2024-02-12", paused: true },
+    { date: "2028-02-12" },
+  ];
+  const days = (y, m) =>
+    chargesInMonth(plans, new Date(y, m, 1)).map((b) => b.day);
+  assert.deepEqual(days(2024, 1), [29, 29]);
+  assert.deepEqual(days(2025, 1), [28, 28]);
+  assert.deepEqual(days(2025, 2), [31]);
 });

@@ -46,3 +46,21 @@ export function convertPlans(plans: Plan[], base: Currency, rates: Rates = {}) {
   }
   return { included, missing: [...missing] };
 }
+
+export function chargesInMonth(plans: Plan[], month: Date) {
+  const y = month.getFullYear(),
+    m = month.getMonth();
+  const last = new Date(y, m + 1, 0).getDate();
+  return plans
+    .flatMap((plan) => {
+      const anchor = new Date(plan.date + "T00:00:00");
+      if (
+        plan.paused ||
+        anchor > new Date(y, m, last) ||
+        (plan.annual && anchor.getMonth() !== m)
+      )
+        return [];
+      return [{ day: Math.min(last, anchor.getDate()), plan }];
+    })
+    .sort((a, b) => a.day - b.day);
+}
