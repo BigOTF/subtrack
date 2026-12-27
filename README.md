@@ -243,3 +243,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Reminder verification** Production build, eight automated tests, three browser flows and four live Neon checks passed. Provider delivery was simulated. No emails were sent.
 
 **Gmail verification** Production build, eight automated tests and four live Neon checks passed. The SMTP login check requires Gmail credentials. No email was sent.
+
+**Branded reminders** The production email uses the deployment domain for View renewals. Both HTML and plain text include the original amount. The template test covers escaped service names.

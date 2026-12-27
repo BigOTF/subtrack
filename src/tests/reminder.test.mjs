@@ -47,7 +47,7 @@ test("cron denies guests and sends the original bill with a stable Gmail Message
         {
           id: "one",
           date: tomorrow,
-          name: "Annual",
+          name: "Annual <img>",
           annual: true,
           price: 12000,
           currency: "NGN",
@@ -80,6 +80,8 @@ test("cron denies guests and sends the original bill with a stable Gmail Message
   assert.equal(smtp.auth.pass, "abcdefghijklmnop");
   assert.ok(body.text.includes("12,000.00 NGN"));
   assert.ok(body.text.includes(tomorrow));
+  assert.ok(body.html.includes("Annual &lt;img&gt;"));
+  assert.ok(body.html.includes("12,000.00 NGN"));
   assert.equal(events[0][1], "accepted");
   for (const [error, status] of [
     [{ responseCode: 450 }, "rejected"],

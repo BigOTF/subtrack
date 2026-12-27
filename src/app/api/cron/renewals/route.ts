@@ -1,3 +1,4 @@
+import { renewalEmail } from "@/lib/renewalEmail";
 import { gmailConfig, gmailTransport, failureStatus } from "@/lib/gmail";
 import {
   createLog,
@@ -50,16 +51,11 @@ export async function GET(request: Request) {
             from: { name: "Subtrack", address: auth.user },
             to: { name: "", address: account.email },
             messageId: "<renewal-" + key + "@" + auth.user.split("@")[1] + ">",
-            subject: "Upcoming subscription renewal",
-            text:
-              plan.name.replace(/[\r\n]/g, " ") +
-              " renews on " +
-              due +
-              " for " +
-              money(plan.price, plan.currency) +
-              " " +
-              (plan.currency ?? "USD") +
-              ".\n\nYou can change renewal emails in Subtrack workspace settings.",
+            ...renewalEmail(
+              plan.name,
+              due,
+              money(plan.price, plan.currency) + " " + (plan.currency ?? "USD"),
+            ),
           });
           id = result.messageId;
           status = "accepted";
