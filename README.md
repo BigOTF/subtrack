@@ -109,3 +109,5 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 **3.4** Deep links, refresh and browser Back passed for Subscriptions, Renewals and Savings. Overview lives at /dashboard.
 
 **3.5** Summary and service matching are separate modules. The editor previews bundled logos for 19 services including plan suffixes such as Spotify Premium. Unknown services use an initial. TypeScript passed.
+
+**4.1** The landing page at / introduces renewal tracking. The Explore demo link reached Overview in the browser test.
