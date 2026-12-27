@@ -121,3 +121,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **4.4** Choose Personal workspace to launch onboarding. Returning users go directly to their plans. Switching to demo and back and refreshing preserved the personal service. Existing subtrack.v1 entries stay under demo.
 
 **4.5** Verified personal settings survive reload and a confirmed demo reset. All nine Edge regression tests, three billing tests and the production build passed.
+
+**Landing refinement** The sample receipt switches between seven and fourteen days. Verified both totals and no horizontal overflow at 360, 768 and 1440 pixels.

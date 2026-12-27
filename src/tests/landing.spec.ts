@@ -12,3 +12,17 @@ test("interactive preview changes the annual estimate", async ({ page }) => {
     page.getByRole("status").filter({ hasText: "savings" }),
   ).toContainText("$143.88");
 });
+
+test("renewal preview updates without overflow", async ({ page }) => {
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 840 });
+    await page.goto("/");
+    const preview = page.getByRole("region", {
+      name: "Sample upcoming renewals",
+    });
+    await expect(preview).toContainText("$45.98");
+    await preview.getByRole("button", { name: "14 days" }).click();
+    await expect(preview).toContainText("$191.96");
+    await expect(page.locator("body")).toHaveJSProperty("scrollWidth", width);
+  }
+});
