@@ -27,6 +27,11 @@ for (const width of [390, 1440]) {
       path: test.info().outputPath("savings-" + width + ".png"),
       animations: "disabled",
     });
+    await page.getByLabel("Switch to light mode").click();
+    await page.screenshot({
+      path: test.info().outputPath("light-" + width + ".png"),
+      animations: "disabled",
+    });
     await expect(page.locator("body")).toHaveJSProperty("scrollWidth", width);
     await page.getByRole("link", { name: "Overview", exact: true }).click();
     await expect(page.getByText("$145.95")).toBeVisible();

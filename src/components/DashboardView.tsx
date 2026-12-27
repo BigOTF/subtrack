@@ -18,7 +18,7 @@ import { Brand } from "@/components/Brand";
 import { total, money, renewal, convertPlans } from "@/utils/billing";
 import { useDashboard } from "@/hooks/useDashboard";
 import Link from "next/link";
-const grid = "grid grid-cols-subgrid col-span-full items-center";
+const grid = "grid grid-cols-subgrid col-span-full items-center sm:px-3";
 const columns =
   "grid grid-cols-[minmax(0,1fr)_auto_20px] sm:grid-cols-[minmax(0,1.3fr)_1fr_1fr_auto_20px] gap-x-2 sm:gap-x-3";
 export default function DashboardView({
@@ -187,7 +187,9 @@ export default function DashboardView({
                   />
                 </label>
                 <span className="text-sm tabular-nums text-neutral-600">
-                  {shown.length} of {list.length} plans
+                  {tab === 3
+                    ? selected.length + " of " + list.length + " selected"
+                    : shown.length + " of " + list.length + " plans"}
                 </span>
               </div>
             )}
@@ -228,7 +230,7 @@ export default function DashboardView({
                     }
                     className={
                       grid +
-                      (checked ? " bg-teal-50" : "") +
+                      (checked ? " rounded-xl bg-[#e1f6ee]" : " ") +
                       " w-full border-t border-neutral-300/60 py-3.5 text-left text-base hover:bg-[#eaf3f1]"
                     }
                   >
@@ -254,7 +256,7 @@ export default function DashboardView({
                       {money(p.price, p.currency)}
                     </b>
                     {tab === 3 ? (
-                      <span className="size-5 rounded border border-[#016e61]">
+                      <span className="grid size-5 place-items-center rounded-md border border-teal-800 in-aria-pressed:bg-teal-800 in-aria-pressed:text-white">
                         {checked && <Check size={18} />}
                       </span>
                     ) : (

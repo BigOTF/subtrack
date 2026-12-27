@@ -223,3 +223,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Save feedback** The active action shows a spinner. Failed saves keep the draft and show a short inline prompt. Three isolated editor and onboarding tests passed, including a simulated server failure and retry.
 
 **Appearance** Use the sun or moon in the dashboard header to switch backgrounds. The dashboard cookie remembers the selection in this browser for one year. Cards stay light for readability.
+
+**Savings preview** Compare [dark](docs/savings-1440.png) and [light](docs/light-1440.png) backgrounds. The ring shows the percentage of monthly spending saved. TypeScript and seven targeted browser tests passed.
