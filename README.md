@@ -19,3 +19,10 @@ Tailwind runs through PostCSS. globals.css only imports Tailwind. Use GSAP for e
 1. Edit the Plan model in src/types and fixtures in src/constants/demo.ts.
 2. Keep currency and recurrence logic in src/utils/billing.ts. Annual charges contribute one twelfth per month. Paused plans contribute zero.
 3. Check a renewal on January 31. It should fall on February's last day and return to March 31.
+
+## 3. Local data and components
+
+1. src/hooks/usePlans.ts initializes sample services once and saves updates under subtrack.v1 in localStorage.
+2. src/components/Editor.tsx handles creation, changes, pause and deletion. Billing frequency uses an animated two-button selector.
+3. Brand.tsx renders local service marks from Simple Icons or an initial. Landscape.tsx draws the spending illustration with SVG.
+4. Use demo data only on shared devices. There is no server sync. Clearing site data resets all local changes.
