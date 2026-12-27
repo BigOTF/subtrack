@@ -154,3 +154,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 4. Go to /account, create an account, verify email if required, then sign in. Use the account page to sign out. The public demo works without credentials. Missing auth settings disable sign-in.
 
 **Auth verification** TypeScript and the local fallback test passed. Live login requires the branch settings above.
+
+5. With DATABASE_URL set, open the account workspace from /account. The first visit creates subtrack_workspaces if missing, so use a role allowed to create that table. Import local plans optionally before the first save. Use Save to account after edits and before leaving. This is explicit persistence, without automatic sync. Each save checks the current owner and version. Signed-out access and local fallback tests passed. Verify save, reload, conflicting tabs and two distinct users against a configured Neon branch before release.

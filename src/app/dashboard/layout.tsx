@@ -1,4 +1,5 @@
 "use client";
+import { CloudControls } from "@/components/CloudControls";
 import { Settings, type Profile } from "@/components/Settings";
 import { UserRound, Settings2 } from "lucide-react";
 import { demo } from "@/constants/demo";
@@ -25,15 +26,18 @@ const paths = [
 ];
 export default function Layout({ children }: { children: React.ReactNode }) {
   const tab = paths.indexOf(usePathname());
-  const { plans, save, warning, space } = usePlans();
+  const { plans, save, warning, space, cloud, failed } = usePlans();
   const [edit, open] = useState<Plan | null>();
   const [settings, toggle] = useState(false);
-  const [profile, setProfile] = useState<Profile>({
+  const [accountProfile, updateAccount] = useState<Profile>();
+  const [localProfile, setProfile] = useState<Profile>({
     name: "Demo",
     budget: 200,
   });
+  const profile = cloud ? (accountProfile ?? cloud.profile) : localProfile;
   const [error, warn] = useState(false);
-  const key = space === "demo" ? "subtrack.demo.profile" : "subtrack.profile";
+  const key =
+    !cloud && space === "demo" ? "subtrack.demo.profile" : "subtrack.profile";
   useEffect(() => {
     try {
       const raw = localStorage.getItem(key);
@@ -57,6 +61,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     });
     return () => ctx.revert();
   }, [loaded, tab, reduced]);
+  if (failed)
+    return (
+      <main className="mx-auto max-w-xl space-y-5 p-8">
+        <h1 className="text-3xl font-semibold">
+          Account workspace unavailable
+        </h1>
+        <p>
+          Check your session and database configuration. Your local plans have
+          not changed.
+        </p>
+        <a className="underline" href="/account">
+          Account
+        </a>{" "}
+        <a className="underline" href="/dashboard?workspace=demo">
+          Explore demo
+        </a>
+      </main>
+    );
   if (!plans)
     return (
       <main className="grid min-h-screen place-items-center text-[#07574e]">
@@ -111,12 +133,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <a
                 className="flex items-center gap-2 rounded-full bg-[#e4f5f0] px-3 py-2 text-sm font-bold text-[#101414]"
                 href={
-                  space === "demo"
+                  !cloud && space === "demo"
                     ? "/dashboard?workspace=personal"
                     : "/dashboard?workspace=demo"
                 }
               >
-                {space === "demo" ? "Personal workspace" : "Explore demo"}
+                {!cloud && space === "demo"
+                  ? "Personal workspace"
+                  : "Explore demo"}
               </a>
               <a
                 className="p-1 [[data-accounts=disabled]_&]:hidden"
@@ -160,6 +184,31 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </span>
             </motion.button>
           </div>
+          {cloud && (
+            <CloudControls
+              owner={cloud.owner}
+              version={cloud.version}
+              plans={plans}
+              profile={profile}
+              importData={() => {
+                try {
+                  const raw = localStorage.getItem("subtrack.profile");
+                  if (!raw) {
+                    alert("No local workspace found.");
+                    return;
+                  }
+                  const imported = JSON.parse(
+                    localStorage.getItem("subtrack.personal") ?? "[]",
+                  );
+                  if (!Array.isArray(imported)) throw Error();
+                  updateAccount(JSON.parse(raw));
+                  save(imported);
+                } catch {
+                  warn(true);
+                }
+              }}
+            />
+          )}
           {(warning || error) && (
             <p>Storage unavailable. Changes may be lost after refresh.</p>
           )}
@@ -181,6 +230,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             profile={profile}
             close={() => toggle(false)}
             save={(value) => {
+              if (cloud) {
+                updateAccount(value);
+                toggle(false);
+                return;
+              }
               setProfile(value);
               try {
                 localStorage.setItem(key, JSON.stringify(value));
@@ -190,7 +244,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               toggle(false);
             }}
             reset={
-              space === "demo"
+              !cloud && space === "demo"
                 ? () => {
                     save(demo(new Date()));
                     toggle(false);

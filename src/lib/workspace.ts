@@ -1,0 +1,80 @@
+﻿"use server";
+import { neon } from "@neondatabase/serverless";
+import { z } from "zod";
+import { getAuth } from "./auth";
+import { currencies } from "@/types/subscription";
+const currency = z.enum(currencies);
+const workspace = z.object({
+  profile: z.object({
+    name: z.string().trim().min(1).max(32),
+    budget: z.number().positive().max(99999999),
+    currency: currency.optional(),
+    reduce: z.boolean().optional(),
+    rates: z
+      .partialRecord(
+        currency,
+        z.object({
+          value: z.number().positive().max(10000000),
+          date: z.iso.date(),
+        }),
+      )
+      .optional(),
+  }),
+  plans: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(64),
+        name: z.string().trim().min(1).max(40),
+        category: z.string().trim().min(1).max(30),
+        price: z.number().positive().max(99999999),
+        currency: currency.optional(),
+        annual: z.boolean(),
+        paused: z.boolean(),
+        date: z.iso
+          .date()
+          .min(10)
+          .refine((d) => d >= "1900-01-01"),
+      }),
+    )
+    .max(1000),
+});
+async function connection() {
+  const auth = getAuth();
+  const user = auth ? (await auth.getSession()).data?.user : null;
+  if (!user || !process.env.DATABASE_URL) throw Error("Account unavailable");
+  return { sql: neon(process.env.DATABASE_URL), user };
+}
+export async function loadWorkspace() {
+  const { sql, user } = await connection();
+  await sql`CREATE TABLE IF NOT EXISTS subtrack_workspaces (owner_id text primary key, version integer not null, content jsonb not null)`;
+  const [row] =
+    await sql`SELECT version,content FROM subtrack_workspaces WHERE owner_id=${user.id}`;
+  return {
+    owner: user.id,
+    version: Number(row?.version ?? 0),
+    ...workspace.parse(
+      row?.content ?? {
+        profile: {
+          name: user.name?.slice(0, 32) || "Personal",
+          budget: 50000,
+          currency: "NGN",
+        },
+        plans: [],
+      },
+    ),
+  };
+}
+export async function storeWorkspace(
+  owner: string,
+  version: number,
+  value: unknown,
+) {
+  const { sql, user } = await connection();
+  if (owner !== user.id) throw Error("Account changed");
+  const content = JSON.stringify(workspace.parse(value));
+  const rows =
+    version === 0
+      ? await sql`INSERT INTO subtrack_workspaces(owner_id,version,content) VALUES (${user.id},1,${content}::jsonb) ON CONFLICT DO NOTHING RETURNING version`
+      : await sql`UPDATE subtrack_workspaces SET version=version+1,content=${content}::jsonb WHERE owner_id=${user.id} AND version=${version} RETURNING version`;
+  return rows.length ? Number(rows[0].version) : null;
+}

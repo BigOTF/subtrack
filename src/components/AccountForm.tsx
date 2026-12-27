@@ -13,6 +13,7 @@ export function AccountForm({ email }: { email?: string }) {
       if (email) {
         const result = await client.signOut();
         if (result.error) throw Error();
+        sessionStorage.removeItem("subtrack.mode");
         location.replace("/");
         return;
       }

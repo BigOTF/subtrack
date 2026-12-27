@@ -12,7 +12,17 @@ export default async function Account() {
           Subtrack
         </Link>
         {auth ? (
-          <AccountForm email={session?.user.email} />
+          <>
+            {session && process.env.DATABASE_URL && (
+              <a
+                className="mt-6 block rounded-xl bg-teal-900 p-3 text-center font-bold text-white"
+                href="/dashboard?workspace=cloud"
+              >
+                Open account workspace
+              </a>
+            )}
+            <AccountForm email={session?.user.email} />
+          </>
         ) : (
           <div className="my-6">
             <h1 className="mb-3 text-3xl font-semibold">Local mode</h1>Account
