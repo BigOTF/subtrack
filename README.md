@@ -26,3 +26,13 @@ Tailwind runs through PostCSS. globals.css only imports Tailwind. Use GSAP for e
 2. src/components/Editor.tsx handles creation, changes, pause and deletion. Billing frequency uses an animated two-button selector.
 3. Brand.tsx renders local service marks from Simple Icons or an initial. Landscape.tsx draws the spending illustration with SVG.
 4. Use demo data only on shared devices. There is no server sync. Clearing site data resets all local changes.
+
+## 4. Run the dashboard demo
+
+1. Open Overview. Compare monthly spend with the annual estimate and category chart. The three largest groups appear separately.
+2. Choose Add subscription, enter a name, category and price, choose Monthly or Yearly, set the billing date and save.
+3. Refresh, open Subscriptions and search by name or category. Click a row to edit, pause or delete. Save after toggling pause.
+4. Open Renewals to see the next occurrence of each active plan in date order.
+5. Open Savings and check several plans. Monthly and yearly projections update without editing your subscriptions.
+
+The workspace and profile are illustrative. Prices are in USD. Tracking a change does not modify any actual service or send notifications. Navigation uses local state. The GSAP entrance and Motion interactions respect reduced motion.

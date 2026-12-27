@@ -1,0 +1,68 @@
+﻿import { monthly, total, money } from "@/utils/billing";
+import type { Plan } from "@/types/subscription";
+import { motion } from "framer-motion";
+export function Breakdown({ plans }: { plans: Plan[] }) {
+  const groups = new Map<string, number>();
+  plans.forEach((p) =>
+    groups.set(p.category, (groups.get(p.category) || 0) + monthly(p)),
+  );
+  const entries = [...groups].sort((a, b) => b[1] - a[1]);
+  const rows = entries.slice(0, 3);
+  if (entries.length > 3)
+    rows.push(["Others", entries.slice(3).reduce((s, [, n]) => s + n, 0)]);
+  const colors = ["#09695b", "#71ceac", "#ffb675", "#b5adf6"];
+  let offset = 0;
+  return (
+    <section className="rounded-3xl border border-black/7 bg-white p-6">
+      <h2 className="text-lg font-bold tracking-tight">Spending by category</h2>
+      <div className="mt-5 flex items-center gap-5">
+        <div className="relative w-[40%] max-w-39">
+          <svg viewBox="0 0 100 100" className="-rotate-90">
+            <circle
+              cx="50"
+              cy="50"
+              r="43"
+              fill="none"
+              stroke="#eef2f1"
+              strokeWidth="12"
+            />
+            {rows.map(([, n], i) => {
+              const start = offset;
+              offset += (100 * n) / total(plans);
+              return (
+                <motion.circle
+                  key={i}
+                  cx="50"
+                  cy="50"
+                  r="43"
+                  stroke={colors[i]}
+                  strokeWidth="13"
+                  fill="none"
+                  pathLength="100"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  strokeDasharray={Math.max(0, offset - start - 0.5) + " 100"}
+                  strokeDashoffset={-start}
+                />
+              );
+            })}
+          </svg>
+          <div className="absolute inset-0 grid place-content-center text-center text-xs text-gray-500">
+            <b className="text-2xl text-black">{plans.length}</b>Active
+          </div>
+        </div>
+        <div className="min-w-0 flex-1 space-y-3">
+          {rows.map(([label, n], i) => (
+            <div key={i} className="flex items-center gap-2 text-[13px]">
+              <svg width="10" height="10" className="shrink-0">
+                <circle cx="5" cy="5" r="5" fill={colors[i]} />
+              </svg>
+              <span className="truncate">{label}</span>
+              <b className="ml-auto">{money(n)}</b>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
