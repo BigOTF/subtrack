@@ -2,6 +2,60 @@
 
 A personal subscription planner built with Next.js App Router and strict TypeScript.
 
+**Start here** · [Build roadmap](#build-roadmap) · [Setup](#1-set-up-the-project) · [Demo walkthrough](#4-run-the-dashboard-demo) · [Verification](#5-verification)
+
+## Build roadmap
+
+The portfolio goal is a two-minute demo. A visitor should be able to see what they spend, identify the next bill and preview the savings from dropping a service without signing in.
+
+### Completed milestones
+
+| Commit | What was built | Where to look |
+| --- | --- | --- |
+| `ae7f449` | Next.js App Router, strict TypeScript, local font and import alias | `src/app/layout.tsx`, `tsconfig.json` |
+| `6e4c162` | Tailwind and motion dependencies, subscription model, demo plans and billing calculations | `src/types`, `src/constants`, `src/utils` |
+| `e53a7fe` | Browser persistence, editor, service icons and original illustration | `src/hooks/usePlans.ts`, `src/components` |
+| `1097abd` | Overview, Subscriptions, Renewals and Savings views | `src/app/page.tsx`, `src/components/Breakdown.tsx` |
+| `0fc5f07` | Scroll progress, back-to-top control and three billing tests | `src/components/ScrollProgress.tsx`, `src/tests` |
+
+The current app opens directly on Overview at `/`. All four views share one URL. Renewals shows the next charge per active plan. The category chart shows current monthly equivalents. Full browser testing is still pending.
+
+### Proposed frontend milestones
+
+Work through the numbered steps in order. After each step, run the relevant checks in section 5, record the result here, review the diff and commit before starting the next step. Check a box only after its acceptance check passes.
+
+#### A. Make the existing demo reliable
+
+- [ ] **1. Verify the editor.** In a separate browser profile, add a $120 yearly plan. Refresh and confirm monthly spend rose by $10. Edit it, pause it, resume it and delete it. Confirm the original total returns. Fix any failures and record the results.
+- [ ] **2. Check responsive layouts and accessibility.** Test at 360, 768 and 1440 pixels. Try a long service name, an empty list and a search with no matches. Verify keyboard navigation, Escape, focus return, reduced motion and readable chart values.
+- [ ] **3. Split the dashboard into routes.** Move shared navigation and plan state into a dashboard layout. Extract the list and summary from `src/app/page.tsx`. Give Overview, Subscriptions, Renewals and Savings their own URLs under `/dashboard`. Verify refresh, direct links and browser Back preserve the expected view and data.
+
+#### B. Give visitors a clear starting point
+
+- [ ] **4. Build the landing page at `/`.** Show a real dashboard preview, a short explanation of upcoming charges and a working savings example. Reuse the landscape, typography and palette. “Explore demo” should open a populated dashboard in one click.
+- [ ] **5. Build onboarding at `/onboarding`.** Let visitors start with an empty workspace, set a monthly budget and add their first service. Keep demo data separate from personal entries. Verify switching to the demo and back preserves both workspaces.
+- [ ] **6. Add settings.** Replace the sample profile with an editable display name, budget and reduced-motion preference. Persist changes locally. Confirm that resetting the demo leaves personal entries untouched.
+
+#### C. Add the features that make the demo worth presenting
+
+- [ ] **7. Build a renewal calendar.** Add month navigation, a list/calendar switch and a selected-day panel. Generate every occurrence in the visible month from the original billing date. Verify February, leap days, multiple charges on one date and paused plans.
+- [ ] **8. Add budget and cash-flow views.** Compare the monthly equivalent with actual scheduled charges for the selected month. A $120 annual plan should show $10 per month for budgeting and $120 due only in its renewal month. Label projections clearly.
+- [ ] **9. Extend Savings.** Show current and projected budget usage as plans are selected. Add a clear-selection control. Verify selecting every active plan leaves zero projected spend and never edits the originals.
+- [ ] **10. Add multi-currency support.** Store the original price and currency per plan. Start with NGN, USD, GBP and EUR. Let users choose a display currency and enter manual rates. Show the rate date and flag missing conversions. Test a mixed-currency total without overwriting original prices.
+
+Use Tailwind utilities for styling, GSAP for coordinated entrances and Framer Motion with Lucide React for interactive selectors, sliders and scroll controls. Keep shared UI in `src/components`, state in `src/hooks`, static data in `src/constants`, models in `src/types` and pure calculations in `src/utils`.
+
+#### D. Prepare the portfolio release
+
+- [ ] **11. Rehearse the demo.** Start at the landing page, open the demo, find the next charge, simulate removing two plans and show the annual savings. Confirm the walkthrough works without an account on desktop and mobile.
+- [ ] **12. Package the project.** Capture desktop and mobile screenshots, document the billing edge cases and run the full verification checklist. After deployment is approved, add the live URL and test direct links in a fresh browser.
+
+### Optional follow-up after the frontend release
+
+1. Add authentication and per-user database storage. Test account isolation and offer an explicit import of local plans.
+2. Add opt-in renewal reminders with a time zone, lead time and delivery history. Verify retries cannot send duplicate reminders.
+3. Add historical analytics once price changes and payments are recorded. Keep estimated spending separate from confirmed payments.
+
 ## 1. Set up the project
 
 1. Install Node.js 24 with npm. Open a terminal in the repository root.
