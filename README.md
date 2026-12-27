@@ -33,7 +33,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 #### B. Give visitors a clear starting point
 
 - [x] **4. Build the landing page at `/`.** Show a real dashboard preview, a short explanation of upcoming charges and a working savings example. Reuse the landscape, typography and palette. “Explore demo” should open a populated dashboard in one click.
-- [ ] **5. Build onboarding at `/onboarding`.** Let visitors start with an empty workspace, set a monthly budget and add their first service. Keep demo data separate from personal entries. Verify switching to the demo and back preserves both workspaces.
+- [x] **5. Build onboarding at `/onboarding`.** Let visitors start with an empty workspace, set a monthly budget and add their first service. Keep demo data separate from personal entries. Verify switching to the demo and back preserves both workspaces.
 - [ ] **6. Add settings.** Replace the sample profile with an editable display name, budget and reduced-motion preference. Persist changes locally. Confirm that resetting the demo leaves personal entries untouched.
 
 #### C. Add the features that make the demo worth presenting
@@ -115,3 +115,5 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 **4.2** The sample uses the dashboard Summary component. Selecting Spotify showed a yearly saving of 143.88 USD without writing any plans.
 
 **4.3** /onboarding collects a display name and monthly limit. Verified an initial subscription is saved in local storage.
+
+**4.4** Choose Personal workspace to launch onboarding. Returning users go directly to their plans. Switching to demo and back and refreshing preserved the personal service. Existing subtrack.v1 entries stay under demo.

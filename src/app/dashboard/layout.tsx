@@ -29,7 +29,7 @@ const paths = [
 ];
 export default function Layout({ children }: { children: React.ReactNode }) {
   const tab = paths.indexOf(usePathname());
-  const { plans, save, warning } = usePlans();
+  const { plans, save, warning,space } = usePlans();
   const [edit, open] = useState<Plan | null>();
   const reduced = useReducedMotion();
   const loaded = !!plans;
@@ -96,18 +96,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 );
               })}
             </nav>
-            <div className="flex items-center gap-3 text-sm font-semibold">
-              <span className="grid size-9 place-items-center rounded-full bg-[#ffdfbb] text-amber-950">
-                JD
-              </span>
-              Jamie Doe
-            </div>
+            <a className="flex items-center gap-2 rounded-full bg-teal-50 px-3 py-2 text-xs font-bold text-teal-900" href={space==="demo"?"/dashboard?workspace=personal":"/dashboard?workspace=demo"}>{space==="demo"?"Personal workspace":"Explore demo"} <Layers size={15}/></a>
           </div>
         </header>
         <main className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-9 sm:pt-10">
           <div className="flex items-center justify-between gap-2">
-            <h1 className="text-xl font-bold tracking-[-1px] sm:text-[34px]">
-              {tabs[tab]}
+            <h1 aria-label={tabs[tab]} className="text-xl font-bold tracking-[-1px] sm:text-[34px]">
+              <span className="mb-2 block text-xs font-semibold tracking-normal text-teal-700">{space==="demo"?"Demo workspace":"Personal workspace"}</span>{tabs[tab]}
             </h1>
             <motion.button
               whileTap={{ scale: 0.96 }}

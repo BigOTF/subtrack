@@ -1,4 +1,4 @@
-﻿import {test,expect} from "@playwright/test"
+import {test,expect} from "@playwright/test"
 test("budget setup and first subscription",async({page})=>{
 await page.goto("/onboarding")
 await page.getByLabel("Display name").fill("Kai")
@@ -10,5 +10,13 @@ await page.getByLabel("Service",{exact:true}).fill("Gym")
 await page.getByLabel("Price (USD)").fill("28")
 await page.getByText("Save subscription").click()
 await expect(page).toHaveURL(/dashboard$/)
+await expect(page.getByText("Gym").first()).toBeVisible()
+await page.getByRole("link",{name:"Explore demo"}).click()
+await expect(page.getByText("Spotify").first()).toBeVisible()
+await expect(page.getByText("Gym")).toHaveCount(0)
+await page.getByRole("link",{name:"Personal workspace"}).click()
+await expect(page.getByText("Gym").first()).toBeVisible()
+await page.reload()
+await expect(page.getByText("Gym").first()).toBeVisible()
 expect(await page.evaluate(()=>localStorage.getItem("subtrack.personal"))).toContain("Gym")
 })
