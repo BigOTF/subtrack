@@ -1,5 +1,15 @@
 import { test, expect } from "@playwright/test";
-test("naira budget and dollar charge use a manual rate", async ({ page }) => {
+test("naira budget and dollar charge use automatic CBN rates", async ({
+  page,
+}) => {
+  await page.route("**/api/rates", (route) =>
+    route.fulfill({
+      json: {
+        date: new Date().toISOString().slice(0, 10),
+        values: { NGN: 1, USD: 1500, GBP: 1800, EUR: 1600 },
+      },
+    }),
+  );
   await page.goto("/onboarding");
   await page.getByLabel("Display name").fill("Kai");
   await page.getByLabel("Monthly budget (NGN)").fill("50000");
@@ -14,10 +24,7 @@ test("naira budget and dollar charge use a manual rate", async ({ page }) => {
   await page.getByRole("button", { name: "USD", exact: true }).click();
   await page.getByLabel("Price (USD)").fill("10");
   await page.getByText("Save subscription").click();
-  await page.getByText("Set exchange rates").click();
-  await page.getByText("Exchange rates (optional)").click();
-  await page.getByLabel("USD to NGN").fill("1500");
-  await page.getByText("Save settings").click();
+  await expect(page.getByText("CBN rates")).toBeVisible();
   await page.reload();
   await expect(page.getByText("₦30,000.00 left this month")).toBeVisible();
   await expect(page.getByText("$10.00").first()).toBeVisible();
@@ -58,4 +65,18 @@ test("catalog suggestions are opt-in, editable and scoped to the bill", async ({
   await expect(page.getByLabel("Price (GBP)")).toHaveValue("");
   await name.fill("Local gym");
   await expect(page.getByText("Official prices")).toHaveCount(0);
+});
+
+test("foreign bills stay visible during an outage", async ({ page }) => {
+  await page.route("**/api/rates", (r) => r.fulfill({ status: 503 }));
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "subtrack.demo.profile",
+      JSON.stringify({ name: "Ada", currency: "NGN", budget: 20000 }),
+    ),
+  );
+  await page.goto("/dashboard");
+  await expect(page.getByText("Retry")).toBeVisible();
+  await expect(page.getByText("$145.95 USD")).toBeVisible();
+  await expect(page.getByText("0% used")).toHaveCount(0);
 });

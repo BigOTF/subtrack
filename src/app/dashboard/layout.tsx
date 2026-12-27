@@ -217,7 +217,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               plans,
               open,
               currency: profile.currency,
-              rates: profile.rates,
+
               settings: () => toggle(true),
               budget: profile.budget,
             }}

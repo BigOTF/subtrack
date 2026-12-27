@@ -1,10 +1,10 @@
 import { createContext, useContext } from "react";
-import type { Plan, Currency, Rates } from "@/types/subscription";
+import type { Plan, Currency } from "@/types/subscription";
 export const DashboardContext = createContext<{
   plans: Plan[];
   budget?: number;
   currency?: Currency;
-  rates?: Rates;
+
   settings?: () => void;
   open: (plan: Plan) => void;
 } | null>(null);

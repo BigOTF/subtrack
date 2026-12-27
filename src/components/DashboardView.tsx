@@ -1,4 +1,5 @@
 "use client";
+import { useExchange } from "@/hooks/useExchange";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -27,18 +28,20 @@ export default function DashboardView({
   today?: Date;
   previewNavigate?: (tab: number) => void;
 }) {
-  const {
-    plans,
-    open,
-    budget = 200,
-    currency = "USD",
-    rates,
-    settings,
-  } = useDashboard();
+  const { plans, open, budget = 200, currency = "USD" } = useDashboard();
   const [calendar, toggle] = useState(false);
   const [query, search] = useState("");
   const [selected, pick] = useState<string[]>([]);
   const active = plans.filter((p) => !p.paused);
+  const foreign = [
+    ...new Set(
+      active.map((p) => p.currency ?? "USD").filter((c) => c !== currency),
+    ),
+  ];
+  const { rates, quote, loading, refresh } = useExchange(
+    currency,
+    foreign.length > 0,
+  );
   const { included, missing } = convertPlans(active, currency, rates);
   const now = today ?? new Date();
   const due = (p: Plan) => renewal(p, now);
@@ -50,12 +53,7 @@ export default function DashboardView({
     });
   const sorted = [...active].sort((a, b) => +due(a) - +due(b));
   const savings = total(included.filter((p) => selected.includes(p.id)));
-  const list =
-    tab === 2
-      ? sorted
-      : tab === 3
-        ? active.filter((p) => !missing.includes(p.currency ?? "USD"))
-        : plans;
+  const list = tab === 2 ? sorted : tab === 3 ? active : plans;
   const shown = tab
     ? list.filter((p) =>
         (p.name + " " + p.category).toLowerCase().includes(query.toLowerCase()),
@@ -64,20 +62,78 @@ export default function DashboardView({
   return (
     <>
       {" "}
-      {!tab && <Summary active={included} count={active.length} />}
-      {missing.length > 0 && (
-        <p className="rounded-xl bg-amber-50 p-3 text-base">
-          {missing.join(", ")} plans excluded from {currency} totals.{" "}
-          {settings ? (
-            <button className="underline" onClick={settings}>
-              Set exchange rates
-            </button>
-          ) : (
-            "Add rates in your workspace."
-          )}
-        </p>
+      {!tab && !missing.length && (
+        <Summary active={included} count={active.length} />
       )}
-      {tab === 3 && (
+      {foreign.length > 0 && (
+        <div
+          role="status"
+          className="rounded-2xl border border-black/10 bg-white/70 p-4 text-sm"
+        >
+          {quote && rates ? (
+            <>
+              <p className="font-semibold">
+                Estimated using{" "}
+                <a
+                  target="_blank"
+                  rel="noreferrer"
+                  href="https://www.cbn.gov.ng/rates/exchratebycurrency.html"
+                  className="text-teal-800 underline"
+                >
+                  CBN rates
+                </a>{" "}
+                &middot; {quote.date}
+                {quote.cached ? " (cached)" : ""}
+              </p>
+              <p className="mt-1">
+                {foreign
+                  .map(
+                    (c) =>
+                      "1 " +
+                      c +
+                      " = " +
+                      rates[c]!.value.toLocaleString("en-US", {
+                        maximumSignificantDigits: 6,
+                      }) +
+                      " " +
+                      currency,
+                  )
+                  .join("  /  ")}
+                . Your bank may charge a different rate.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold">
+                {loading
+                  ? "Getting CBN exchange rates..."
+                  : "Rates unavailable. Showing monthly costs in their original currencies."}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-4">
+                {[...new Set(active.map((p) => p.currency ?? "USD"))].map(
+                  (c) => (
+                    <b key={c}>
+                      {money(
+                        total(
+                          active.filter((p) => (p.currency ?? "USD") === c),
+                        ),
+                        c,
+                      )}{" "}
+                      {c}
+                    </b>
+                  ),
+                )}
+                {!loading && (
+                  <button className="underline" onClick={refresh}>
+                    Retry
+                  </button>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+      {tab === 3 && !missing.length && (
         <section className="rounded-2xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-6 text-white">
           <h2>Select plans to preview savings without changing them.</h2>
           <div className="my-3 text-3xl font-bold">
@@ -119,7 +175,7 @@ export default function DashboardView({
       )}
       {tab === 2 && <RenewalSwitcher calendar={calendar} toggle={toggle} />}
       {tab === 2 && calendar ? (
-        <RenewalCalendar />
+        <RenewalCalendar rates={rates} complete={!missing.length} />
       ) : (
         <div
           className={
@@ -181,6 +237,7 @@ export default function DashboardView({
                 <motion.button
                   key={p.id}
                   whileTap={{ scale: 0.99 }}
+                  disabled={tab === 3 && !!missing.length}
                   aria-pressed={tab === 3 ? checked : undefined}
                   onClick={() =>
                     tab === 3

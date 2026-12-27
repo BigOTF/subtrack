@@ -14,7 +14,7 @@ Run npm ci, then npm run dev. Use Explore demo for the walkthrough. The source a
 
 - Enter the original billing date to anchor calendar projections. The calendar projects forward from that date with the current price and pause status. These are estimates, not a payment history.
 - January 31 renews on the last day of February and then March 31. Annual leap-day charges fall on February 28 in non-leap years. The list includes today.
-- The Overview estimates a full month with all active plans. Calendar averages include plans started by that month. A yearly bill contributes one twelfth to the average and its full amount to the renewal month. A missing exchange rate excludes the affected plan from combined totals.
+- The Overview estimates a full month with all active plans. Calendar averages include plans started by that month. A yearly bill contributes one twelfth to the average and its full amount to the renewal month. When rates are unavailable, the dashboard shows separate currency totals.
 - In PowerShell, after npm run build, use $env:SUBTRACK_RELEASE="1" followed by npm run e2e for the production walkthrough on port 4311. Remove-Item Env:SUBTRACK_RELEASE returns to the development test target.
 
 ## Build roadmap
@@ -54,7 +54,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 - [x] **7. Build a renewal calendar.** Add month navigation, a list/calendar switch and a selected-day panel. Generate every occurrence in the visible month from the original billing date. Verify February, leap days, multiple charges on one date and paused plans.
 - [x] **8. Add budget and cash-flow views.** Compare the monthly equivalent with actual scheduled charges for the selected month. A $120 annual plan should show $10 per month for budgeting and $120 due only in its renewal month. Label projections clearly.
 - [x] **9. Extend Savings.** Show current and projected budget usage as plans are selected. Add a clear-selection control. Verify selecting every active plan leaves zero projected spend and never edits the originals.
-- [x] **10. Add multi-currency support.** Store the original price and currency per plan. Start with NGN, USD, GBP and EUR. Let users choose a display currency and enter manual rates. Show the rate date and flag missing conversions. Test a mixed-currency total without overwriting original prices.
+- [x] **10. Add multi-currency support.** Store the original price and currency per plan. Start with NGN, USD, GBP and EUR. Let users choose a display currency and use CBN reference rates. Show the rate date and flag missing conversions. Test a mixed-currency total without overwriting original prices.
 
 Use Tailwind utilities for styling, GSAP for coordinated entrances and Framer Motion with Lucide React for interactive selectors, sliders and scroll controls. Keep shared UI in `src/components`, state in `src/hooks`, static data in `src/constants`, models in `src/types` and pure calculations in `src/utils`.
 
@@ -147,7 +147,7 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 
 **Dashboard refinement** Sticky navigation and the budget gauge passed both mobile scroll checks and the editor lifecycle test.
 
-**Currencies** Choose NGN, USD, GBP or EUR in onboarding or workspace settings. Add rates under Exchange rates to include foreign bills. Display totals use the budget currency, while rows retain the billed amounts. The mixed-currency reload test and USD onboarding test passed.
+**Currencies** Choose NGN, USD, GBP or EUR in onboarding or workspace settings. Subtrack loads [CBN rates](https://www.cbn.gov.ng/rates/exchratebycurrency.html) automatically for foreign bills. Display totals use the budget currency, while rows retain the billed amounts. The mixed-currency reload test and USD onboarding test passed.
 
 **Price suggestions** Enter Spotify, iCloud+, GOtv or DStv with NGN and monthly billing. Choose a tier to fill the price or type your own. The catalog in src/constants/pricing.ts stores regional source links and dates. Refresh those entries manually when providers change their prices. All 15 Edge tests, three billing tests and the build passed.
 
@@ -175,3 +175,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **6.2** Local production build, five billing tests and 21 Edge tests passed without Neon credentials. Screenshots are in docs. Deployment deferred.
 
 **Currency data** /api/rates reads CBN NFEM weighted USD and central GBP and EUR quotes for the latest common date. The server refreshes hourly and rejects records ten days old. A dated fallback follows the same expiry. Verified the live response and six unit tests.
+
+**Automatic conversions** Removed manual quote entry. The dashboard shows the reference date and rates. Tests covered automatic conversion, original prices and fallback totals.
