@@ -11,3 +11,11 @@ A personal subscription planner built with Next.js App Router and strict TypeScr
 5. Run `npm run format` before committing changes. Use `git log --oneline --reverse` to follow the build stages.
 
 The initial commit sets up the App Router in src/app, the @/ import alias for src, and locally bundled DM Sans. Configuration and npm files live at the root.
+
+## 2. Styling and billing
+
+Tailwind runs through PostCSS. globals.css only imports Tailwind. Use GSAP for entrance sequences and Framer Motion with lucide-react for controls.
+
+1. Edit the Plan model in src/types and fixtures in src/constants/demo.ts.
+2. Keep currency and recurrence logic in src/utils/billing.ts. Annual charges contribute one twelfth per month. Paused plans contribute zero.
+3. Check a renewal on January 31. It should fall on February's last day and return to March 31.

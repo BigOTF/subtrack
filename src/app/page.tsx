@@ -1,1 +1,3 @@
-export default function Home(){return <main>Subtrack</main>}
+export default function Home() {
+  return <main>Subtrack</main>;
+}
