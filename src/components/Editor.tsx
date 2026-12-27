@@ -1,3 +1,4 @@
+import { PriceSuggestions } from "./PriceSuggestions";
 import { CurrencyPicker } from "./CurrencyPicker";
 import type { Currency } from "@/types/subscription";
 import { Brand } from "./Brand";
@@ -22,6 +23,12 @@ export function Editor({
   const [currency, change] = useState<Currency>(
     plan ? (plan.currency ?? "USD") : defaultCurrency,
   );
+  const [price, setPrice] = useState(plan?.price.toString() ?? "");
+  const [suggested, mark] = useState(false);
+  function clearSuggestion() {
+    if (suggested) setPrice("");
+    mark(false);
+  }
   const [service, setService] = useState(plan?.name ?? "");
   const dialog = useRef<HTMLDialogElement>(null);
   const [annual, cycle] = useState(plan?.annual ?? false);
@@ -43,7 +50,7 @@ export function Editor({
       <motion.form
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="grid gap-4 p-6 text-sm [&_input]:mt-1 [&_input]:block [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-neutral-200 [&_input]:p-3 [&_button]:cursor-pointer"
+        className="grid grid-cols-1 gap-3 p-5 text-sm [&_input]:mt-1 [&_input]:block [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-neutral-200 [&_input]:p-3 [&_button]:cursor-pointer"
         onSubmit={(e) => {
           e.preventDefault();
           const data = new FormData(e.currentTarget);
@@ -70,7 +77,10 @@ export function Editor({
           <div className="flex items-center gap-2">
             <Brand name={service} />
             <input
-              onChange={(e) => setService(e.target.value)}
+              onChange={(e) => {
+                clearSuggestion();
+                setService(e.target.value);
+              }}
               required
               pattern=".*\S.*"
               aria-label="Service"
@@ -93,23 +103,14 @@ export function Editor({
         <CurrencyPicker
           label="Billing currency"
           value={currency}
-          change={change}
-        />
-        <label>
-          Price ({currency})
-          <input
-            required
-            type="number"
-            min=".01"
-            max="99999999"
-            step=".01"
-            name="price"
-            key={currency}
-            defaultValue={
-              currency === (plan?.currency ?? "USD") ? plan?.price : undefined
+          change={(c) => {
+            if (c !== currency) {
+              change(c);
+              setPrice("");
+              mark(false);
             }
-          />
-        </label>
+          }}
+        />
         <div className="flex rounded-xl bg-[#e7ebeb] bg-[url(./grain.svg)] p-1">
           {["Monthly", "Yearly"].map((label, i) => (
             <button
@@ -117,7 +118,12 @@ export function Editor({
               key={label}
               className="relative flex flex-1 items-center justify-center gap-2 py-2"
               aria-pressed={annual === !!i}
-              onClick={() => cycle(!!i)}
+              onClick={() => {
+                if (annual !== !!i) {
+                  clearSuggestion();
+                  cycle(!!i);
+                }
+              }}
             >
               {annual === !!i && (
                 <>
@@ -132,6 +138,32 @@ export function Editor({
             </button>
           ))}
         </div>
+        <label>
+          Price ({currency})
+          <input
+            required
+            type="number"
+            min=".01"
+            max="99999999"
+            step=".01"
+            name="price"
+            value={price}
+            onChange={(e) => {
+              setPrice(e.target.value);
+              mark(false);
+            }}
+          />
+        </label>
+        {!annual && (
+          <PriceSuggestions
+            name={service}
+            currency={currency}
+            apply={(n) => {
+              setPrice(String(n));
+              mark(true);
+            }}
+          />
+        )}
         <label>
           Billing date
           <input

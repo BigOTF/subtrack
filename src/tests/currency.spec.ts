@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 test("naira budget and dollar charge use a manual rate", async ({ page }) => {
   await page.goto("/onboarding");
   await page.getByLabel("Display name").fill("Kai");
@@ -21,4 +21,41 @@ test("naira budget and dollar charge use a manual rate", async ({ page }) => {
   await page.reload();
   await expect(page.getByText("₦30,000.00 left this month")).toBeVisible();
   await expect(page.getByText("$10.00").first()).toBeVisible();
+});
+
+test("catalog suggestions are opt-in, editable and scoped to the bill", async ({
+  page,
+}) => {
+  await page.goto("/dashboard");
+  await page.getByRole("button", { name: "Add subscription" }).click();
+  const name = page.getByLabel("Service", { exact: true });
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await click("NGN");
+  const price = page.getByLabel("Price (NGN)");
+  for (const [service, tier, amount] of [
+    ["Spotify Premium", "Individual", "1600"],
+    ["Apple iCloud+", "50 GB", "1300"],
+    ["GOtv", "Easy", "4000"],
+    ["DStv", "Premium", "44500"],
+  ]) {
+    await name.fill(service);
+    await expect(price).toHaveValue("");
+    await page
+      .getByRole("button", { name: new RegExp("^" + tier + " ") })
+      .click();
+    await expect(price).toHaveValue(amount);
+  }
+  await click("Yearly");
+  await expect(price).toHaveValue("");
+  await expect(page.getByText("Official prices")).toHaveCount(0);
+  await click("Monthly");
+  await price.fill("8765");
+  await name.fill("Spotify");
+  await expect(price).toHaveValue("8765");
+  await click("GBP");
+  await expect(page.getByText("UK", { exact: false }).first()).toBeVisible();
+  await expect(page.getByLabel("Price (GBP)")).toHaveValue("");
+  await name.fill("Local gym");
+  await expect(page.getByText("Official prices")).toHaveCount(0);
 });

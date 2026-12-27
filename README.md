@@ -135,3 +135,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Dashboard refinement** Sticky navigation and the budget gauge passed both mobile scroll checks and the editor lifecycle test.
 
 **Currencies** Choose NGN, USD, GBP or EUR in onboarding or workspace settings. Add rates under Exchange rates to include foreign bills. Display totals use the budget currency, while rows retain the billed amounts. The mixed-currency reload test and USD onboarding test passed.
+
+**Price suggestions** Enter Spotify, iCloud+, GOtv or DStv with NGN and monthly billing. Choose a tier to fill the price or type your own. The catalog in src/constants/pricing.ts stores regional source links and dates. Refresh those entries manually when providers change their prices. All 15 Edge tests, three billing tests and the build passed.
