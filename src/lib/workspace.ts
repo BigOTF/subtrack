@@ -1,4 +1,5 @@
 "use server";
+import { gmailConfig } from "./gmail";
 import { neon } from "@neondatabase/serverless";
 import { z } from "zod";
 import { getAuth } from "./auth";
@@ -81,9 +82,7 @@ export async function loadWorkspace() {
     email: user.email,
     reminderStatus: !user.emailVerified
       ? "Verify your account email to receive reminders."
-      : process.env.RESEND_API_KEY &&
-          process.env.REMINDER_FROM &&
-          process.env.CRON_SECRET
+      : gmailConfig() && process.env.CRON_SECRET
         ? ""
         : "Email delivery is not configured yet.",
     version: Number(row?.version ?? 0),

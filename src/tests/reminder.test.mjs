@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
-test("cron denies guests and sends the original bill with a stable provider key", async (t) => {
+test("cron denies guests and sends the original bill with a stable Gmail Message-ID", async (t) => {
   const hooks = registerHooks({
     resolve(name, ctx, next) {
       if (name.startsWith("@/"))
@@ -22,14 +22,19 @@ test("cron denies guests and sends the original bill with a stable provider key"
     ...old,
     CRON_SECRET: "local-test",
     DATABASE_URL: "mock",
-    REMINDER_FROM: "test@example.invalid",
-    RESEND_API_KEY: "mock",
+    GMAIL_USER: "test@example.invalid",
+    GMAIL_APP_PASSWORD: "abcd efgh ijkl mnop",
   };
   t.after(() => {
     hooks.deregister();
     process.env = old;
     delete globalThis.mockDb;
   });
+  const { default: nodemailer } = await import("nodemailer");
+  const send = t.mock.fn(async (message) => ({ messageId: message.messageId }));
+  const create = t.mock.method(nodemailer, "createTransport", () => ({
+    sendMail: send,
+  }));
   const { GET } = await import("../app/api/cron/renewals/route.ts");
   const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
   const account = {
@@ -59,20 +64,33 @@ test("cron denies guests and sends the original bill with a stable provider key"
       return [];
     },
   };
-  const send = t.mock.method(globalThis, "fetch", async () =>
-    Response.json({ id: "test-id" }),
-  );
   const url = "http://localhost/api/cron/renewals";
   assert.equal((await GET(new Request(url))).status, 401);
   assert.equal(send.mock.calls.length, 0);
   const run = () =>
     GET(new Request(url, { headers: { authorization: "Bearer local-test" } }));
   for (let i = 0; i < 2; i++) assert.equal((await run()).status, 200);
-  const [a, b] = send.mock.calls.map((c) => c.arguments[1]);
-  assert.equal(a.headers["Idempotency-Key"], b.headers["Idempotency-Key"]);
-  const body = JSON.parse(a.body);
-  assert.deepEqual(body.to, [account.email]);
+  const [body, b] = send.mock.calls.map((c) => c.arguments[0]);
+  assert.equal(body.messageId, b.messageId);
+  assert.equal(body.to.address, account.email);
+  const smtp = create.mock.calls[0].arguments[0];
+  assert.equal(smtp.host, "smtp.gmail.com");
+  assert.equal(smtp.secure, true);
+  assert.equal(smtp.port, 465);
+  assert.equal(smtp.auth.pass, "abcdefghijklmnop");
   assert.ok(body.text.includes("12,000.00 NGN"));
   assert.ok(body.text.includes(tomorrow));
   assert.equal(events[0][1], "accepted");
+  for (const [error, status] of [
+    [{ responseCode: 450 }, "rejected"],
+    [{ code: "ETIMEDOUT" }, "unknown"],
+  ]) {
+    send.mock.mockImplementationOnce(async () => {
+      throw error;
+    });
+    assert.equal((await run()).status, 502);
+    assert.equal(events.at(-1)[1], status);
+  }
+  delete process.env.GMAIL_APP_PASSWORD;
+  assert.equal((await run()).status, 503);
 });

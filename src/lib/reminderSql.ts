@@ -5,7 +5,7 @@ export const claimEvent = `INSERT INTO subtrack_reminder_log AS log(event_key,du
 SELECT $1,$2,'sending' FROM subtrack_workspaces w JOIN neon_auth."user" u ON u.id::text=w.owner_id
 WHERE w.owner_id=$3 AND w.version=$4 AND u.email=$5 AND u."emailVerified" AND NOT coalesce(u.banned,false)
 ON CONFLICT(event_key) DO UPDATE SET status='sending',attempted_at=now()
-WHERE log.status IN ('sending','failed') AND log.attempted_at<now()-interval '5 minutes'
-AND log.started_at>now()-interval '23 hours' RETURNING event_key`;
+WHERE log.status='rejected' AND log.attempted_at<now()-interval '5 minutes'
+RETURNING event_key`;
 export const finishEvent =
   "UPDATE subtrack_reminder_log SET status=$2,provider_id=$3 WHERE event_key=$1";

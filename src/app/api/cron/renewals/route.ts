@@ -1,3 +1,4 @@
+import { gmailConfig, gmailTransport, failureStatus } from "@/lib/gmail";
 import {
   createLog,
   getAccounts,
@@ -10,15 +11,15 @@ import { reminderDates, money } from "@/utils/billing";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 export async function GET(request: Request) {
-  const { CRON_SECRET, DATABASE_URL, RESEND_API_KEY, REMINDER_FROM } =
-    process.env;
+  const { CRON_SECRET, DATABASE_URL } = process.env;
   if (
     !CRON_SECRET ||
     request.headers.get("authorization") !== "Bearer " + CRON_SECRET
   )
     return new Response(null, { status: 401 });
-  if (!DATABASE_URL || !RESEND_API_KEY || !REMINDER_FROM)
-    return new Response(null, { status: 503 });
+  const auth = gmailConfig();
+  if (!DATABASE_URL || !auth) return new Response(null, { status: 503 });
+  const mailer = gmailTransport(auth);
   const sql = neon(DATABASE_URL);
   const now = new Date();
   let sent = 0,
@@ -33,7 +34,7 @@ export async function GET(request: Request) {
         const key = createHash("sha256")
           .update(JSON.stringify([account.owner_id, plan.id, due]))
           .digest("hex");
-        // Claim once, allowing a short retry window for failed or interrupted attempts.
+        // Claim once, allowing a short retry window for explicit rejections.
         const claim = await sql.query(claimEvent, [
           key,
           due,
@@ -43,36 +44,30 @@ export async function GET(request: Request) {
         ]);
         if (!claim.length) continue;
         let id: string | null = null;
+        let status: string;
         try {
-          const res = await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: {
-              Authorization: "Bearer " + RESEND_API_KEY,
-              "Content-Type": "application/json",
-              "Idempotency-Key": "renewal/" + key,
-            },
-            signal: AbortSignal.timeout(8000),
-            body: JSON.stringify({
-              from: REMINDER_FROM,
-              to: [account.email],
-              subject: "Upcoming subscription renewal",
-              text:
-                plan.name.replace(/[\r\n]/g, " ") +
-                " renews on " +
-                due +
-                " for " +
-                money(plan.price, plan.currency) +
-                " " +
-                (plan.currency ?? "USD") +
-                ".\n\nYou can change renewal emails in Subtrack workspace settings.",
-            }),
+          const result = await mailer.sendMail({
+            from: { name: "Subtrack", address: auth.user },
+            to: { name: "", address: account.email },
+            messageId: "<renewal-" + key + "@" + auth.user.split("@")[1] + ">",
+            subject: "Upcoming subscription renewal",
+            text:
+              plan.name.replace(/[\r\n]/g, " ") +
+              " renews on " +
+              due +
+              " for " +
+              money(plan.price, plan.currency) +
+              " " +
+              (plan.currency ?? "USD") +
+              ".\n\nYou can change renewal emails in Subtrack workspace settings.",
           });
-          if (res.ok) id = (await res.json()).id ?? null;
-        } catch {
-          /* The provider may have accepted a timed-out request. Retry with the same key. */
+          id = result.messageId;
+          status = "accepted";
+        } catch (error) {
+          status = failureStatus(error);
         }
-        await sql.query(finishEvent, [key, id ? "accepted" : "failed", id]);
-        if (id) sent++;
+        await sql.query(finishEvent, [key, status, id]);
+        if (status === "accepted") sent++;
         else failed++;
         await new Promise((resolve) => setTimeout(resolve, 550));
       }

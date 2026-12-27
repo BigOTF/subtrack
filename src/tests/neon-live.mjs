@@ -121,7 +121,7 @@ await check(
       local(getAccounts),
       claim(),
       claim(),
-      local(finishEvent, ["demo", "failed", null]),
+      local(finishEvent, ["demo", "rejected", null]),
       sql.query(
         "update pg_temp.test_log set attempted_at=now()-interval '6 minutes'",
       ),
