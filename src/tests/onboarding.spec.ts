@@ -1,39 +1,24 @@
-import { test, expect } from "@playwright/test";
-test("budget setup and first subscription", async ({ page }) => {
-  await page.goto("/onboarding");
-  await page.getByLabel("Display name").fill("Kai");
-  await page.getByRole("button", { name: "USD" }).click();
-  await page.getByLabel("Monthly budget (USD)").fill("180");
-  await page.getByText("Continue").click();
-  await expect(page.getByText(/budget is/)).toContainText("$180.00");
-  await page.getByText("Add first service").click();
+import { test, expect } from "./member";
+test("first bill before dashboard and account menu", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page.getByLabel("Service", { exact: true })).toBeFocused();
+  await expect(page.getByText("Monthly spend")).toHaveCount(0);
   await page.getByLabel("Service", { exact: true }).fill("Gym");
-  await page.getByLabel("Price (USD)").fill("28");
+  await page.getByLabel("Price (NGN)").fill("400");
   await page.getByText("Save subscription").click();
-  await expect(page).toHaveURL(/dashboard$/);
-  await expect(page.getByText("Gym").first()).toBeVisible();
-  await page.getByRole("link", { name: "Explore demo" }).click();
-  await expect(page.getByText("Spotify").first()).toBeVisible();
-  await expect(page.getByText("Gym")).toHaveCount(0);
-  await page.getByRole("link", { name: "Personal workspace" }).click();
-  await expect(page.getByText("Gym").first()).toBeVisible();
+  await expect(page.getByText("Monthly spend")).toBeVisible();
   await page.reload();
   await expect(page.getByText("Gym").first()).toBeVisible();
-  await page.getByRole("button", { name: "Workspace settings" }).click();
-  await page.getByLabel("Display name").fill("Ada");
-  await page.getByLabel("Monthly budget (USD)").fill("250");
-  await page.getByRole("switch").click();
-  await page.getByText("Save settings").click();
-  await page.reload();
-  await expect(page.getByText(/Ada.*250/)).toBeVisible();
-  await page.getByRole("link", { name: "Explore demo" }).click();
-  await page.getByRole("button", { name: "Workspace settings" }).click();
-  await page.getByText("Reset demo").click();
-  await page.getByText("Confirm reset").click();
-  await page.getByRole("link", { name: "Personal workspace" }).click();
-  await expect(page.getByText("Gym").first()).toBeVisible();
-  await expect(page.getByText(/Ada.*250/)).toBeVisible();
-  expect(
-    await page.evaluate(() => localStorage.getItem("subtrack.personal")),
-  ).toContain("Gym");
+  await expect(page.getByText("Save to account")).toHaveCount(0);
+  await page.getByLabel("Account", { exact: true }).click();
+  await page.getByText("Account details").click();
+  await expect(page.getByLabel("Display name")).toHaveValue("Demo");
+  await expect(page.getByLabel("Current password")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Account", { exact: true }).click();
+  await page.route("**/api/auth/sign-out*", (route) =>
+    route.fulfill({ json: { success: true } }),
+  );
+  await page.getByText("Sign out").click();
+  await expect(page).toHaveURL(/\/$/);
 });

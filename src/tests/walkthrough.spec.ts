@@ -1,13 +1,8 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./member";
 for (const width of [390, 1440]) {
   test("portfolio walkthrough " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1024 });
-    await page.goto("/");
-    await expect(
-      page.getByText("Monthly spend", { exact: true }),
-    ).toBeVisible();
-    await page.getByRole("link", { name: "Explore demo" }).click();
-    await expect(page).toHaveURL(/dashboard/);
+    await page.goto("/dashboard");
     await expect(
       page.getByText("Monthly spend", { exact: true }),
     ).toBeVisible();

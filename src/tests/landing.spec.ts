@@ -2,11 +2,11 @@ import { test, expect } from "@playwright/test";
 test("landing opens demo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Explore demo" }).click();
-  await expect(page).toHaveURL(/dashboard/);
+  await expect(page).toHaveURL(/#demo/);
   await expect(page.getByText("Monthly spend", { exact: true })).toBeVisible();
 });
 
-test("workspace guide answers questions and opens onboarding", async ({
+test("workspace guide answers questions and asks guests to sign in", async ({
   page,
 }) => {
   await page.goto("/");
@@ -19,27 +19,27 @@ test("workspace guide answers questions and opens onboarding", async ({
     guide.getByRole("button", { name: /first subscription/ }),
   ).toHaveAttribute("aria-expanded", "false");
   await guide.getByRole("link", { name: "Open my workspace" }).click();
-  await expect(page).toHaveURL(/onboarding/);
+  await expect(page).toHaveURL(/account/);
 });
 
-test("dashboard preview keeps edits local", async ({ page }) => {
+test("dashboard preview supports simulations without allowing edits", async ({
+  page,
+}) => {
   await page.goto("/");
   const preview = page.getByRole("region", {
     name: "Interactive dashboard preview",
   });
   await preview.getByText("View all").click();
   await preview.getByLabel("Search").fill("Spotify");
-  await preview.getByText("Spotify").click();
-  await page.getByLabel("Price (USD)").fill("25");
-  await page.getByText("Save subscription").click();
   await preview.getByRole("button", { name: "Savings" }).click();
   await preview.getByText("Spotify").click();
-  await expect(preview).toContainText("$300.00 saved per year");
+  await expect(preview).toContainText("$143.88 saved per year");
   await preview.getByText("Reset preview").click();
   await expect(preview).toContainText("$11.99");
   await preview.getByLabel("All renewals").click();
   await expect(preview.getByLabel("Search")).toBeVisible();
-  await expect(page).toHaveURL(/\/$/);
+  await preview.getByText("Add subscription").click();
+  await expect(page).toHaveURL(/account/);
   expect(
     await page.evaluate(() =>
       Object.keys(localStorage).filter((k) => k.startsWith("subtrack.")),

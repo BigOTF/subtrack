@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./member";
 test("naira budget and dollar charge use automatic CBN rates", async ({
   page,
 }) => {
@@ -11,13 +11,12 @@ test("naira budget and dollar charge use automatic CBN rates", async ({
     }),
   );
   await page.goto("/onboarding");
-  await page.getByLabel("Display name").fill("Kai");
-  await page.getByLabel("Monthly budget (NGN)").fill("50000");
-  await page.getByText("Continue").click();
-  await page.getByText("Add first service").click();
   await page.getByLabel("Service", { exact: true }).fill("Gym");
   await page.getByLabel("Price (NGN)").fill("5000");
   await page.getByText("Save subscription").click();
+  await page.getByLabel("Workspace settings").click();
+  await page.getByLabel("Monthly budget (NGN)").fill("50000");
+  await page.getByText("Save settings").click();
   await expect(page.getByText("₦45,000.00 under budget")).toBeVisible();
   await page.getByRole("button", { name: "Add subscription" }).click();
   await page.getByLabel("Service", { exact: true }).fill("Hosting");
@@ -69,13 +68,10 @@ test("catalog suggestions are opt-in, editable and scoped to the bill", async ({
 
 test("foreign bills stay visible during an outage", async ({ page }) => {
   await page.route("**/api/rates", (r) => r.fulfill({ status: 503 }));
-  await page.addInitScript(() =>
-    localStorage.setItem(
-      "subtrack.demo.profile",
-      JSON.stringify({ name: "Ada", currency: "NGN", budget: 20000 }),
-    ),
-  );
   await page.goto("/dashboard");
+  await page.getByLabel("Workspace settings").click();
+  await page.getByRole("button", { name: "NGN", exact: true }).click();
+  await page.getByText("Save settings").click();
   await expect(page.getByText("Retry")).toBeVisible();
   await expect(page.getByText("$145.95 USD")).toBeVisible();
   await expect(page.getByText("0% used")).toHaveCount(0);
@@ -83,9 +79,9 @@ test("foreign bills stay visible during an outage", async ({ page }) => {
 
 test("budget can be skipped", async ({ page }) => {
   await page.goto("/onboarding");
-  await page.getByLabel("Display name").fill("Emeka");
-  await page.getByText("Continue").click();
-  await page.getByText("Skip for now").click();
+  await page.getByLabel("Service", { exact: true }).fill("Test");
+  await page.getByLabel("Price (NGN)").fill("500");
+  await page.getByText("Save subscription").click();
   await expect(page.getByText("Monthly spend", { exact: true })).toBeVisible();
   await expect(page.getByRole("meter")).toHaveCount(0);
   await expect(page.getByText("Annual estimate")).toBeVisible();

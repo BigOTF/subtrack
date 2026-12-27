@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./member";
 test("dashboard deep links", async ({ page }) => {
   await page.goto("/dashboard");
   for (const name of ["Subscriptions", "Renewals", "Savings"]) {

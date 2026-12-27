@@ -9,3 +9,5 @@ test-results/
 playwright-report/
 !.env.example
 /Subtrack-local.zip
+
+/.ui-tests/

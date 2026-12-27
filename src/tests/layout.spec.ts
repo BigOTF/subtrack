@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./member";
 for (const width of [360, 768, 1440])
   test("responsive dashboard " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
@@ -22,7 +22,6 @@ for (const width of [360, 768, 1440])
 
 test("keyboard dialog and empty workspace", async ({ page }) => {
   await page.goto("/dashboard");
-  await page.evaluate(() => localStorage.setItem("subtrack.v1", "[]"));
   await page.reload();
   await expect(page.getByText(/No subscriptions yet/)).toBeVisible();
   const add = page.getByRole("button", { name: "Add subscription" });

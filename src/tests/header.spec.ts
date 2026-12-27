@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./member";
 for (const path of ["/", "/dashboard"])
   test("sticky header " + path, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 760 });

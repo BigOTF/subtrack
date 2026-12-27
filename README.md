@@ -10,6 +10,16 @@ A personal subscription planner built with Next.js App Router and strict TypeScr
 
 Run npm ci, then npm run dev. Use Explore demo for the walkthrough. The source archive contains tracked files only. Publishing is deferred.
 
+### Current account workflow
+
+1. Configure Neon Auth and DATABASE_URL as described below. Explore demo remains available without an account. It uses sample subscriptions and supports savings simulations.
+2. Visit /account and sign up. Verify the email if prompted. Sign-in opens the first subscription form for a new workspace. Enter your actual cost and billing date.
+3. Save once in the editor. Reload to verify the plan. Check currency and optional budget under workspace settings.
+4. Open the avatar and choose Account details to edit your name or change your password. Sign out and visit /dashboard to check that sign-in is required.
+5. Run npm run e2e for the isolated signed-in interface suite on port 4312. It copies the app to .ui-tests and uses test cookies and simulated account data. Run npm run build and then set SUBTRACK_RELEASE to 1 for production guest and landing checks on port 4311. Live Neon credentials and database writes require separate integration verification.
+
+The phase notes below describe earlier iterations. Browser-only workspaces and manual account sync have been retired.
+
 ### Billing assumptions
 
 - Enter the original billing date to anchor calendar projections. The calendar projects forward from that date with the current price and pause status. These are estimates, not a payment history.
@@ -201,3 +211,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Account-first onboarding** All dashboard URLs require authentication. Explore demo opens a sample preview. New workspaces start with the editor, and failed saves retain the draft.
 
 **Account menu** Select the avatar to edit the Neon display name, change the password using the current password, or sign out. Budget and currency remain in workspace settings.
+
+**Access checks** All 11 production guest tests and 19 isolated member tests passed. The member tests simulate account storage and sign-out.

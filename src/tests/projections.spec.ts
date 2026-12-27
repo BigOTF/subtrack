@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "./member";
 test("selecting everything projects zero and clear keeps plans", async ({
   page,
 }) => {

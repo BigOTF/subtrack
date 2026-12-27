@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./member";
 test("annual plan survives reload, edits, pause, resume and deletion", async ({
   page,
 }) => {
