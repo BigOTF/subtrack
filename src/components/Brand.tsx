@@ -22,7 +22,8 @@ export function Brand({ name }: { name: string }) {
   );
   const logo = logos[i];
   return (
-    <span aria-hidden="true"
+    <span
+      aria-hidden="true"
       className={
         "grid size-10 shrink-0 place-items-center rounded-xl font-bold " +
         ([

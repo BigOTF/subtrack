@@ -19,7 +19,10 @@ export function Editor({
   const [paused, pause] = useState(plan?.paused ?? false);
   const [confirm, ask] = useState(false);
   useLayoutEffect(() => {
-    const modal=dialog.current!; modal.showModal(); modal.querySelector("input")?.focus(); return ()=>modal.close();
+    const modal = dialog.current!;
+    modal.showModal();
+    modal.querySelector("input")?.focus();
+    return () => modal.close();
   }, []);
   return (
     <dialog
@@ -122,7 +125,8 @@ export function Editor({
             <button
               className="flex gap-2"
               type="button"
-              aria-pressed={paused} onClick={() => pause(!paused)}
+              aria-pressed={paused}
+              onClick={() => pause(!paused)}
             >
               {paused ? (
                 <>

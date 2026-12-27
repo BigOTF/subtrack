@@ -105,3 +105,5 @@ The workspace and profile are illustrative. Prices are in USD. Tracking a change
 **3.2** Layout checks passed at 360, 768 and 1440 pixels with long names and empty search results.
 
 **3.3** Verified keyboard entry, Tab order, Escape, restored focus and zero plans with reduced motion enabled.
+
+**3.4** Deep links, refresh and browser Back passed for Subscriptions, Renewals and Savings. Overview lives at /dashboard.
