@@ -181,3 +181,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Budget** This is a target for monthly subscription costs. Leave the field blank to hide the meter and budget comparisons. Automatic conversion, budget-free onboarding and saved profile tests passed.
 
 **Modal interactions** Framer Motion handles currency switching and scroll feedback. Outside click or Escape discards unsaved changes.
+
+**Site identity** The folded S appears in the header, preview and footer. Framer Motion shades sticky headers on scroll while preserving browser scrolling.

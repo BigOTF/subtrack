@@ -1,10 +1,10 @@
 "use client";
+import {BrandMark,StickyHeader} from "@/components/BrandMark"
 import { WorkspaceGuide } from "@/components/WorkspaceGuide";
 import Link from "next/link";
-import { Layers, ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { DashboardPreview } from "@/components/DashboardPreview";
 
-import { ScrollProgress } from "@/components/ScrollProgress";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useReducedMotion } from "framer-motion";
@@ -27,11 +27,10 @@ export default function Landing() {
   }, [reduce]);
   return (
     <main className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] font-['DM_Sans_Variable'] text-[#17191a]">
-      <ScrollProgress />
-      <header className="sticky top-0 z-30 border-b border-black/10 bg-[#fbfcfc] bg-[url(./grain.svg)]">
+      <StickyHeader  className="sticky top-0 z-30 border-b border-black/10 bg-[#fbfcfc] bg-[url(./grain.svg)]">
         <div className="mx-auto flex h-16 sm:h-20 max-w-6xl items-center justify-between px-5 sm:px-10">
           <div className="flex items-center gap-2 text-2xl font-extrabold tracking-tight">
-            <Layers className="size-9 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] p-1.5 text-white" />
+            <BrandMark/>
             Subtrack
           </div>
           <div className="flex items-center gap-4">
@@ -50,7 +49,7 @@ export default function Landing() {
             </Link>
           </div>
         </div>
-      </header>
+      </StickyHeader>
 
       <section
         ref={hero}
@@ -97,8 +96,8 @@ export default function Landing() {
         </div>
       </section>
       <WorkspaceGuide />
-      <footer className="mx-auto flex max-w-6xl justify-between border-t border-[#092d29]/10 px-6 py-8 text-sm">
-        <b>Subtrack</b>Stored in this browser
+      <footer className="mx-auto flex max-w-6xl flex-wrap gap-4 items-center justify-between border-t border-[#092d29]/10 px-6 py-8 text-sm">
+        <b className="flex items-center gap-2"><BrandMark/>Subtrack</b><span>Developed by Olamide Olorunfemi</span>
       </footer>
     </main>
   );

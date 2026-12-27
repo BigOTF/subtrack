@@ -1,4 +1,5 @@
 "use client";
+import {BrandMark,StickyHeader} from "@/components/BrandMark"
 import { CloudControls } from "@/components/CloudControls";
 import { Settings, type Profile } from "@/components/Settings";
 import { UserRound, Settings2 } from "lucide-react";
@@ -10,7 +11,6 @@ import { DashboardContext } from "@/hooks/useDashboard";
 import { useState, useEffect } from "react";
 import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { Layers, Plus } from "lucide-react";
-import { ScrollProgress } from "@/components/ScrollProgress";
 import gsap from "gsap";
 import { usePlans } from "@/hooks/usePlans";
 import type { Plan } from "@/types/subscription";
@@ -88,14 +88,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
       <div className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] pb-16 font-['Segoe_UI',Arial,sans-serif] text-[#17191a] [&_button]:cursor-pointer">
-        <ScrollProgress minimize={profile.reduce} />
-        <header className="sticky top-0 z-30 border-b border-black/7 bg-white bg-[url(./grain.svg)]">
+        <StickyHeader minimize={profile.reduce}  className="sticky top-0 z-30 border-b border-black/7 bg-white bg-[url(./grain.svg)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-4 sm:px-9 xl:flex-nowrap">
             <Link
               href="/"
               className="flex items-center gap-2 text-2xl font-['DM_Sans_Variable'] font-extrabold tracking-[-1.2px]"
             >
-              <Layers className="size-9 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] p-1.5 text-white" />
+              <BrandMark/>
               Subtrack
             </Link>
             <nav
@@ -158,7 +157,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </button>
             </div>
           </div>
-        </header>
+        </StickyHeader>
         <main className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-9 sm:pt-10">
           <div className="flex items-center justify-between gap-2">
             <h1
