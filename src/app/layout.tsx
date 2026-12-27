@@ -6,7 +6,16 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="scroll-pt-40 lg:scroll-pt-24">
+    <html
+      data-accounts={
+        process.env.NEON_AUTH_BASE_URL &&
+        (process.env.NEON_AUTH_COOKIE_SECRET?.length ?? 0) >= 32
+          ? "enabled"
+          : "disabled"
+      }
+      lang="en"
+      className="scroll-pt-40 lg:scroll-pt-24"
+    >
       <body className="bg-[#fbfcfc] bg-[url(./grain.svg)] selection:bg-[#a1e2d6]">
         {children}
       </body>

@@ -34,12 +34,21 @@ export default function Landing() {
             <Layers className="size-9 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] p-1.5 text-white" />
             Subtrack
           </div>
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-2 text-sm font-bold"
-          >
-            Open dashboard <ArrowUpRight size={17} />
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/account"
+              className="text-sm font-semibold text-teal-900 [[data-accounts=disabled]_&]:hidden"
+            >
+              Account
+            </Link>
+            <Link
+              href="/dashboard"
+              className="flex items-center gap-2 text-sm font-bold"
+            >
+              <span className="hidden sm:inline">Open</span> dashboard{" "}
+              <ArrowUpRight size={17} />
+            </Link>
+          </div>
         </div>
       </header>
 

@@ -145,3 +145,12 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **5.2** Calendar includes projected cash flow for each month. Verified a 120 yearly plan averages 10 and schedules 120 only in the renewal month.
 
 **5.3** Savings compares current and projected budget usage. Verified selecting every plan projects zero and clearing preserves the list. Calendar navigation and day selection passed.
+
+## Neon account setup
+
+1. In the Neon console, enable managed Neon Auth for the intended database branch. Enable email/password and allow the exact local app origin (normally http://localhost:3000). Configure email delivery and trusted production origins before a public launch. See [Neon's Next.js setup](https://neon.com/guides/neon-auth-webhooks-nextjs).
+2. Copy .env.example to .env.local. Set NEON_AUTH_BASE_URL to that branch's Auth URL. Generate a private NEON_AUTH_COOKIE_SECRET with at least 32 random characters (for example, openssl rand -base64 32). Use a separate secret for each environment.
+3. Set DATABASE_URL to the pooled Postgres connection string for the same branch. Keep all three values server-side. Restart npm run dev or rebuild production after changing the environment.
+4. Go to /account, create an account, verify email if required, then sign in. Use the account page to sign out. The public demo works without credentials. Missing auth settings disable sign-in.
+
+**Auth verification** TypeScript and the local fallback test passed. Live login requires the branch settings above.

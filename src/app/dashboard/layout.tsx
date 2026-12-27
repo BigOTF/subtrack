@@ -1,6 +1,6 @@
 "use client";
 import { Settings, type Profile } from "@/components/Settings";
-import { Settings2 } from "lucide-react";
+import { UserRound, Settings2 } from "lucide-react";
 import { demo } from "@/constants/demo";
 import { money } from "@/utils/billing";
 import Link from "next/link";
@@ -117,6 +117,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 }
               >
                 {space === "demo" ? "Personal workspace" : "Explore demo"}
+              </a>
+              <a
+                className="p-1 [[data-accounts=disabled]_&]:hidden"
+                href="/account"
+                aria-label="Account"
+              >
+                <UserRound size={20} />
               </a>
               <button
                 aria-label="Workspace settings"
