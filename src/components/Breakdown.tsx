@@ -47,7 +47,7 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
             })}
           </svg>
           <div className="absolute inset-0 grid place-content-center text-center text-xs text-neutral-600">
-            <b className="text-2xl text-neutral-900">{plans.length}</b>Active
+            <b className="text-2xl text-neutral-900">{plans.length}</b>Included
           </div>
         </div>
         <div className="min-w-0 w-full flex-1 space-y-3">
@@ -57,7 +57,7 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
                 <circle cx="5" cy="5" r="5" fill={colors[i]} />
               </svg>
               <span className="break-all">{label}</span>
-              <b className="ml-auto">{money(n)}</b>
+              <b className="ml-auto">{money(n, plans[0]?.currency)}</b>
             </div>
           ))}
         </div>

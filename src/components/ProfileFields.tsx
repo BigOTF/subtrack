@@ -1,7 +1,13 @@
+import { CurrencyPicker } from "./CurrencyPicker";
+import type { Currency } from "@/types/subscription";
 export function ProfileFields({
+  currency,
+  change,
   name = "",
   budget = "",
 }: {
+  currency: Currency;
+  change: (c: Currency) => void;
   name?: string;
   budget?: number | string;
 }) {
@@ -19,9 +25,15 @@ export function ProfileFields({
           placeholder="Your name"
         />
       </label>
+      <CurrencyPicker
+        label="Budget currency"
+        value={currency}
+        change={change}
+      />
       <label>
-        Monthly budget (USD)
+        Monthly budget ({currency})
         <input
+          key={currency}
           name="budget"
           required
           type="number"
@@ -29,7 +41,7 @@ export function ProfileFields({
           step="0.01"
           max="99999999"
           defaultValue={budget}
-          placeholder="150.00"
+          placeholder={currency === "NGN" ? "50000" : "150.00"}
         />
       </label>
     </div>

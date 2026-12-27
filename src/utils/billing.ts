@@ -1,6 +1,10 @@
-import type { Plan } from "@/types/subscription";
-export const money = (n: number) =>
-  n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+import type { Plan, Currency, Rates } from "@/types/subscription";
+export const money = (n: number, currency: Currency = "USD") =>
+  n.toLocaleString("en-US", {
+    style: "currency",
+    currency,
+    currencyDisplay: "narrowSymbol",
+  });
 export const dayKey = (d: Date) =>
   [
     d.getFullYear(),
@@ -27,3 +31,18 @@ export const monthly = (p: Plan) =>
   p.paused ? 0 : p.price / (p.annual ? 12 : 1);
 export const total = (plans: Plan[]) =>
   plans.reduce((sum, p) => sum + monthly(p), 0);
+
+export function convertPlans(plans: Plan[], base: Currency, rates: Rates = {}) {
+  const included: Plan[] = [];
+  const missing = new Set<Currency>();
+  for (const plan of plans) {
+    const source = plan.currency ?? "USD";
+    const rate = source === base ? 1 : rates[source]?.value;
+    if (!rate) {
+      missing.add(source);
+      continue;
+    }
+    included.push({ ...plan, price: plan.price * rate, currency: base });
+  }
+  return { included, missing: [...missing] };
+}

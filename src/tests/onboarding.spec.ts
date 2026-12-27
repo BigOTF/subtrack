@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 test("budget setup and first subscription", async ({ page }) => {
   await page.goto("/onboarding");
   await page.getByLabel("Display name").fill("Kai");
+  await page.getByRole("button", { name: "USD" }).click();
   await page.getByLabel("Monthly budget (USD)").fill("180");
   await page.getByText("Continue").click();
   await expect(page.getByText(/budget is/)).toContainText("$180.00");

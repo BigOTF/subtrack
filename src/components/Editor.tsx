@@ -1,3 +1,5 @@
+import { CurrencyPicker } from "./CurrencyPicker";
+import type { Currency } from "@/types/subscription";
 import { Brand } from "./Brand";
 import { motion } from "framer-motion";
 import { Check, X, Trash2, Pause, Play } from "lucide-react";
@@ -5,16 +7,21 @@ import { useRef, useLayoutEffect, useState } from "react";
 import { dayKey } from "@/utils/billing";
 import type { Plan } from "@/types/subscription";
 export function Editor({
+  defaultCurrency = "USD",
   plan,
   close,
   save,
   remove,
 }: {
+  defaultCurrency?: Currency;
   plan?: Plan;
   close: () => void;
   save: (p: Plan) => void;
   remove: () => void;
 }) {
+  const [currency, change] = useState<Currency>(
+    plan ? (plan.currency ?? "USD") : defaultCurrency,
+  );
   const [service, setService] = useState(plan?.name ?? "");
   const dialog = useRef<HTMLDialogElement>(null);
   const [annual, cycle] = useState(plan?.annual ?? false);
@@ -41,6 +48,7 @@ export function Editor({
           e.preventDefault();
           const data = new FormData(e.currentTarget);
           save({
+            currency,
             id: plan?.id ?? crypto.randomUUID(),
             name: String(data.get("name")).trim(),
             category: String(data.get("category")).trim(),
@@ -82,16 +90,24 @@ export function Editor({
             defaultValue={plan?.category ?? "Other"}
           />
         </label>
+        <CurrencyPicker
+          label="Billing currency"
+          value={currency}
+          change={change}
+        />
         <label>
-          Price (USD)
+          Price ({currency})
           <input
             required
             type="number"
             min=".01"
-            max="999999"
+            max="99999999"
             step=".01"
             name="price"
-            defaultValue={plan?.price}
+            key={currency}
+            defaultValue={
+              currency === (plan?.currency ?? "USD") ? plan?.price : undefined
+            }
           />
         </label>
         <div className="flex rounded-xl bg-[#e7ebeb] bg-[url(./grain.svg)] p-1">

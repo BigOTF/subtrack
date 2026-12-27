@@ -136,7 +136,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             >
               <span className="mb-2 block text-xs font-semibold tracking-normal text-[#016e61]">
                 <span className="block max-w-[40vw] truncate">
-                  {profile.name} &middot; {money(profile.budget)} budget
+                  {profile.name} &middot;{" "}
+                  {money(profile.budget, profile.currency)} budget
                 </span>
               </span>
               {tabs[tab]}
@@ -156,7 +157,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <p>Storage unavailable. Changes may be lost after refresh.</p>
           )}
           <DashboardContext.Provider
-            value={{ plans, open, budget: profile.budget }}
+            value={{
+              plans,
+              open,
+              currency: profile.currency,
+              rates: profile.rates,
+              settings: () => toggle(true),
+              budget: profile.budget,
+            }}
           >
             {children}
           </DashboardContext.Provider>
@@ -186,6 +194,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         )}
         {edit !== undefined && (
           <Editor
+            defaultCurrency={profile.currency}
             plan={edit ?? undefined}
             close={() => open(undefined)}
             save={(p) => {

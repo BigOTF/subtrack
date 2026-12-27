@@ -1,8 +1,16 @@
+import { currencies, type Currency, type Rates } from "@/types/subscription";
+import { dayKey } from "@/utils/billing";
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { X, Check, RotateCcw } from "lucide-react";
 import { ProfileFields } from "./ProfileFields";
-export type Profile = { name: string; budget: number; reduce?: boolean };
+export type Profile = {
+  currency?: Currency;
+  rates?: Rates;
+  name: string;
+  budget: number;
+  reduce?: boolean;
+};
 export function Settings({
   profile,
   save,
@@ -14,6 +22,8 @@ export function Settings({
   close: () => void;
   reset?: () => void;
 }) {
+  const original = profile.currency ?? "USD";
+  const [currency, change] = useState(original);
   const ref = useRef<HTMLDialogElement>(null);
   const [reduce, set] = useState(!!profile.reduce);
   const [confirm, ask] = useState(false);
@@ -34,7 +44,19 @@ export function Settings({
         onSubmit={(e) => {
           e.preventDefault();
           const data = new FormData(e.currentTarget);
+          const rates: Rates = {};
+          for (const c of currencies) {
+            const n = Number(data.get("rate" + c));
+            if (n > 0) {
+              const old =
+                currency === original ? profile.rates?.[c] : undefined;
+              rates[c] =
+                old?.value === n ? old : { value: n, date: dayKey(new Date()) };
+            }
+          }
           save({
+            currency,
+            rates,
             name: String(data.get("name")).trim(),
             budget: Number(data.get("budget")),
             reduce,
@@ -47,7 +69,50 @@ export function Settings({
             <X />
           </button>
         </h2>
-        <ProfileFields {...profile} />
+        <ProfileFields
+          name={profile.name}
+          currency={currency}
+          change={change}
+          budget={currency === original ? profile.budget : ""}
+        />
+        <details key={currency} className="text-sm">
+          <summary className="cursor-pointer font-semibold">
+            Exchange rates (optional)
+          </summary>
+          <p className="my-2 text-xs">
+            Enter how much one unit costs in {currency}. Blank rates leave those
+            plans out of totals.
+          </p>
+          {currencies
+            .filter((c) => c !== currency)
+            .map((c) => {
+              const rate =
+                currency === original ? profile.rates?.[c] : undefined;
+              return (
+                <label key={c} className="mt-2 flex items-center gap-2">
+                  <span className="w-20">1 {c} =</span>
+                  <input
+                    aria-label={c + " to " + currency}
+                    className="w-28 rounded-lg border border-neutral-300 p-2"
+                    type="number"
+                    name={"rate" + c}
+                    min="0.00000001"
+                    step="any"
+                    max="10000000"
+                    defaultValue={rate?.value}
+                  />
+                  {currency}
+                  {rate && <small>{rate.date}</small>}
+                </label>
+              );
+            })}
+        </details>
+        {currency !== original && (
+          <p className="text-xs">
+            Enter a new budget and rates for {currency}. Existing plans keep
+            their billing currency.
+          </p>
+        )}
         <button
           role="switch"
           type="button"

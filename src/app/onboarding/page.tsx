@@ -1,4 +1,5 @@
 "use client";
+import type { Currency } from "@/types/subscription";
 import { useState, useEffect } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import Link from "next/link";
@@ -8,7 +9,12 @@ import { ProfileFields } from "@/components/ProfileFields";
 import { money } from "@/utils/billing";
 import type { Plan } from "@/types/subscription";
 export default function Onboarding() {
-  const [profile, set] = useState({ name: "", budget: 0 });
+  const [currency, change] = useState<Currency>("NGN");
+  const [profile, set] = useState({
+    name: "",
+    budget: 0,
+    currency: "NGN" as Currency,
+  });
   const [step, next] = useState(false);
   const [editing, edit] = useState(false);
   const [error, warn] = useState(false);
@@ -58,6 +64,7 @@ export default function Onboarding() {
                 e.preventDefault();
                 const data = new FormData(e.currentTarget);
                 set({
+                  currency,
                   name: String(data.get("name")).trim(),
                   budget: Number(data.get("budget")),
                 });
@@ -72,8 +79,12 @@ export default function Onboarding() {
                 anytime.
               </p>
               <ProfileFields
+                currency={currency}
+                change={change}
                 name={profile.name}
-                budget={profile.budget || ""}
+                budget={
+                  currency === profile.currency ? profile.budget || "" : ""
+                }
               />
               <button className="mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-4 font-semibold text-white">
                 Continue <ArrowRight size={18} />
@@ -85,8 +96,8 @@ export default function Onboarding() {
                 Ready, {profile.name}?
               </h1>
               <p className="mt-4">
-                Your budget is {money(profile.budget)} per month. Add a service
-                now or start with an empty list.
+                Your budget is {money(profile.budget, currency)} per month. Add
+                a service now or start with an empty list.
               </p>
               <button
                 onClick={() => edit(true)}
@@ -106,7 +117,12 @@ export default function Onboarding() {
             </>
           )}
           {editing && (
-            <Editor close={() => edit(false)} remove={() => {}} save={finish} />
+            <Editor
+              defaultCurrency={currency}
+              close={() => edit(false)}
+              remove={() => {}}
+              save={finish}
+            />
           )}
           {error && (
             <p role="alert">Enable local storage to save your workspace.</p>

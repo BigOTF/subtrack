@@ -41,7 +41,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 - [ ] **7. Build a renewal calendar.** Add month navigation, a list/calendar switch and a selected-day panel. Generate every occurrence in the visible month from the original billing date. Verify February, leap days, multiple charges on one date and paused plans.
 - [ ] **8. Add budget and cash-flow views.** Compare the monthly equivalent with actual scheduled charges for the selected month. A $120 annual plan should show $10 per month for budgeting and $120 due only in its renewal month. Label projections clearly.
 - [ ] **9. Extend Savings.** Show current and projected budget usage as plans are selected. Add a clear-selection control. Verify selecting every active plan leaves zero projected spend and never edits the originals.
-- [ ] **10. Add multi-currency support.** Store the original price and currency per plan. Start with NGN, USD, GBP and EUR. Let users choose a display currency and enter manual rates. Show the rate date and flag missing conversions. Test a mixed-currency total without overwriting original prices.
+- [x] **10. Add multi-currency support.** Store the original price and currency per plan. Start with NGN, USD, GBP and EUR. Let users choose a display currency and enter manual rates. Show the rate date and flag missing conversions. Test a mixed-currency total without overwriting original prices.
 
 Use Tailwind utilities for styling, GSAP for coordinated entrances and Framer Motion with Lucide React for interactive selectors, sliders and scroll controls. Keep shared UI in `src/components`, state in `src/hooks`, static data in `src/constants`, models in `src/types` and pure calculations in `src/utils`.
 
@@ -89,7 +89,7 @@ Tailwind runs through PostCSS. globals.css only imports Tailwind. Use GSAP for e
 4. Open Renewals to see the next occurrence of each active plan in date order.
 5. Open Savings and check several plans. Monthly and yearly projections update without editing your subscriptions.
 
-Demo entries are illustrative. Profile and budget settings are local to each workspace. Prices are in USD. Tracking a change does not modify any actual service or send notifications. Navigation uses Next.js routes. The GSAP entrance and Motion interactions respect reduced motion.
+Demo entries are illustrative. Profile and budget settings are local to each workspace. Demo and legacy plans default to USD. Personal onboarding defaults to NGN. Tracking a change does not modify any actual service or send notifications. Navigation uses Next.js routes. The GSAP entrance and Motion interactions respect reduced motion.
 
 Open Workspace settings using the sliders icon beside the workspace link. The budget is a monthly target. Reset demo replaces all demo subscriptions including legacy edits, leaving personal entries intact.
 
@@ -133,3 +133,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Landing page guide** After the dashboard preview, visitors can expand five common questions and open their personal workspace. The Savings tab still supports simulations. Four landing tests and the production build passed.
 
 **Dashboard refinement** Sticky navigation and the budget gauge passed both mobile scroll checks and the editor lifecycle test.
+
+**Currencies** Choose NGN, USD, GBP or EUR in onboarding or workspace settings. Add rates under Exchange rates to include foreign bills. Display totals use the budget currency, while rows retain the billed amounts. The mixed-currency reload test and USD onboarding test passed.

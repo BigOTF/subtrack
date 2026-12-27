@@ -1,0 +1,24 @@
+﻿import { test, expect } from "@playwright/test";
+test("naira budget and dollar charge use a manual rate", async ({ page }) => {
+  await page.goto("/onboarding");
+  await page.getByLabel("Display name").fill("Kai");
+  await page.getByLabel("Monthly budget (NGN)").fill("50000");
+  await page.getByText("Continue").click();
+  await page.getByText("Add first service").click();
+  await page.getByLabel("Service", { exact: true }).fill("Gym");
+  await page.getByLabel("Price (NGN)").fill("5000");
+  await page.getByText("Save subscription").click();
+  await expect(page.getByText("₦45,000.00 left this month")).toBeVisible();
+  await page.getByRole("button", { name: "Add subscription" }).click();
+  await page.getByLabel("Service", { exact: true }).fill("Hosting");
+  await page.getByRole("button", { name: "USD", exact: true }).click();
+  await page.getByLabel("Price (USD)").fill("10");
+  await page.getByText("Save subscription").click();
+  await page.getByText("Set exchange rates").click();
+  await page.getByText("Exchange rates (optional)").click();
+  await page.getByLabel("USD to NGN").fill("1500");
+  await page.getByText("Save settings").click();
+  await page.reload();
+  await expect(page.getByText("₦30,000.00 left this month")).toBeVisible();
+  await expect(page.getByText("$10.00").first()).toBeVisible();
+});

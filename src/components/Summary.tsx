@@ -1,4 +1,4 @@
-﻿import { Breakdown } from "./Breakdown";
+import { Breakdown } from "./Breakdown";
 import { WalletCards } from "lucide-react";
 import type { Plan } from "@/types/subscription";
 import { total, money } from "@/utils/billing";
@@ -42,11 +42,11 @@ function Gauge({ percent }: { percent: number }) {
     </div>
   );
 }
-export function Summary({ active }: { active: Plan[] }) {
-  const { budget = 200 } = useDashboard();
+export function Summary({ active, count }: { active: Plan[]; count: number }) {
+  const { budget = 200, currency = "USD" } = useDashboard();
   const spent = total(active);
   const over = spent > budget;
-  const amount = money(spent);
+  const amount = money(spent, currency);
   return (
     <div className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
       <section className="min-w-0 rounded-3xl bg-[#063d37] bg-[url(./grain.svg)] p-5 text-white sm:px-8 sm:py-6">
@@ -72,7 +72,7 @@ export function Summary({ active }: { active: Plan[] }) {
                 (over ? "text-orange-200" : "text-teal-200")
               }
             >
-              {money(Math.abs(budget - spent))}{" "}
+              {money(Math.abs(budget - spent), currency)}{" "}
               {over ? "over budget" : "left this month"}
             </p>
           </div>
@@ -80,9 +80,9 @@ export function Summary({ active }: { active: Plan[] }) {
         </div>
         <div className="mt-5 flex flex-wrap justify-between gap-4 border-t border-white/20 pt-4 text-xs text-teal-100 sm:text-sm">
           {[
-            ["Annual estimate", money(spent * 12)],
-            ["Monthly budget", money(budget)],
-            ["Active plans", active.length],
+            ["Annual estimate", money(spent * 12, currency)],
+            ["Monthly budget", money(budget, currency)],
+            ["Active plans", count],
           ].map(([label, value]) => (
             <div key={label}>
               {label}

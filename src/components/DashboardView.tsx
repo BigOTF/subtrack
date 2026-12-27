@@ -12,7 +12,7 @@ import { Summary } from "./Summary";
 import type { Plan } from "@/types/subscription";
 import { Brand } from "@/components/Brand";
 
-import { total, money, renewal } from "@/utils/billing";
+import { total, money, renewal, convertPlans } from "@/utils/billing";
 import { useDashboard } from "@/hooks/useDashboard";
 import Link from "next/link";
 const grid =
@@ -26,10 +26,11 @@ export default function DashboardView({
   today?: Date;
   previewNavigate?: (tab: number) => void;
 }) {
-  const { plans, open } = useDashboard();
+  const { plans, open, currency = "USD", rates, settings } = useDashboard();
   const [query, search] = useState("");
   const [selected, pick] = useState<string[]>([]);
   const active = plans.filter((p) => !p.paused);
+  const { included, missing } = convertPlans(active, currency, rates);
   const now = today ?? new Date();
   const due = (p: Plan) => renewal(p, now);
   const date = (p: Plan) =>
@@ -39,8 +40,13 @@ export default function DashboardView({
       year: "numeric",
     });
   const sorted = [...active].sort((a, b) => +due(a) - +due(b));
-  const savings = total(active.filter((p) => selected.includes(p.id)));
-  const list = tab === 2 ? sorted : tab === 3 ? active : plans;
+  const savings = total(included.filter((p) => selected.includes(p.id)));
+  const list =
+    tab === 2
+      ? sorted
+      : tab === 3
+        ? active.filter((p) => !missing.includes(p.currency ?? "USD"))
+        : plans;
   const shown = tab
     ? list.filter((p) =>
         (p.name + " " + p.category).toLowerCase().includes(query.toLowerCase()),
@@ -49,15 +55,27 @@ export default function DashboardView({
   return (
     <>
       {" "}
-      {!tab && <Summary active={active} />}
+      {!tab && <Summary active={included} count={active.length} />}
+      {missing.length > 0 && (
+        <p className="rounded-xl bg-amber-50 p-3 text-sm">
+          {missing.join(", ")} plans excluded from {currency} totals.{" "}
+          {settings ? (
+            <button className="underline" onClick={settings}>
+              Set exchange rates
+            </button>
+          ) : (
+            "Add rates in your workspace."
+          )}
+        </p>
+      )}
       {tab === 3 && (
         <section className="rounded-2xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-6 text-white">
           <h2>Select plans to preview savings without changing them.</h2>
           <div className="my-3 text-3xl font-bold">
-            {money(savings)} / month
+            {money(savings, currency)} / month
           </div>
-          {money(savings * 12)} saved per year ·{" "}
-          {money(total(active) - savings)} remaining per month
+          {money(savings * 12, currency)} saved per year ·{" "}
+          {money(total(included) - savings, currency)} remaining per month
         </section>
       )}
       <div
@@ -151,7 +169,7 @@ export default function DashboardView({
                 <span className="hidden sm:block">
                   {p.paused ? "Paused" : date(p)}
                 </span>
-                <b>{money(p.price)}</b>
+                <b>{money(p.price, p.currency)}</b>
                 {tab === 3 ? (
                   <span className="size-5 rounded border border-[#016e61]">
                     {checked && <Check size={18} />}
@@ -203,7 +221,7 @@ export default function DashboardView({
                     {p.annual ? "Yearly" : "Monthly"}
                   </span>
                 </span>
-                <b className="ml-auto">{money(p.price)}</b>
+                <b className="ml-auto">{money(p.price, p.currency)}</b>
               </button>
             ))}
           </section>
