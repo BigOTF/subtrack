@@ -1,4 +1,8 @@
 import { cookies } from "next/headers";
+export const metadata = {
+  robots: { index: false, follow: false },
+  title: "Workspace | Subtrack",
+};
 export const dynamic = "force-dynamic";
 import { redirect } from "next/navigation";
 import { getAuth } from "@/lib/auth";

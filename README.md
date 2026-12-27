@@ -4,11 +4,17 @@ A personal subscription planner built with Next.js App Router and strict TypeScr
 
 **Start here** · [Build roadmap](#build-roadmap) · [Setup](#1-set-up-the-project) · [Demo walkthrough](#4-run-the-dashboard-demo) · [Verification](#5-verification)
 
-## Local portfolio release
+## Portfolio walkthrough
 
 [Desktop dashboard](docs/dashboard-1440.png) | [Mobile dashboard](docs/dashboard-390.png) | [Savings](docs/savings-1440.png) | [Neon configuration](#neon-account-setup)
 
-Run npm ci, then npm run dev. Use Explore demo for the walkthrough. The source archive contains tracked files only. Publishing is deferred.
+Run npm ci, then npm run dev. Use Explore demo for the walkthrough. The source archive contains tracked files only. See the release notes below for hosting status.
+
+### Portfolio highlights
+
+Built by Olamide Olorunfemi with Next.js, TypeScript, Tailwind, Framer Motion, GSAP, Neon Auth and PostgreSQL. Try Explore demo, choose Savings, select two subscriptions and compare your monthly total. Switch to Renewals and open Calendar to see projected charges. No sign-in is required for these sample plans.
+
+[Light theme](docs/light-1440.png) | [Phone savings](docs/light-390.png)
 
 ### Current account workflow
 
@@ -236,7 +242,7 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 2. Enable [Google 2-Step Verification and app passwords](https://support.google.com/accounts/answer/185833) for a dedicated Gmail account. Create a Subtrack [app password](https://myaccount.google.com/apppasswords). In .env.local set GMAIL_USER to the full Gmail address, GMAIL_APP_PASSWORD to its 16-character app password and CRON_SECRET to a private random value of at least 32 bytes. Never use the normal Google password. Some managed accounts disable app passwords. Restart the server. Run node src/tests/gmail-verify.mjs to check SMTP authentication without sending mail. Configure the same server secrets on the host before deployment. Gmail has sending limits and can block unfamiliar hosting locations. See [Nodemailer Gmail guidance](https://nodemailer.com/usage/using-gmail).
 3. Verify the user email with Neon. In dashboard settings enable Renewal emails and set the lead time. The workspace stores the device time zone at opt-in. When travelling, settings can adopt the current zone.
 4. Run npm test for the simulated provider and scheduling tests. Run npm run e2e -- onboarding for the isolated opt-in and opt-out tests.
-5. Publishing remains deferred. On a production Vercel deployment, vercel.json requests GET /api/cron/renewals daily at 08:00 UTC (09:00 Lagos). The job expects Authorization Bearer with CRON_SECRET. See [Vercel cron configuration](https://vercel.com/docs/cron-jobs/manage-cron-jobs). A local dev server alone does not run a scheduler. Invoking the configured endpoint can send real email to all eligible users.
+5. The scheduler runs in production. On a production Vercel deployment, vercel.json requests GET /api/cron/renewals daily at 08:00 UTC (09:00 Lagos). The job expects Authorization Bearer with CRON_SECRET. See [Vercel cron configuration](https://vercel.com/docs/cron-jobs/manage-cron-jobs). A local dev server alone does not run a scheduler. Invoking the configured endpoint can send real email to all eligible users.
 6. The first run creates subtrack_reminder_log. It retains a hashed event key, renewal date, timestamps, status and provider ID. Accepted means provider acceptance. Check Gmail for bounce notices. The log stores the SMTP Message-ID. Only active plans coming due tomorrow through the selected window qualify. Enabling late can cause shorter notice.
 7. An authorized rerun after five minutes can retry a rejected request while the subscription is eligible. Accepted, unknown and interrupted sending states stay blocked to avoid duplicate emails. Inspect the sender mailbox before intervening on an uncertain result. SMTP offers no exactly-once delivery guarantee. This serial worker targets a small portfolio deployment. Move larger batches to a queue before the 60-second runtime becomes a constraint.
 
@@ -251,3 +257,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Live isolation** Two approved Gmail aliases signed up in separate Edge contexts. Each saved one unique test bill, reloaded and saw only its own bill. Both bills were removed and sessions signed out. The two test identities remain in Neon. The opt-in isolation-live.mjs script creates new users on localhost port 3000.
 
 **Interface checks** Ten Edge checks passed across phone, tablet and desktop sizes. Keyboard users can skip to the workspace, focus the editor, use the picker and dismiss dialogs. The dashboard logo returns to Overview.
+
+**Sharing** The landing page has an [Open Graph preview](docs/share.png), Twitter card, sitemap and robots policy. Account and dashboard metadata request no indexing. The production build passed.
