@@ -40,7 +40,7 @@ Work through the numbered steps in order. After each step, run the relevant chec
 
 - [x] **7. Build a renewal calendar.** Add month navigation, a list/calendar switch and a selected-day panel. Generate every occurrence in the visible month from the original billing date. Verify February, leap days, multiple charges on one date and paused plans.
 - [x] **8. Add budget and cash-flow views.** Compare the monthly equivalent with actual scheduled charges for the selected month. A $120 annual plan should show $10 per month for budgeting and $120 due only in its renewal month. Label projections clearly.
-- [ ] **9. Extend Savings.** Show current and projected budget usage as plans are selected. Add a clear-selection control. Verify selecting every active plan leaves zero projected spend and never edits the originals.
+- [x] **9. Extend Savings.** Show current and projected budget usage as plans are selected. Add a clear-selection control. Verify selecting every active plan leaves zero projected spend and never edits the originals.
 - [x] **10. Add multi-currency support.** Store the original price and currency per plan. Start with NGN, USD, GBP and EUR. Let users choose a display currency and enter manual rates. Show the rate date and flag missing conversions. Test a mixed-currency total without overwriting original prices.
 
 Use Tailwind utilities for styling, GSAP for coordinated entrances and Framer Motion with Lucide React for interactive selectors, sliders and scroll controls. Keep shared UI in `src/components`, state in `src/hooks`, static data in `src/constants`, models in `src/types` and pure calculations in `src/utils`.
@@ -143,3 +143,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **5.1** Open Renewals and choose Calendar. Move between months, select a day and open its charges. Four billing checks and TypeScript passed.
 
 **5.2** Calendar includes projected cash flow for each month. Verified a 120 yearly plan averages 10 and schedules 120 only in the renewal month.
+
+**5.3** Savings compares current and projected budget usage. Verified selecting every plan projects zero and clearing preserves the list. Calendar navigation and day selection passed.
