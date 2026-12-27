@@ -22,11 +22,16 @@ for (const width of [390, 1440]) {
       "Spotify",
     );
     await page.getByRole("link", { name: "Savings", exact: true }).click();
-    await expect(page.getByText("Clear selection")).toBeVisible();await page.getByText("Spotify").click();
+    await expect(page.getByText("Clear selection")).toBeVisible();
+    await page.getByText("Spotify").click();
     await page.getByText("Netflix").click();
     await expect(page.getByText(/saved per year/).first()).toContainText(
       "$359.76 saved per year",
     );
+    await page.screenshot({
+      path: test.info().outputPath("savings-" + width + ".png"),
+      animations: "disabled",
+    });
     await expect(page.locator("body")).toHaveJSProperty("scrollWidth", width);
     await page.getByRole("link", { name: "Overview", exact: true }).click();
     await expect(page.getByText("$145.95")).toBeVisible();

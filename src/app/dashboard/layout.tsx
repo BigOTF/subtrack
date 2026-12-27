@@ -90,10 +90,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] pb-16 font-['Segoe_UI',Arial,sans-serif] text-[#17191a] [&_button]:cursor-pointer">
         <ScrollProgress minimize={profile.reduce} />
         <header className="sticky top-0 z-30 border-b border-black/7 bg-white bg-[url(./grain.svg)]">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-9 xl:flex-nowrap">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-4 sm:px-9 xl:flex-nowrap">
             <Link
               href="/"
-              className="flex items-center gap-2 text-2xl font-extrabold tracking-[-1.2px]"
+              className="flex items-center gap-2 text-2xl font-['DM_Sans_Variable'] font-extrabold tracking-[-1.2px]"
             >
               <Layers className="size-9 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] p-1.5 text-white" />
               Subtrack

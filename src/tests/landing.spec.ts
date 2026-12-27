@@ -39,7 +39,7 @@ test("dashboard preview keeps edits local", async ({ page }) => {
   await expect(preview).toContainText("$11.99");
   await preview.getByLabel("All renewals").click();
   await expect(preview.getByLabel("Search")).toBeVisible();
-  await expect(page).toHaveURL("http://localhost:3000/");
+  await expect(page).toHaveURL(/\/$/);
   expect(
     await page.evaluate(() =>
       Object.keys(localStorage).filter((k) => k.startsWith("subtrack.")),

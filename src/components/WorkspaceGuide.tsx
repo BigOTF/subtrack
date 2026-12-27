@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -21,7 +21,7 @@ const questions = [
   ],
   [
     "Where is my data saved?",
-    "Your plans and budget stay in this browser on this device. Clearing site data removes them, and they won’t sync to another device.",
+    "Local plans stay in this browser. Clearing site data removes them. With an account, use Save to account to keep a separate copy in Neon.",
   ],
 ] as const;
 

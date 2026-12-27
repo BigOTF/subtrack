@@ -4,6 +4,19 @@ A personal subscription planner built with Next.js App Router and strict TypeScr
 
 **Start here** · [Build roadmap](#build-roadmap) · [Setup](#1-set-up-the-project) · [Demo walkthrough](#4-run-the-dashboard-demo) · [Verification](#5-verification)
 
+## Local portfolio release
+
+[Desktop dashboard](docs/dashboard-1440.png) | [Mobile dashboard](docs/dashboard-390.png) | [Savings](docs/savings-1440.png) | [Neon configuration](#neon-account-setup)
+
+Run npm ci, then npm run dev. Use Explore demo for the walkthrough. The source archive contains tracked files only. Publishing is deferred.
+
+### Billing assumptions
+
+- Enter the original billing date to anchor calendar projections. The calendar projects forward from that date with the current price and pause status. These are estimates, not a payment history.
+- January 31 renews on the last day of February and then March 31. Annual leap-day charges fall on February 28 in non-leap years. The list includes today.
+- The Overview estimates a full month with all active plans. Calendar averages include plans started by that month. A yearly bill contributes one twelfth to the average and its full amount to the renewal month. A missing exchange rate excludes the affected plan from combined totals.
+- In PowerShell, after npm run build, use $env:SUBTRACK_RELEASE="1" followed by npm run e2e for the production walkthrough on port 4311. Remove-Item Env:SUBTRACK_RELEASE returns to the development test target.
+
 ## Build roadmap
 
 The portfolio goal is a two-minute demo. A visitor should be able to see what they spend, identify the next bill and preview the savings from dropping a service without signing in.
@@ -48,11 +61,11 @@ Use Tailwind utilities for styling, GSAP for coordinated entrances and Framer Mo
 #### D. Prepare the portfolio release
 
 - [x] **11. Rehearse the demo.** Start at the landing page, open the demo, find the next charge, simulate removing two plans and show the annual savings. Confirm the walkthrough works without an account on desktop and mobile.
-- [ ] **12. Package the project.** Capture desktop and mobile screenshots, document the billing edge cases and run the full verification checklist. After deployment is approved, add the live URL and test direct links in a fresh browser.
+- [x] **12. Package the project.** Capture desktop and mobile screenshots, document the billing edge cases and run the full verification checklist. Publishing and hosted URL checks are deferred by request.
 
 ### Optional follow-up after the frontend release
 
-1. Add authentication and per-user database storage. Test account isolation and offer an explicit import of local plans.
+1. Verify live Neon account isolation, email delivery and account import with configured credentials.
 2. Add opt-in renewal reminders with a time zone, lead time and delivery history. Verify retries cannot send duplicate reminders.
 3. Add historical analytics once price changes and payments are recorded. Keep estimated spending separate from confirmed payments.
 
@@ -79,7 +92,7 @@ Tailwind runs through PostCSS. globals.css only imports Tailwind. Use GSAP for e
 1. src/hooks/usePlans.ts initializes sample services once and saves updates under subtrack.v1 in localStorage.
 2. src/components/Editor.tsx handles creation, changes, pause and deletion. Billing frequency uses an animated two-button selector.
 3. Brand.tsx renders local service marks from Simple Icons or an initial. The tiled grain in src/app/grain.svg gives the warm neutral surfaces a subtle texture.
-4. Use demo data only on shared devices. There is no server sync. Clearing site data resets all local changes.
+4. Use demo data only on shared devices. Local changes stay on the device unless you explicitly import and save them to your account. Clearing site data resets all local changes.
 
 ## 4. Run the dashboard demo
 
@@ -158,3 +171,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 5. With DATABASE_URL set, open the account workspace from /account. The first visit creates subtrack_workspaces if missing, so use a role allowed to create that table. Import local plans optionally before the first save. Use Save to account after edits and before leaving. This is explicit persistence, without automatic sync. Each save checks the current owner and version. Signed-out access and local fallback tests passed. Verify save, reload, conflicting tabs and two distinct users against a configured Neon branch before release.
 
 **6.1** Tested 390 and 1440 pixel widths. Open Explore demo, find Spotify in Renewals, select Spotify and Netflix in Savings, then return to Overview. Projected annual savings are 359.76 USD. Original spend remains 145.95 USD.
+
+**6.2** Local production build, five billing tests and 21 Edge tests passed without Neon credentials. Screenshots are in docs. Deployment deferred.
