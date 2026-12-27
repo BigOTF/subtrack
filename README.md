@@ -173,3 +173,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **6.1** Tested 390 and 1440 pixel widths. Open Explore demo, find Spotify in Renewals, select Spotify and Netflix in Savings, then return to Overview. Projected annual savings are 359.76 USD. Original spend remains 145.95 USD.
 
 **6.2** Local production build, five billing tests and 21 Edge tests passed without Neon credentials. Screenshots are in docs. Deployment deferred.
+
+**Currency data** /api/rates reads CBN NFEM weighted USD and central GBP and EUR quotes for the latest common date. The server refreshes hourly and rejects records ten days old. A dated fallback follows the same expiry. Verified the live response and six unit tests.

@@ -54,3 +54,31 @@ test("annual bill counts once and averages across the year", () => {
     scheduled: 0,
   });
 });
+
+import {
+  latestQuotes,
+  relativeRates,
+  usable,
+  snapshot,
+} from "../utils/exchange.ts";
+test("CBN common publication date, cross rates and expiry", () => {
+  const now = Date.parse("2026-12-27");
+  const usd = [
+    { ratedate: "December-24-2026", weightedAvgRate: "1500" },
+    { ratedate: "December-25-2026", weightedAvgRate: "1600" },
+  ];
+  const others = [
+    { ratedate: "2026-12-24", currency: "EURO", centralrate: "1650" },
+    {
+      ratedate: "2026-12-24",
+      currency: "POUNDS STERLING",
+      centralrate: "1800",
+    },
+  ];
+  const q = latestQuotes(usd, others, now);
+  assert.equal(q.date, "2026-12-24");
+  assert.equal(relativeRates(q, "NGN").USD.value, 1500);
+  assert.equal(relativeRates(q, "USD").GBP.value, 1.2);
+  assert.equal(latestQuotes(usd, [], now), null);
+  assert.equal(usable(snapshot, now + 10 * 86400000), false);
+});
