@@ -14,7 +14,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           : "disabled"
       }
       lang="en"
-      className="scroll-pt-40 lg:scroll-pt-24"
+      className="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-pt-40 lg:scroll-pt-24"
     >
       <body className="bg-[#fbfcfc] bg-[url(./grain.svg)] selection:bg-[#a1e2d6]">
         {children}

@@ -193,3 +193,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Savings** Select plans to preview monthly and annual savings. The two colors separate remaining spending from savings. Clear selection resets the preview.
 
 **UI verification** Run npm run build, set SUBTRACK_RELEASE to 1, then run npm run e2e. All 25 production browser checks passed, including the phone picker flow.
+
+**Scrolling** The document hides the scrollbar. Header tests check the computed style and wheel navigation.
