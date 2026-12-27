@@ -1,5 +1,5 @@
 "use client";
-import { SavingsPreview } from "@/components/SavingsPreview";
+import { WorkspaceGuide } from "@/components/WorkspaceGuide";
 import Link from "next/link";
 import { Layers, ArrowUpRight, ArrowRight } from "lucide-react";
 import { DashboardPreview } from "@/components/DashboardPreview";
@@ -85,17 +85,7 @@ export default function Landing() {
           <DashboardPreview />
         </div>
       </section>
-      <section id="how" className="mx-auto max-w-5xl px-5 py-16">
-        <h2 className="text-4xl font-semibold tracking-tight">
-          A clearer monthly total
-        </h2>
-        <p className="mt-4 max-w-xl leading-relaxed">
-          Enter each service and its billing date. Subtrack counts a $120 yearly
-          subscription as $10 per month and shows the full $120 on its renewal
-          date.
-        </p>
-        <SavingsPreview />
-      </section>
+      <WorkspaceGuide />
       <footer className="mx-auto flex max-w-6xl justify-between border-t border-[#092d29]/10 px-6 py-8 text-sm">
         <b>Subtrack</b>Stored in this browser
       </footer>

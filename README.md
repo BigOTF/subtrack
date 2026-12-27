@@ -129,3 +129,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Texture update** Replaced beige tones with neutral whites, mint and charcoal. Tailwind applies src/app/grain.svg behind the contents of each surface. The landing tests and production build passed.
 
 **Interactive dashboard preview** Switch views, edit sample subscriptions and simulate savings in the landing page. Reset preview restores the fixtures. Changes stay in memory. All four landing tests and the production build passed.
+
+**Landing page guide** After the dashboard preview, visitors can expand five common questions and open their personal workspace. The Savings tab still supports simulations. Four landing tests and the production build passed.

@@ -6,12 +6,20 @@ test("landing opens demo", async ({ page }) => {
   await expect(page.getByText("Monthly spend", { exact: true })).toBeVisible();
 });
 
-test("interactive preview changes the annual estimate", async ({ page }) => {
+test("workspace guide answers questions and opens onboarding", async ({
+  page,
+}) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Spotify", exact: true }).click();
+  const guide = page.getByRole("region", { name: /Make it yours/ });
+  const bank = guide.getByRole("button", { name: /connect my bank/ });
+  await bank.click();
+  await expect(bank).toHaveAttribute("aria-expanded", "true");
+  await expect(guide.getByText(/No. You enter/)).toBeVisible();
   await expect(
-    page.getByRole("status").filter({ hasText: "savings" }),
-  ).toContainText("$143.88");
+    guide.getByRole("button", { name: /first subscription/ }),
+  ).toHaveAttribute("aria-expanded", "false");
+  await guide.getByRole("link", { name: "Open my workspace" }).click();
+  await expect(page).toHaveURL(/onboarding/);
 });
 
 test("dashboard preview keeps edits local", async ({ page }) => {
@@ -42,11 +50,19 @@ test("dashboard preview fits the landing page", async ({ page }) => {
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 1400 });
     await page.goto("/");
-    await expect(page.getByText("Monthly spend", { exact: true })).toBeVisible();
+    await expect(
+      page.getByText("Monthly spend", { exact: true }),
+    ).toBeVisible();
     await page.screenshot({
       path: test.info().outputPath("landing-" + width + ".png"),
       animations: "disabled",
     });
+    await page
+      .locator("#how")
+      .screenshot({
+        path: test.info().outputPath("guide-" + width + ".png"),
+        animations: "disabled",
+      });
     await expect(page.locator("body")).toHaveJSProperty("scrollWidth", width);
   }
 });
