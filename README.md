@@ -247,3 +247,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Branded reminders** The production email uses the deployment domain for View renewals. Both HTML and plain text include the original amount. The template test covers escaped service names.
 
 **Account recovery** Use Forgot password or Verify email on /account. Neon sends recovery links to /account and verification links to /dashboard. Unverified members can also request a link in Account details. Allow the deployment origin in Neon. Dashboard branding returns to Overview.
+
+**Live isolation** Two approved Gmail aliases signed up in separate Edge contexts. Each saved one unique test bill, reloaded and saw only its own bill. Both bills were removed and sessions signed out. The two test identities remain in Neon. The opt-in isolation-live.mjs script creates new users on localhost port 3000.
