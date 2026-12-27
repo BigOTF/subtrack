@@ -50,7 +50,7 @@ export function Editor({
       <motion.form
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="grid grid-cols-1 gap-3 p-5 text-sm [&_input]:mt-1 [&_input]:block [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-neutral-200 [&_input]:p-3 [&_button]:cursor-pointer"
+        className="grid grid-cols-1 gap-3 p-5 text-base [&_input]:mt-1 [&_input]:block [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-neutral-200 [&_input]:p-3 [&_button]:cursor-pointer"
         onSubmit={(e) => {
           e.preventDefault();
           const data = new FormData(e.currentTarget);

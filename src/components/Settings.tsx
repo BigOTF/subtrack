@@ -75,11 +75,11 @@ export function Settings({
           change={change}
           budget={currency === original ? profile.budget : ""}
         />
-        <details key={currency} className="text-sm">
+        <details key={currency} className="text-base">
           <summary className="cursor-pointer font-semibold">
             Exchange rates (optional)
           </summary>
-          <p className="my-2 text-xs">
+          <p className="my-2 text-sm">
             Enter how much one unit costs in {currency}. Blank rates leave those
             plans out of totals.
           </p>
@@ -108,7 +108,7 @@ export function Settings({
             })}
         </details>
         {currency !== original && (
-          <p className="text-xs">
+          <p className="text-sm">
             Enter a new budget and rates for {currency}. Existing plans keep
             their billing currency.
           </p>
@@ -117,7 +117,7 @@ export function Settings({
           role="switch"
           type="button"
           aria-checked={reduce}
-          className="flex items-center justify-between text-sm font-semibold"
+          className="flex items-center justify-between text-base font-semibold"
           onClick={() => set(!reduce)}
         >
           Reduce dashboard motion
@@ -139,7 +139,7 @@ export function Settings({
           Save settings
         </button>
         {reset && (
-          <div className="border-t border-neutral-200 pt-4 text-sm">
+          <div className="border-t border-neutral-200 pt-4 text-base">
             {confirm && (
               <p className="mb-3">
                 Replace all demo entries, including edits, with sample

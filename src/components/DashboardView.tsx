@@ -16,7 +16,7 @@ import { total, money, renewal, convertPlans } from "@/utils/billing";
 import { useDashboard } from "@/hooks/useDashboard";
 import Link from "next/link";
 const grid =
-  "grid grid-cols-[minmax(0,1fr)_auto_20px] sm:grid-cols-[1.4fr_1fr_1fr_auto_20px] items-center gap-3";
+  "grid grid-cols-[minmax(0,1fr)_auto_20px] sm:grid-cols-[minmax(0,1.3fr)_1fr_1fr_auto_20px] items-center gap-3";
 export default function DashboardView({
   tab,
   today,
@@ -57,7 +57,7 @@ export default function DashboardView({
       {" "}
       {!tab && <Summary active={included} count={active.length} />}
       {missing.length > 0 && (
-        <p className="rounded-xl bg-amber-50 p-3 text-sm">
+        <p className="rounded-xl bg-amber-50 p-3 text-base">
           {missing.join(", ")} plans excluded from {currency} totals.{" "}
           {settings ? (
             <button className="underline" onClick={settings}>
@@ -80,13 +80,13 @@ export default function DashboardView({
       )}
       <div
         className={
-          !tab ? "grid items-start gap-5 lg:grid-cols-[1.55fr_1fr]" : ""
+          !tab ? "grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]" : ""
         }
       >
         <section className="min-w-0 rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-5 sm:p-6">
           {!tab ? (
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold tracking-tight">
+              <h2 className="text-xl font-semibold tracking-tight">
                 My subscriptions
               </h2>
               <Link
@@ -99,7 +99,7 @@ export default function DashboardView({
                       }
                     : undefined
                 }
-                className="flex items-center gap-2 text-sm font-semibold text-[#07574e]"
+                className="flex items-center gap-2 text-base font-semibold text-[#07574e]"
               >
                 View all <ArrowRight size={16} />
               </Link>
@@ -117,7 +117,7 @@ export default function DashboardView({
             </label>
           )}
           <div
-            className={grid + " mt-5 pb-3 text-xs font-medium text-neutral-600"}
+            className={grid + " mt-5 pb-3 text-sm font-medium text-neutral-600"}
           >
             <span>Service</span>
             <span className="hidden sm:block">Billing cycle</span>
@@ -148,17 +148,17 @@ export default function DashboardView({
                 }
                 className={
                   grid +
-                  " w-full border-t border-neutral-300/60 py-3.5 text-left text-sm hover:bg-[#eaf3f1]"
+                  " w-full border-t border-neutral-300/60 py-3.5 text-left text-base hover:bg-[#eaf3f1]"
                 }
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <Brand name={p.name} />
                   <span className="min-w-0">
                     <b className="block truncate">{p.name}</b>
-                    <span className="hidden truncate text-xs text-neutral-600 sm:block">
+                    <span className="hidden truncate text-sm text-neutral-600 sm:block">
                       {p.category}
                     </span>
-                    <span className="block text-xs text-neutral-600 sm:hidden">
+                    <span className="block text-sm text-neutral-600 sm:hidden">
                       {p.paused ? "Paused" : date(p)}
                     </span>
                   </span>
@@ -184,7 +184,7 @@ export default function DashboardView({
         {!tab && (
           <section className="min-w-0 rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-6">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-lg font-bold tracking-tight">
+              <h2 className="text-xl font-semibold tracking-tight">
                 Upcoming renewals
               </h2>
               <Link
@@ -209,15 +209,15 @@ export default function DashboardView({
               <button
                 key={p.id}
                 onClick={() => open(p)}
-                className="flex w-full items-center gap-4 border-b border-neutral-300/60 py-4 text-left text-sm last:border-none hover:bg-[#eaf3f1]"
+                className="flex w-full items-center gap-4 border-b border-neutral-300/60 py-4 text-left text-base last:border-none hover:bg-[#eaf3f1]"
               >
-                <span className="grid w-12 shrink-0 place-items-center rounded-xl bg-[#def2ed] bg-[url(./grain.svg)] py-1 text-[10px] font-bold uppercase text-[#101414]">
+                <span className="grid w-12 shrink-0 place-items-center rounded-xl bg-[#def2ed] bg-[url(./grain.svg)] py-1 text-xs font-bold uppercase text-[#101414]">
                   {due(p).toLocaleDateString("en-US", { month: "short" })}
                   <span className="text-lg">{due(p).getDate()}</span>
                 </span>
                 <span className="min-w-0">
                   <b className="block truncate">{p.name}</b>
-                  <span className="text-xs text-neutral-600">
+                  <span className="text-sm text-neutral-600">
                     {p.annual ? "Yearly" : "Monthly"}
                   </span>
                 </span>

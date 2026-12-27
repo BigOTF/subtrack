@@ -65,10 +65,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     );
   return (
     <MotionConfig reducedMotion={profile.reduce ? "always" : "user"}>
-      <div className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] pb-16 font-['DM_Sans_Variable'] text-[#17191a] [&_button]:cursor-pointer">
+      <div className="min-h-screen bg-[#fbfcfc] bg-[url(./grain.svg)] pb-16 font-['Segoe_UI',Arial,sans-serif] text-[#17191a] [&_button]:cursor-pointer">
         <ScrollProgress minimize={profile.reduce} />
         <header className="sticky top-0 z-30 border-b border-black/7 bg-white bg-[url(./grain.svg)]">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-9 lg:flex-nowrap">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-9 xl:flex-nowrap">
             <Link
               href="/"
               className="flex items-center gap-2 text-2xl font-extrabold tracking-[-1.2px]"
@@ -78,7 +78,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </Link>
             <nav
               aria-label="Dashboard"
-              className="order-last flex w-full justify-around gap-1 lg:order-none lg:w-auto"
+              className="order-last flex w-full justify-around gap-1 xl:order-none xl:w-auto"
             >
               {tabs.map((label, i) => {
                 const Icon = icons[i];
@@ -89,7 +89,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     aria-current={tab === i ? "page" : undefined}
 
                     className={
-                      "relative flex flex-col items-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-semibold sm:flex-row sm:px-4 sm:text-sm " +
+                      "relative flex flex-col items-center gap-1.5 rounded-full px-1 py-2 text-[13px] font-semibold sm:flex-row sm:px-3 sm:text-base " +
                       (tab === i
                         ? "text-[#101414]"
                         : "text-neutral-600 hover:text-[#07574e]")
@@ -109,7 +109,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </nav>
             <div className="flex items-center gap-1">
               <a
-                className="flex items-center gap-2 rounded-full bg-[#e4f5f0] px-3 py-2 text-xs font-bold text-[#101414]"
+                className="flex items-center gap-2 rounded-full bg-[#e4f5f0] px-3 py-2 text-sm font-bold text-[#101414]"
                 href={
                   space === "demo"
                     ? "/dashboard?workspace=personal"
@@ -134,7 +134,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               aria-label={tabs[tab]}
               className="text-xl font-bold tracking-[-1px] sm:text-[34px]"
             >
-              <span className="mb-2 block text-xs font-semibold tracking-normal text-[#016e61]">
+              <span className="mb-2 block text-sm font-semibold tracking-normal text-[#016e61]">
                 <span className="block max-w-[40vw] truncate">
                   {profile.name} &middot;{" "}
                   {money(profile.budget, profile.currency)} budget
@@ -145,7 +145,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => open(null)}
-              className="flex items-center gap-1 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] px-2 sm:px-4 py-3 text-sm font-semibold text-white hover:bg-[#092d29]"
+              className="flex items-center gap-1 rounded-xl bg-[#07574e] bg-[url(./grain.svg)] px-2 sm:px-4 py-3 text-base font-semibold text-white hover:bg-[#092d29]"
             >
               <Plus size={18} />
               <span>

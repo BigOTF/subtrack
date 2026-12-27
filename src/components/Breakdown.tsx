@@ -14,8 +14,10 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
   let offset = 0;
   return (
     <section className="rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-6">
-      <h2 className="text-lg font-bold tracking-tight">Spending by category</h2>
-      <div className="mt-5 flex items-center gap-3 max-[430px]:flex-col">
+      <h2 className="text-xl font-semibold tracking-tight">
+        Spending by category
+      </h2>
+      <div className="mt-8 flex items-center gap-4 max-[430px]:flex-col">
         <div className="relative w-[40%] max-w-39">
           <svg viewBox="0 0 100 100" className="-rotate-90">
             <circle
@@ -46,13 +48,13 @@ export function Breakdown({ plans }: { plans: Plan[] }) {
               );
             })}
           </svg>
-          <div className="absolute inset-0 grid place-content-center text-center text-xs text-neutral-600">
+          <div className="absolute inset-0 grid place-content-center text-center text-sm text-neutral-600">
             <b className="text-2xl text-neutral-900">{plans.length}</b>Included
           </div>
         </div>
         <div className="min-w-0 w-full flex-1 space-y-3">
           {rows.map(([label, n], i) => (
-            <div key={i} className="flex items-center gap-2 text-[13px]">
+            <div key={i} className="flex items-center gap-2 text-base">
               <svg width="10" height="10" className="shrink-0">
                 <circle cx="5" cy="5" r="5" fill={colors[i]} />
               </svg>

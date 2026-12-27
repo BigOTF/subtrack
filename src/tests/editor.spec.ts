@@ -7,9 +7,9 @@ test("annual plan survives reload, edits, pause, resume and deletion", async ({
     page.getByRole("button", { name, exact: true }).click();
   const amount = page
     .getByText("Monthly spend", { exact: true })
-    .locator("..")
-    .locator("div")
-    .first();
+    .locator("../..")
+    .locator(":scope > div")
+    .nth(1);
   await expect(amount).toBeVisible();
   const start = Number((await amount.innerText()).slice(1));
   const check = (delta: number) =>
