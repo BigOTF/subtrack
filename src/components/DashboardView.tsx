@@ -17,8 +17,8 @@ import { Brand } from "@/components/Brand";
 import { total, money, renewal, convertPlans } from "@/utils/billing";
 import { useDashboard } from "@/hooks/useDashboard";
 import Link from "next/link";
-const grid =
-  "grid grid-cols-[minmax(0,1fr)_auto_20px] sm:grid-cols-[minmax(0,1.3fr)_1fr_1fr_auto_20px] items-center gap-3";
+const grid="grid grid-cols-subgrid col-span-full items-center"; const columns =
+  "grid grid-cols-[minmax(0,1fr)_auto_20px] sm:grid-cols-[minmax(0,1.3fr)_1fr_1fr_auto_20px] gap-x-2 sm:gap-x-3";
 export default function DashboardView({
   tab,
   today,
@@ -206,28 +206,26 @@ export default function DashboardView({
                 </Link>
               </div>
             ) : (
-              <label className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3"><label className="flex w-full max-w-md items-center gap-2 rounded-xl border border-neutral-300 bg-white px-3 py-1 text-teal-900 shadow-sm focus-within:ring-2 focus-within:ring-teal-600">
                 <Search size={18} />
                 <input
                   aria-label="Search"
                   placeholder="Search services or categories"
-                  className="w-full p-2"
+                  type="search" className="min-w-0 flex-1 py-2 outline-none placeholder:text-neutral-600"
                   value={query}
                   onChange={(e) => search(e.target.value)}
                 />
-              </label>
+              </label><span className="text-sm tabular-nums text-neutral-600">{shown.length} of {list.length} plans</span></div>
             )}
-            <div
-              className={
-                grid + " mt-5 pb-3 text-sm font-medium text-neutral-600"
+            <div className={columns}><div className={grid + " mt-5 pb-3 text-sm font-semibold text-neutral-600"
               }
             >
               <span>Service</span>
               <span className="hidden sm:block">Billing cycle</span>
-              <span className="hidden sm:block">Next payment</span>Price
+              <span className="hidden sm:block">Next payment</span><span className="text-right">Price</span>
             </div>
             {!shown.length && (
-              <p className="py-6">
+              <p className="col-span-full py-6">
                 {query
                   ? "No matching subscriptions."
                   : "No subscriptions yet. Add your first service."}
@@ -251,7 +249,7 @@ export default function DashboardView({
                       : open(p)
                   }
                   className={
-                    grid +
+                    grid + (checked?" bg-teal-50":"") +
                     " w-full border-t border-neutral-300/60 py-3.5 text-left text-base hover:bg-[#eaf3f1]"
                   }
                 >
@@ -273,7 +271,7 @@ export default function DashboardView({
                   <span className="hidden sm:block">
                     {p.paused ? "Paused" : date(p)}
                   </span>
-                  <b>{money(p.price, p.currency)}</b>
+                  <b className="text-right tabular-nums">{money(p.price, p.currency)}</b>
                   {tab === 3 ? (
                     <span className="size-5 rounded border border-[#016e61]">
                       {checked && <Check size={18} />}
@@ -283,9 +281,7 @@ export default function DashboardView({
                   )}
                 </motion.button>
               );
-            })}
-          </section>
-          {!tab && (
+            })}</div></section>{!tab && (
             <section className="min-w-0 rounded-3xl border border-black/7 bg-white bg-[url(./grain.svg)] p-6">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-xl font-semibold tracking-tight">
