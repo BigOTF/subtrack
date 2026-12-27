@@ -1,4 +1,5 @@
-"use client";
+import { SavingsPanel } from "./SavingsPanel";
+("use client");
 import { useExchange } from "@/hooks/useExchange";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -29,7 +30,7 @@ export default function DashboardView({
   today?: Date;
   previewNavigate?: (tab: number) => void;
 }) {
-  const { plans, open, budget = 200, currency = "USD" } = useDashboard();
+  const { plans, open, currency = "USD" } = useDashboard();
   const [calendar, toggle] = useState(false);
   const [query, search] = useState("");
   const [selected, pick] = useState<string[]>([]);
@@ -135,46 +136,12 @@ export default function DashboardView({
         </div>
       )}
       {tab === 3 && !missing.length && (
-        <section className="rounded-2xl bg-[#0d0e0e] bg-[url(./grain.svg)] p-6 text-white">
-          <h2>Select plans to preview savings without changing them.</h2>
-          <div className="my-3 text-3xl font-bold">
-            {money(savings, currency)} / month
-          </div>
-          {money(savings * 12, currency)} saved per year ·{" "}
-          {money(Math.max(0, total(included) - savings), currency)} remaining
-          per month
-          {budget > 0 && (
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
-              {[total(included), Math.max(0, total(included) - savings)].map(
-                (n, i) => (
-                  <div key={i}>
-                    <div className="flex justify-between gap-2">
-                      <span>{i ? "Projected" : "Current"} budget usage</span>
-                      <b>{Math.round((n / budget) * 100)}%</b>
-                    </div>
-                    <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/20">
-                      <motion.div
-                        initial={false}
-                        animate={{ scaleX: Math.min(1, n / budget) }}
-                        className={
-                          "h-full origin-left rounded-full " +
-                          (n > budget ? "bg-orange-300" : "bg-teal-300")
-                        }
-                      />
-                    </div>
-                  </div>
-                ),
-              )}
-            </div>
-          )}
-          <button
-            disabled={!selected.length}
-            className="mt-5 rounded-xl border border-white/40 px-4 py-2 font-semibold disabled:opacity-50"
-            onClick={() => pick([])}
-          >
-            Clear selection
-          </button>
-        </section>
+        <SavingsPanel
+          amount={savings}
+          current={total(included)}
+          count={selected.length}
+          clear={() => pick([])}
+        />
       )}
       {tab === 2 && <RenewalSwitcher calendar={calendar} toggle={toggle} />}
       {tab === 2 && calendar ? (

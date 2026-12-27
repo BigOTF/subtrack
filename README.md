@@ -189,3 +189,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Subscription lists** Search by service or category. A result count shows how many plans match and shared columns align prices across rows.
 
 **Renewals** Open Calendar and select a forecast bar. The dashed line marks your optional budget. Select a date to filter the agenda and All dates to restore it.
+
+**Savings** Select plans to preview monthly and annual savings. The two colors separate remaining spending from savings. Clear selection resets the preview.
