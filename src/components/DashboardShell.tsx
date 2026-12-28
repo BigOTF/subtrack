@@ -182,7 +182,7 @@ export function DashboardShell({
               >
                 <IconTheme size={19} />
               </motion.button>
-              <div ref={mountNotifications} />
+              <div className="mr-1.5" ref={mountNotifications} />
               <AccountMenu name={profile.name} email={initial.email} />
               <button
                 aria-label="Workspace settings"
@@ -199,29 +199,6 @@ export function DashboardShell({
           tabIndex={-1}
           className="mx-auto max-w-7xl space-y-6 px-4 pt-8 sm:px-9 sm:pt-10"
         >
-          <div className="flex items-center justify-between gap-2">
-            <h1
-              aria-label={loaded ? tabs[tab] : "Welcome"}
-              className="text-2xl font-bold text-white group-data-[light=true]/shell:text-slate-950 tracking-[-1px] sm:text-[34px]"
-            >
-              <span className="mb-2 block text-sm font-semibold tracking-normal text-[#93dfca] group-data-[light=true]/shell:text-teal-800">
-                <span className="block max-w-[50vw] truncate">
-                  {profile.name}
-                </span>
-              </span>
-              {loaded ? tabs[tab] : "Welcome"}
-            </h1>
-            <motion.button
-              whileTap={{ scale: 0.96 }}
-              onClick={() => open(null)}
-              className="flex items-center gap-1 rounded-xl bg-[#97efd3] group-data-[light=true]/shell:bg-teal-900 group-data-[light=true]/shell:text-white px-2 sm:px-4 py-3 text-base font-semibold text-[#092d29] hover:bg-[#bcf6e4]"
-            >
-              <Plus size={18} />
-              <span>
-                Add<span className="max-sm:sr-only"> subscription</span>
-              </span>
-            </motion.button>
-          </div>
           <DashboardContext.Provider
             value={{
               notificationSlot,
@@ -234,22 +211,54 @@ export function DashboardShell({
               budget: profile.budget,
             }}
           >
-            <div className="flex flex-wrap items-center gap-4 text-sm rounded-2xl bg-white px-5 py-3">
-              <Commands paths={paths} />
-              <Transfer plans={plans} save={persist} busy={busy} />
-              {removed && (
-                <button
-                  className="max-w-full truncate underline"
-                  disabled={busy}
-                  onClick={() => void persist([removed, ...plans])}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h1
+                aria-label={loaded ? tabs[tab] : "Welcome"}
+                className="text-2xl font-bold text-white group-data-[light=true]/shell:text-slate-950 tracking-[-1px] sm:text-[34px]"
+              >
+                <span className="mb-2 block text-sm font-semibold tracking-normal text-[#93dfca] group-data-[light=true]/shell:text-teal-800">
+                  <span className="block max-w-[50vw] truncate">
+                    {profile.name}
+                  </span>
+                </span>
+                {loaded ? tabs[tab] : "Welcome"}
+              </h1>
+              <div className="flex items-center gap-1 sm:gap-2 text-white group-data-[light=true]/shell:text-slate-900">
+                <Commands paths={paths} />
+                <Transfer
+                  plans={plans}
+                  busy={busy}
+                  save={persist}
+                  failure={error}
+                />
+                <motion.button
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => open(null)}
+                  className="flex items-center gap-1 rounded-xl bg-[#97efd3] group-data-[light=true]/shell:bg-teal-900 group-data-[light=true]/shell:text-white px-2 sm:px-4 py-3 text-base font-semibold text-[#092d29] hover:bg-[#bcf6e4]"
                 >
-                  Undo deletion of {removed.name}
-                </button>
-              )}
-              {error && !settings && edit === undefined && (
-                <span role="alert">{error}</span>
-              )}
+                  <Plus size={18} />
+                  <span>
+                    Add<span className="max-sm:sr-only"> subscription</span>
+                  </span>
+                </motion.button>
+              </div>
             </div>
+            {(removed || (error && !settings && edit === undefined)) && (
+              <div className=" flex flex-wrap gap-2 rounded-xl bg-white px-4 py-2 text-sm">
+                {removed && (
+                  <button
+                    className="max-w-full truncate underline"
+                    disabled={busy}
+                    onClick={() => void persist([removed, ...plans])}
+                  >
+                    Undo deletion of {removed.name}
+                  </button>
+                )}
+                {error && !settings && edit === undefined && (
+                  <span role="alert">{error}</span>
+                )}
+              </div>
+            )}
             {loaded ? (
               children
             ) : (

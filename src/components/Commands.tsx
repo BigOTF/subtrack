@@ -45,13 +45,13 @@ export function Commands({ paths }: { paths: string[] }) {
   return (
     <>
       <button
-        className="inline-flex gap-2 items-center text-sm"
+        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/20 group-data-[light=true]/shell:border-slate-300 px-2.5 sm:px-3 text-sm font-medium"
         aria-label="Quick actions"
         onClick={() => show(true)}
       >
         <Search size={16} />
-        Quick actions{" "}
-        <kbd className="hidden sm:inline border rounded px-1">Ctrl K</kbd>
+        <span className="hidden lg:inline">Quick actions</span>
+        <kbd className="hidden xl:inline opacity-70 text-xs">Ctrl K</kbd>
       </button>
       {shown && (
         <Modal label="Quick actions" close={close}>

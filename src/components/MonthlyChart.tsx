@@ -49,7 +49,7 @@ export function MonthlyChart({
               tickLine={false}
               tick={{ fill: "#536661", fontSize: 11 }}
               tickFormatter={(n) => compact.format(n)}
-              domain={[0, (max: number) => Math.max(1, max * 1.08)]}
+              domain={[0, "auto"]}
             />
             <Bar
               dataKey="amount"

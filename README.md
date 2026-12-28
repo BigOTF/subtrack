@@ -293,3 +293,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Dashboard charts** Select a month by touch or keyboard to read its amount. Overview supports 6 and 12 months. Selecting a forecast month changes the renewal calendar. Grey months have no available data.
 
 **Header** The bell opens alerts and shows a count only when needed. Escape or clicking outside dismisses the panel. Header controls retain accessible names without hover text.
+
+**Quick actions** Use the search or transfer icon beside Add subscription. CSV opens a modal with download, upload and confirmation. Run npm run e2e -- charts expansion walkthrough to verify the interactions.
