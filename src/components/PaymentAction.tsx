@@ -128,6 +128,7 @@ export function PaymentAction({
 }
 export function PaymentHistory() {
   const { payments = [] } = useDashboard();
+  const [limit, setLimit] = useState(20);
   if (!payments.length) return null;
   return (
     <details className="rounded-3xl border border-black/10 bg-white p-5">
@@ -137,6 +138,7 @@ export function PaymentHistory() {
       {payments
         .slice()
         .sort((a, b) => b.paid.localeCompare(a.paid))
+        .slice(0, limit)
         .map((p) => (
           <div
             className="flex flex-wrap items-center gap-3 border-b border-black/10 py-3 last:border-0"
@@ -150,6 +152,14 @@ export function PaymentHistory() {
             <PaymentAction bill={p} history />
           </div>
         ))}
+      {limit < payments.length && (
+        <button
+          className="mt-3 font-semibold text-teal-900"
+          onClick={() => setLimit(limit + 20)}
+        >
+          Show older payments
+        </button>
+      )}
     </details>
   );
 }

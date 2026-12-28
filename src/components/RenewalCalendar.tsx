@@ -1,5 +1,5 @@
 import { PaymentAction } from "./PaymentAction";
-import { MonthlyChart } from "./MonthlyChart";
+import { MonthlyChart } from "./ChartLoader";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, CalendarDays, List } from "lucide-react";
 import { motion } from "framer-motion";

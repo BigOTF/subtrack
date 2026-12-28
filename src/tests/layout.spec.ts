@@ -29,7 +29,7 @@ test("keyboard dialog and empty workspace", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByLabel("Service", { exact: true })).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByLabel("Category", { exact: true })).toBeFocused();
+  await expect(page.getByRole("button", { name: /^Category / })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(add).toBeFocused();
   await expect(page.getByText("$0.00").first()).toBeVisible();
@@ -70,10 +70,10 @@ test("select a category and billing date on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 630 });
   await page.goto("/dashboard");
   await page.getByRole("button", { name: "Add subscription" }).click();
-  await page.getByLabel("Category", { exact: true }).click();
+  await page.getByRole("button", { name: /^Category / }).click();
   await page.getByRole("option", { name: "Music" }).click();
   await expect(page.locator("input[name=category]")).toHaveValue("Music");
-  await page.getByLabel("Billing date", { exact: true }).click();
+  await page.getByRole("button", { name: /^Billing date / }).click();
   await page.getByLabel("Next month").click();
   await page.getByRole("button", { name: /^\d{4}-\d{2}-14$/ }).click();
   await expect(page.locator("input[name=date]")).toHaveValue(/-14$/);

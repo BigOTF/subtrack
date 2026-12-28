@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MonthlyChart } from "./MonthlyChart";
+import { MonthlyChart } from "./ChartLoader";
 import { useDashboard } from "@/hooks/useDashboard";
 import type { Rates } from "@/types/subscription";
 import { dayKey, money } from "@/utils/billing";
@@ -120,7 +120,7 @@ export function Insights({
         Amounts in {currency} at current rates. Paid includes only recorded
         payments.
         {values.some((v) => !Number.isFinite(v.value) && v.paid === undefined)
-          ? " Grey dates have no available data."
+          ? " Italic dates have no available data."
           : ""}
       </p>
       {values.some((v) => Number.isNaN(v.paid)) && (

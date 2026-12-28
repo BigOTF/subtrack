@@ -46,11 +46,12 @@ export function Commands({ paths }: { paths: string[] }) {
     <>
       <button
         className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/20 group-data-[light=true]/shell:border-slate-300 px-2.5 sm:px-3 text-sm font-medium"
-        aria-label="Quick actions"
+
+        aria-keyshortcuts="Control+k Meta+k"
         onClick={() => show(true)}
       >
         <Search size={16} />
-        <span className="hidden lg:inline">Quick actions</span>
+        <span className="sr-only lg:not-sr-only">Quick actions</span>{" "}
         <kbd className="hidden xl:inline opacity-70 text-xs">Ctrl K</kbd>
       </button>
       {shown && (

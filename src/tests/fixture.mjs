@@ -34,7 +34,7 @@ export async function loadWorkspace(){
 const jar=await cookies()
 const mode=jar.get("fixture")?.value
 const saved=jar.get("saved")?.value
-return {reminderStatus:"",owner:"demo",email:"demo@example.test",...(saved?JSON.parse(saved):{version:mode==="new"?0:1,profile:{name:"Demo",currency:mode==="new"?"NGN":"USD",budget:mode==="new"?0:200},plans:mode==="demo"?demo(new Date()):[]})}
+return {reminderStatus:"",owner:"demo",email:"demo@example.test",...(saved?JSON.parse(saved):{version:mode==="new"?0:1,profile:{...JSON.parse(jar.get("portfolio")?.value??"{}"),name:"Demo",currency:mode==="new"?"NGN":"USD",budget:mode==="new"?0:200},plans:mode==="demo"?demo(new Date()):[]})}
 }
 export async function storeWorkspace(owner:string,version:number,data:object){
 const jar=await cookies()

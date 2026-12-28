@@ -95,7 +95,13 @@ export function PlanField({
       <button
         ref={trigger}
         type="button"
-        aria-label={label}
+        aria-label={
+          label +
+          " " +
+          (date
+            ? chosen.toLocaleDateString("en-GB", { dateStyle: "long" })
+            : value)
+        }
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         aria-haspopup={date ? "dialog" : "listbox"}

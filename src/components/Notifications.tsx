@@ -74,7 +74,7 @@ export function Notifications({
     >
       <button
         ref={trigger}
-        aria-label="Notifications"
+        aria-label={"Notifications " + (count > 99 ? "99+" : count)}
         aria-expanded={expanded}
         onClick={() => expand(!expanded)}
         className="relative grid size-9 place-items-center rounded-full text-white group-data-[light=true]/shell:text-slate-900"

@@ -22,7 +22,7 @@ export function MonthlyChart({
   const data = points.map(({ date, value, paid }, i) => ({
     fillOpacity: i === index ? 1 : 0.65,
     label: date.toLocaleString("en", { month: "short" }),
-    paid: Number.isFinite(paid) ? paid : null,
+    paid: paid !== undefined && Number.isFinite(paid) ? paid : null,
     amount: Number.isFinite(value) ? value : null,
   }));
   const compact = new Intl.NumberFormat("en", {
@@ -30,7 +30,11 @@ export function MonthlyChart({
     maximumFractionDigits: 1,
   });
   return (
-    <div className="relative mt-5 h-48 min-w-0">
+    <div
+      role="group"
+      aria-label="Select month"
+      className="relative mt-5 h-48 min-w-0"
+    >
       <div aria-hidden className="absolute inset-x-0 top-0 bottom-8">
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           <BarChart
@@ -81,14 +85,14 @@ export function MonthlyChart({
             aria-current={i === index ? "true" : undefined}
             aria-label={
               points[i].date.toLocaleString("en", {
-                month: "long",
+                month: "short",
                 year: "numeric",
               }) +
               " " +
               (amount === null ? "unavailable" : money(amount, currency)) +
               (paid === null ? "" : " paid " + money(paid, currency))
             }
-            className="flex min-w-0 flex-1 items-end justify-center rounded-md pb-1 text-xs text-slate-600 disabled:cursor-default disabled:text-slate-400 aria-current:font-bold aria-current:text-teal-900"
+            className="flex min-w-0 flex-1 items-end justify-center rounded-md pb-1 text-xs text-slate-600 disabled:cursor-default disabled:text-slate-600 disabled:italic focus-visible:outline-2 focus-visible:outline-teal-800 aria-current:font-bold aria-current:text-teal-900"
           >
             <span
               className={data.length > 6 && i % 2 === 0 ? "max-sm:sr-only" : ""}
