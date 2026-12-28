@@ -1,5 +1,7 @@
 ﻿# Subtrack
 
+[Live site](https://subtrack-tawny.vercel.app) | [Account](https://subtrack-tawny.vercel.app/account)
+
 A personal subscription planner built with Next.js App Router and strict TypeScript.
 
 **Start here** · [Build roadmap](#build-roadmap) · [Setup](#1-set-up-the-project) · [Demo walkthrough](#4-run-the-dashboard-demo) · [Verification](#5-verification)
@@ -77,12 +79,12 @@ Use Tailwind utilities for styling, GSAP for coordinated entrances and Framer Mo
 #### D. Prepare the portfolio release
 
 - [x] **11. Rehearse the demo.** Start at the landing page, open the demo, find the next charge, simulate removing two plans and show the annual savings. Confirm the walkthrough works without an account on desktop and mobile.
-- [x] **12. Package the project.** Capture desktop and mobile screenshots, document the billing edge cases and run the full verification checklist. Publishing and hosted URL checks are deferred by request.
+- [x] **12. Package the project.** Capture desktop and mobile screenshots, document the billing edge cases and run the full verification checklist. Published on Vercel. See production checks below.
 
 ### Optional follow-up after the frontend release
 
 1. Verify two real Neon sessions and inbox delivery before publishing.
-2. Activate the scheduled renewal emails after provider configuration and approval to deploy.
+2. Confirm the first scheduled email in Vercel logs and the recipient inbox.
 3. Add historical analytics once price changes and payments are recorded. Keep estimated spending separate from confirmed payments.
 
 ## 1. Set up the project
@@ -188,7 +190,7 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 
 **6.1** Tested 390 and 1440 pixel widths. Open Explore demo, find Spotify in Renewals, select Spotify and Netflix in Savings, then return to Overview. Projected annual savings are 359.76 USD. Original spend remains 145.95 USD.
 
-**6.2** Local production build, five billing tests and 21 Edge tests passed without Neon credentials. Screenshots are in docs. Deployment deferred.
+**6.2** Local production build, five billing tests and 21 Edge tests passed without Neon credentials. Screenshots are in docs. Deployment followed after the local release.
 
 **Currency data** /api/rates reads CBN NFEM weighted USD and central GBP and EUR quotes for the latest common date. The server refreshes hourly and rejects records ten days old. A dated fallback follows the same expiry. Verified the live response and six unit tests.
 
@@ -259,3 +261,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Interface checks** Ten Edge checks passed across phone, tablet and desktop sizes. Keyboard users can skip to the workspace, focus the editor, use the picker and dismiss dialogs. The dashboard logo returns to Overview.
 
 **Sharing** The landing page has an [Open Graph preview](docs/share.png), Twitter card, sitemap and robots policy. Account and dashboard metadata request no indexing. The production build passed.
+
+**Production checks** Vercel serves https://subtrack-tawny.vercel.app. Run node src/tests/production.mjs to check the mobile preview, sharing image, sitemap, cron authorization, anonymous session and recovery origin. Add the exact HTTPS origin in Neon trusted domains if INVALID_REDIRECT_URL appears. Confirm the first scheduled run in the Vercel Cron Jobs view. The upload uses the Vercel deployment API and is not linked to a Git remote.
