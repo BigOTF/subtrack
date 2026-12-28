@@ -313,3 +313,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **10.3** Recharts loads on demand and payment history opens in groups of 20. Install Edge and run npx playwright install firefox webkit. Set SUBTRACK_ENGINE to all and run npm run e2e -- accessibility charts payments walkthrough for three browser engines. Unset it for the default Edge suite. Axe scans the dashboard and payment dialog. Phone widths use emulation. Portfolio walkthroughs use synthetic payment history.
 
 **10.4** The docs folder includes sample desktop and phone screenshots, payment and forecast charts and portfolio-prompt.txt. Use the live demo as the public link. The private repository link is intentionally omitted from the portfolio prompt.
+
+**10.5** Local release checks passed on 28 December 2026. Eight billing and mail tests, 28 Edge dashboard checks, 12 guest and landing checks, and five targeted checks each in Firefox and WebKit. Payment persistence used an isolated fixture. Email tests use mock delivery. Run node src/tests/production.mjs after the GitHub deployment to verify public production routes.
