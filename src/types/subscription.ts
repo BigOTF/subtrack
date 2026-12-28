@@ -2,6 +2,12 @@ export const currencies = ["NGN", "USD", "GBP", "EUR"] as const;
 export type Currency = (typeof currencies)[number];
 export type Rates = Partial<Record<Currency, { value: number; date: string }>>;
 export type Plan = {
+  history?: {
+    date: string;
+    price: number;
+    currency: Currency;
+    annual: boolean;
+  }[];
   id: string;
   name: string;
   category: string;
@@ -10,4 +16,8 @@ export type Plan = {
   annual: boolean;
   date: string;
   paused: boolean;
+};
+export type Snapshot = {
+  month: string;
+  totals: Partial<Record<Currency, number>>;
 };

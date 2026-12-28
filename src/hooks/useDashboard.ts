@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import type { Plan, Currency } from "@/types/subscription";
 export const DashboardContext = createContext<{
   plans: Plan[];
+  timeline?: import("@/types/subscription").Snapshot[];
   budget?: number;
   currency?: Currency;
 

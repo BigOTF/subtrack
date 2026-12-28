@@ -1,4 +1,5 @@
 "use client";
+import { record } from "@/utils/insights";
 import { BrandMark, StickyHeader } from "@/components/BrandMark";
 import { storeWorkspace, type loadWorkspace } from "@/lib/workspace";
 import { Settings, type Profile } from "@/components/Settings";
@@ -48,6 +49,9 @@ export function DashboardShell({
     setBusy(true);
     warn("");
     try {
+      const tracked = record(plans, list, profile.timeline);
+      list = tracked.plans;
+      preferences = { ...preferences, timeline: tracked.timeline };
       const version = await storeWorkspace(initial.owner, workspace.version, {
         plans: list,
         profile: preferences,
@@ -203,6 +207,7 @@ export function DashboardShell({
               plans,
               open,
               currency: profile.currency,
+              timeline: profile.timeline,
 
               settings: () => toggle(true),
               budget: profile.budget,

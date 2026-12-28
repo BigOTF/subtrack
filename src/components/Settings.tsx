@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import { X, Check, RotateCcw } from "lucide-react";
 import { ProfileFields } from "./ProfileFields";
 export type Profile = {
+  timeline?: import("@/types/subscription").Snapshot[];
   currency?: Currency;
 
   name: string;
@@ -51,6 +52,7 @@ export function Settings({
           e.preventDefault();
           const data = new FormData(e.currentTarget);
           save({
+            ...profile,
             currency,
             name: profile.name,
             budget: Number(data.get("budget")),

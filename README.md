@@ -267,3 +267,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Verification codes** In Workspace settings choose Send verification code and enter the latest code. Neon handles verification separately from Gmail renewal messages. The production build and simulated recovery and invalid-code checks passed.
 
 **Release workflow** Use the private GitHub repository as the source for Vercel deployments. Run the production smoke test after the live alias updates.
+
+### Phase 7.1 - Save a plan to start tracking monthly commitments by currency and up to 12 price revisions per service. No payments are inferred before tracking starts.

@@ -7,6 +7,15 @@ import { currencies } from "@/types/subscription";
 const currency = z.enum(currencies);
 const workspace = z.object({
   profile: z.object({
+    timeline: z
+      .array(
+        z.object({
+          month: z.string().regex(/^\d{4}-\d{2}$/),
+          totals: z.partialRecord(currency, z.number().nonnegative()),
+        }),
+      )
+      .max(12)
+      .optional(),
     name: z.string().trim().min(1).max(32),
     budget: z.number().nonnegative().max(99999999),
     currency: currency.optional(),
@@ -40,6 +49,17 @@ const workspace = z.object({
   plans: z
     .array(
       z.object({
+        history: z
+          .array(
+            z.object({
+              date: z.iso.date(),
+              price: z.number().positive(),
+              currency,
+              annual: z.boolean(),
+            }),
+          )
+          .max(12)
+          .optional(),
         id: z.string().min(1).max(64),
         name: z.string().trim().min(1).max(40),
         category: z.string().trim().min(1).max(30),
