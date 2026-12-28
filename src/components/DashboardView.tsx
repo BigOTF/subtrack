@@ -1,5 +1,5 @@
 "use client";
-import {Notifications} from "./Notifications";import {Insights} from "./Insights";import { SavingsPanel } from "./SavingsPanel";
+import {RateImpact} from "./RateImpact";import {Notifications} from "./Notifications";import {Insights} from "./Insights";import { SavingsPanel } from "./SavingsPanel";
 import { useExchange } from "@/hooks/useExchange";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -102,7 +102,7 @@ export default function DashboardView({
                   )
                   .join("  /  ")}
                 . Your bank may charge a different rate.
-              </p>
+              </p>{!previewNavigate&&currency==="NGN"&&rates.USD&&foreign.includes("USD")&&<RateImpact date={quote.date} rate={rates.USD.value} usd={total(active.filter(p=>(p.currency??"USD")==="USD"))}/>}
             </>
           ) : (
             <>

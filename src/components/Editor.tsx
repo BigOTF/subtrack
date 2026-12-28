@@ -1,4 +1,4 @@
-import {money as formatPrice} from "@/utils/billing";import { PlanField } from "./PlanField";
+import {Compare} from "./Compare";import {money as formatPrice} from "@/utils/billing";import { PlanField } from "./PlanField";
 import { PriceSuggestions } from "./PriceSuggestions";
 import { CurrencyPicker } from "./CurrencyPicker";
 import type { Currency } from "@/types/subscription";
@@ -167,7 +167,7 @@ const value=canvas.toDataURL("image/webp",.75);if(!value.startsWith("data:image/
             }}
           />
         )}
-        {!!plan?.history?.length && <details><summary className="cursor-pointer text-sm font-semibold">Price history</summary>{plan.history.slice().reverse().map((h,i)=><p className="flex justify-between text-sm py-1" key={i}>{h.date}<b>{formatPrice(h.price,h.currency)} / {h.annual?"year":"month"}</b></p>)}</details>}<label className="flex gap-2 items-center text-sm"><input className="max-w-4 accent-teal-700" type="checkbox" name="trial" defaultChecked={plan?.trial}/>Free trial &middot; set the first paid date below</label><PlanField date initial={plan?.date ?? dayKey(new Date())} />
+        {!!plan?.history?.length && <details><summary className="cursor-pointer text-sm font-semibold">Price history</summary>{plan.history.slice().reverse().map((h,i)=><p className="flex justify-between text-sm py-1" key={i}>{h.date}<b>{formatPrice(h.price,h.currency)} / {h.annual?"year":"month"}</b></p>)}</details>}<label className="flex gap-2 items-center text-sm"><input className="max-w-4 accent-teal-700" type="checkbox" name="trial" defaultChecked={plan?.trial}/>Free trial &middot; set the first paid date below</label><Compare name={service} currency={currency} price={Number(price)/(annual?12:1)} split={split}/><PlanField date initial={plan?.date ?? dayKey(new Date())} />
         {plan && (
           <div className="flex justify-between">
             <button

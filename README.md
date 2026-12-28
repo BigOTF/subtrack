@@ -283,3 +283,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **8.5** Use Install or Add to Home Screen in a supported browser over HTTPS. Installed launches open the dashboard. A connection is required. The worker never caches private routes. Loading rows respect reduced motion.
 
 ### Phase 9.1 - Enter the full price in the editor and choose how many people share it. Totals, CSV price and emails reflect your equal share. Search by payment type. No card credentials or money transfers are involved.
+
+**9.2** With USD plans in an NGN workspace, open Dollar impact for scenarios and changes since the previous distinct quote seen in this browser. Compare catalog prices for supported regions in the editor. Official guides cover Spotify, Netflix and iCloud. Cancelling with a provider is separate from removing a plan.
