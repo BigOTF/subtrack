@@ -46,4 +46,6 @@ test("annual plan survives reload, edits, pause, resume and deletion", async ({
   await click("Delete");
   await click("Confirm deletion");
   await check(0);
+  await click("Undo deletion of Spotify Premium");
+  await check(12);
 });

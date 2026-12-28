@@ -287,3 +287,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **9.2** With USD plans in an NGN workspace, open Dollar impact for scenarios and changes since the previous distinct quote seen in this browser. Compare catalog prices for supported regions in the editor. Official guides cover Spotify, Netflix and iCloud. Cancelling with a provider is separate from removing a plan.
 
 **9.3** Enable Monthly spending email under Personal settings after verification. The daily authenticated job includes reports on the first UTC day only. Each report separates scheduled charges from monthly commitments in original currencies. The event log prevents repeat acceptance. Run npm test for simulated delivery.
+
+**7–9 release checks** Run npm run check, npm test, npm run e2e and npm run build. Tests cover CSV escaping, historical totals, exchange scenarios, undo, opt-in and shared trials. After release run node src/tests/production.mjs for public checks including manifest and icons.

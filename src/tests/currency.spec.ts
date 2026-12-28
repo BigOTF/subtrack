@@ -24,6 +24,8 @@ test("naira budget and dollar charge use automatic CBN rates", async ({
   await page.getByLabel("Price (USD)").fill("10");
   await page.getByText("Save subscription").click();
   await expect(page.getByText("CBN rates")).toBeVisible();
+  await page.getByText("Dollar impact").click();
+  await expect(page.getByText(/If USD/)).toContainText("15,750.00");
   await page.reload();
   await expect(page.getByText("₦30,000.00 under budget")).toBeVisible();
   await expect(page.getByText("$10.00").first()).toBeVisible();

@@ -9,6 +9,8 @@ try {
   await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 390);
   console.log("PASS mobile preview");
   for (const [path, code] of [
+    ["/manifest.webmanifest", 200],
+    ["/sw.js", 200],
     ["/opengraph-image", 200],
     ["/sitemap.xml", 200],
     ["/api/cron/renewals", 401],
@@ -17,6 +19,14 @@ try {
     const r = await page.request.get(site + path);
     console.log(path, r.status());
     expect(r.status()).toBe(code);
+    if (path === "/manifest.webmanifest") {
+      const manifest = await r.json();
+      expect(manifest.start_url).toBe("/dashboard");
+      for (const icon of manifest.icons) {
+        const image = await page.request.get(new URL(icon.src, site).href);
+        expect(image.headers()["content-type"]).toContain("image/png");
+      }
+    }
   }
   await page.goto(site + "/dashboard");
   await expect(page).toHaveURL(site + "/account");

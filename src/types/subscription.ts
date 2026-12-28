@@ -25,4 +25,10 @@ export type Snapshot = {
   month: string;
   totals: Partial<Record<Currency, number>>;
 };
-export const methods=["Bank", "Card", "Virtual dollar card", "Wallet", "Other"] as const;
+export const methods = [
+  "Bank",
+  "Card",
+  "Virtual dollar card",
+  "Wallet",
+  "Other",
+] as const;

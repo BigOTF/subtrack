@@ -70,7 +70,7 @@ export function Transfer({
                 if (await save([...items, ...plans])) preview([]);
               }}
             >
-              Add {items.length} plans
+              Add {items.length} {items.length === 1 ? "plan" : "plans"}
             </button>
           </>
         )}

@@ -49,6 +49,10 @@ export function DashboardShell({
   const [error, warn] = useState("");
   async function persist(list: Plan[], preferences: Profile = profile) {
     if (busy) return;
+    if (list.length > 1000) {
+      warn("Limit: 1,000 plans.");
+      return;
+    }
     setBusy(true);
     warn("");
     try {
@@ -231,7 +235,7 @@ export function DashboardShell({
               <Transfer plans={plans} save={persist} busy={busy} />
               {removed && (
                 <button
-                  className="underline"
+                  className="max-w-full truncate underline"
                   disabled={busy}
                   onClick={() => void persist([removed, ...plans])}
                 >

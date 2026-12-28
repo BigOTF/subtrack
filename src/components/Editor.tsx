@@ -3,7 +3,7 @@ import { money as formatPrice } from "@/utils/billing";
 import { PlanField } from "./PlanField";
 import { PriceSuggestions } from "./PriceSuggestions";
 import { CurrencyPicker } from "./CurrencyPicker";
-import {methods,type Currency} from "@/types/subscription";
+import { methods, type Currency } from "@/types/subscription";
 import { Brand } from "./Brand";
 import { motion } from "framer-motion";
 import { Check, X, Trash2, Pause, Play } from "lucide-react";
@@ -100,6 +100,7 @@ export function Editor({
             />
           </div>
         </label>
+        <PlanField initial={plan?.category || "Other"} />
         <details>
           <summary className="cursor-pointer text-sm">Custom logo</summary>
           <input
@@ -145,7 +146,7 @@ export function Editor({
             </button>
           )}
         </details>
-        <PlanField initial={plan?.category || "Other"} />
+
         <CurrencyPicker
           label="Billing currency"
           value={currency}
@@ -222,20 +223,18 @@ export function Editor({
             </p>
           )}
           <div className="flex flex-wrap gap-2 my-3">
-            {methods.map(
-              (method) => (
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.96 }}
-                  key={method}
-                  aria-pressed={payment === method}
-                  className="rounded-xl px-3 py-2 text-sm border border-neutral-300 aria-pressed:bg-teal-800 aria-pressed:text-white"
-                  onClick={() => pay(payment === method ? undefined : method)}
-                >
-                  {method}
-                </motion.button>
-              ),
-            )}
+            {methods.map((method) => (
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.96 }}
+                key={method}
+                aria-pressed={payment === method}
+                className="rounded-xl px-3 py-2 text-sm border border-neutral-300 aria-pressed:bg-teal-800 aria-pressed:text-white"
+                onClick={() => pay(payment === method ? undefined : method)}
+              >
+                {method}
+              </motion.button>
+            ))}
           </div>
         </details>
         {!annual && (

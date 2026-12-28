@@ -17,6 +17,25 @@ export function record(
     const history = old?.history ?? p.history ?? [];
     if (
       old &&
+      !history.length &&
+      (old.price !== p.price ||
+        old.annual !== p.annual ||
+        (old.currency ?? "USD") !== key)
+    )
+      return {
+        ...p,
+        history: [
+          {
+            date,
+            price: old.price,
+            currency: old.currency ?? "USD",
+            annual: old.annual,
+          },
+          { date, price: p.price, currency: key, annual: p.annual },
+        ],
+      };
+    if (
+      old &&
       old.price === p.price &&
       (old.currency ?? "USD") === key &&
       old.annual === p.annual &&

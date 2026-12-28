@@ -67,6 +67,11 @@ test("renewal emails require opt-in and remember lead time", async ({
   const settings = page.getByLabel("Workspace settings", { exact: true });
   await settings.click();
   const toggle = page.getByRole("switch", { name: "Renewal emails" });
+  const reports = page.getByRole("checkbox", {
+    name: /Monthly spending email/,
+  });
+  await expect(reports).not.toBeChecked();
+  await reports.check();
   await expect(toggle).not.toBeChecked();
   await toggle.click();
   await page.getByText("7 days before").click();
@@ -74,6 +79,7 @@ test("renewal emails require opt-in and remember lead time", async ({
   await expect(page.locator("dialog")).toHaveCount(0);
   await page.reload();
   await settings.click();
+  await expect(reports).toBeChecked();
   await expect(page.getByText("7 days before")).toHaveAttribute(
     "aria-pressed",
     "true",

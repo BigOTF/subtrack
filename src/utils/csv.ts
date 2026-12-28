@@ -65,7 +65,8 @@ export function importCSV(text: string): Plan[] {
       if (token.lastIndex === line.length + 1) break;
     }
     const result = schema.safeParse(cells);
-    if (!match || !result.success) throw Error("Invalid CSV at row " + (i + 2));
+    if (!match || !result.success || result.data[2] * result.data[8] > 99999999)
+      throw Error("Invalid CSV at row " + (i + 2));
     const [
       name,
       category,

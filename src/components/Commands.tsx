@@ -82,7 +82,10 @@ export function Commands({ paths }: { paths: string[] }) {
                 value={query}
                 onChange={(e) => set(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") choose(0);
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    choose(0);
+                  }
                 }}
               />
               <button aria-label="Close" onClick={close}>

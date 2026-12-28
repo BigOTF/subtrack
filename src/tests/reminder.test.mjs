@@ -101,6 +101,18 @@ test("cron denies guests and sends the original bill with a stable Gmail Message
   );
   assert.match(report.email.text, /12,000.00/);
   assert.match(report.email.text, /1,000.00/);
+  t.mock.timers.enable({
+    apis: ["Date"],
+    now: new Date("2027-02-01T08:00:00Z"),
+  });
+  account.content.profile = { reports: true };
+  const count = send.mock.calls.length;
+  assert.equal((await run()).status, 200);
+  assert.equal(send.mock.calls.length, count + 1);
+  assert.match(send.mock.calls.at(-1).arguments[0].subject, /February 2027/);
+  account.content.profile.reports = false;
+  await run();
+  assert.equal(send.mock.calls.length, count + 1);
   delete process.env.GMAIL_APP_PASSWORD;
   assert.equal((await run()).status, 503);
 });

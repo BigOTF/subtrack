@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Bell } from "lucide-react";
 import { useDashboard } from "@/hooks/useDashboard";
 import { dayKey, money, renewal } from "@/utils/billing";
@@ -27,8 +28,12 @@ export function Notifications({
     return messages.map((label) => ({ label, p }));
   });
   const high = !!budget && current !== undefined && current >= budget * 0.8;
+  const [expanded, expand] = useState(false);
   return (
-    <details className="rounded-2xl border border-black/10 bg-white px-5 py-3 text-sm">
+    <details
+      onToggle={(event) => expand(event.currentTarget.open)}
+      className="rounded-2xl border border-black/10 bg-white px-5 py-3 text-sm"
+    >
       <summary className="cursor-pointer font-semibold">
         <Bell size={16} className="inline mr-2" />
         Notifications ({alerts.length + Number(high)})
@@ -40,23 +45,30 @@ export function Notifications({
         {alerts.some((a) => a.label === "Possible duplicate") &&
           " - Check duplicates"}
       </summary>
-      {high && (
-        <button className="block py-3" onClick={settings}>
-          {money(current, currency)} of {money(budget, currency)} monthly budget
-        </button>
-      )}
-      {alerts.map(({ label, p }) => (
-        <button
-          key={p.id + label}
-          onClick={() => open(p)}
-          className="w-full flex flex-wrap justify-between gap-1 border-t border-neutral-200 mt-2 pt-2"
-        >
-          <b>{p.name}</b>
-          {label}
-        </button>
-      ))}
-      {!alerts.length && !high && (
-        <p className="pt-3">No alerts or renewals in the next seven days.</p>
+      {expanded && (
+        <>
+          {high && (
+            <button className="block py-3" onClick={settings}>
+              {money(current, currency)} of {money(budget, currency)} monthly
+              budget
+            </button>
+          )}
+          {alerts.map(({ label, p }) => (
+            <button
+              key={p.id + label}
+              onClick={() => open(p)}
+              className="w-full flex flex-wrap justify-between gap-1 border-t border-neutral-200 mt-2 pt-2"
+            >
+              <b className="max-w-full truncate">{p.name}</b>
+              {label}
+            </button>
+          ))}
+          {!alerts.length && !high && (
+            <p className="pt-3">
+              No alerts or renewals in the next seven days.
+            </p>
+          )}
+        </>
       )}
     </details>
   );
