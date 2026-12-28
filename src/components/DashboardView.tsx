@@ -1,5 +1,5 @@
 "use client";
-import { SavingsPanel } from "./SavingsPanel";
+import {Insights} from "./Insights";import { SavingsPanel } from "./SavingsPanel";
 import { useExchange } from "@/hooks/useExchange";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -67,7 +67,7 @@ export default function DashboardView({
       {!tab && !missing.length && (
         <Summary active={included} count={active.length} />
       )}
-      {foreign.length > 0 && (
+      {!tab && !previewNavigate && !missing.length && <Insights rates={rates} current={total(included)}/>}{foreign.length > 0 && (
         <div
           role="status"
           className="rounded-2xl border border-black/10 bg-white/70 p-4 text-sm"

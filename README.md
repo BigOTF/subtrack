@@ -269,3 +269,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Release workflow** Use the private GitHub repository as the source for Vercel deployments. Run the production smoke test after the live alias updates.
 
 ### Phase 7.1 - Save a plan to start tracking monthly commitments by currency and up to 12 price revisions per service. No payments are inferred before tracking starts.
+
+**7.2** Open Spending trends on Overview, choose six or twelve months and select a bar. Edit any tracked plan for Price history. Totals use current rates for comparability.

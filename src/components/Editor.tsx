@@ -1,4 +1,4 @@
-import { PlanField } from "./PlanField";
+import {money as formatPrice} from "@/utils/billing";import { PlanField } from "./PlanField";
 import { PriceSuggestions } from "./PriceSuggestions";
 import { CurrencyPicker } from "./CurrencyPicker";
 import type { Currency } from "@/types/subscription";
@@ -153,7 +153,7 @@ export function Editor({
             }}
           />
         )}
-        <PlanField date initial={plan?.date ?? dayKey(new Date())} />
+        {!!plan?.history?.length && <details><summary className="cursor-pointer text-sm font-semibold">Price history</summary>{plan.history.slice().reverse().map((h,i)=><p className="flex justify-between text-sm py-1" key={i}>{h.date}<b>{formatPrice(h.price,h.currency)} / {h.annual?"year":"month"}</b></p>)}</details>}<PlanField date initial={plan?.date ?? dayKey(new Date())} />
         {plan && (
           <div className="flex justify-between">
             <button
