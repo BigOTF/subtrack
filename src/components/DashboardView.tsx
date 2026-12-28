@@ -34,7 +34,13 @@ export default function DashboardView({
   today?: Date;
   previewNavigate?: (tab: number) => void;
 }) {
-  const { plans, open, timeline, currency = "USD" } = useDashboard();
+  const {
+    plans,
+    open,
+    payments = [],
+    timeline,
+    currency = "USD",
+  } = useDashboard();
   const [calendar, toggle] = useState(false);
   const [query, search] = useState("");
   const [selected, pick] = useState<string[]>([]);
@@ -47,6 +53,7 @@ export default function DashboardView({
   const { rates, quote, loading, refresh } = useExchange(
     currency,
     foreign.length > 0 ||
+      payments.some((p) => p.currency !== currency) ||
       !!timeline?.some((s) =>
         Object.entries(s.totals).some(([key, n]) => key !== currency && !!n),
       ),

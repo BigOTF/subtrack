@@ -297,3 +297,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Quick actions** Use the search or transfer icon beside Add subscription. CSV opens a modal with download, upload and confirmation. Run npm run e2e -- charts expansion walkthrough to verify the interactions.
 
 ### Phase 10.1 - Open Renewals, choose Calendar, select a month and use Mark paid. Enter the amount and payment date. Find Edit and Undo under Payment history. Records survive plan deletion. A payment suppresses alerts for that service and due date. No bank access or payment processing. The workspace supports up to 4,000 records within its size limit.
+
+**10.2** Select a month on Overview to compare recorded payments with the monthly estimate. Records are grouped by payment date, with current CBN quotes used for conversions. Unrecorded payments are unknown. The comparison is not proof of savings. Run npm test and npm run e2e -- payments.

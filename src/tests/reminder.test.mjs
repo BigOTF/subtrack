@@ -70,6 +70,10 @@ test("cron denies guests and sends the original bill with a stable Gmail Message
   const run = () =>
     GET(new Request(url, { headers: { authorization: "Bearer local-test" } }));
   for (let i = 0; i < 2; i++) assert.equal((await run()).status, 200);
+  account.content.profile.payments = [{ planId: "one", due: tomorrow }];
+  await run();
+  assert.equal(send.mock.calls.length, 2);
+  delete account.content.profile.payments;
   const [body, b] = send.mock.calls.map((c) => c.arguments[0]);
   assert.equal(body.messageId, b.messageId);
   assert.equal(body.to.address, account.email);

@@ -10,10 +10,17 @@ export function Insights({
   rates?: Rates;
   current: number;
 }) {
-  const { currency = "USD", timeline = [] } = useDashboard();
+  const { currency = "USD", payments = [], timeline = [] } = useDashboard();
   const [length, setLength] = useState(6),
     [offset, select] = useState(0);
   const today = new Date();
+  const actuals = new Map<string, number>();
+  for (const payment of payments) {
+    const key = payment.paid.slice(0, 7);
+    const rate =
+      payment.currency === currency ? 1 : rates[payment.currency]?.value;
+    actuals.set(key, (actuals.get(key) ?? 0) + payment.amount * (rate ?? NaN));
+  }
   const values = Array.from({ length }, (_, i) => {
     const age = length - i - 1;
     const date = new Date(today.getFullYear(), today.getMonth() - age, 1);
@@ -32,6 +39,7 @@ export function Insights({
       );
     return {
       date,
+      paid: actuals.get(month),
       month,
       label: date.toLocaleString("en", { month: "short" }),
       value,
@@ -81,6 +89,27 @@ export function Insights({
           </span>
         )}
       </div>
+      <div
+        aria-live="polite"
+        className="mt-3 flex flex-wrap items-center gap-3 text-sm"
+      >
+        <span className="flex items-center gap-2">
+          <span className="size-2.5 rounded-full bg-teal-900" />
+          Monthly estimate
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="size-2.5 rounded-full bg-[#6366c4]" />
+          Paid{" "}
+          <b>{point.paid === undefined ? "No record" : format(point.paid)}</b>
+        </span>
+        {point.paid !== undefined &&
+          Number.isFinite(point.paid - point.value) && (
+            <span>
+              {format(Math.abs(point.paid - point.value))}{" "}
+              {point.paid >= point.value ? "above" : "below"} estimate
+            </span>
+          )}
+      </div>
       <MonthlyChart
         points={values}
         currency={currency}
@@ -88,11 +117,18 @@ export function Insights({
         choose={(i) => select(length - i - 1)}
       />
       <p className="mt-3 text-sm text-slate-600">
-        Monthly commitments in {currency} at current rates.
-        {values.some((v) => !Number.isFinite(v.value))
+        Amounts in {currency} at current rates. Paid includes only recorded
+        payments.
+        {values.some((v) => !Number.isFinite(v.value) && v.paid === undefined)
           ? " Grey dates have no available data."
           : ""}
       </p>
+      {values.some((v) => Number.isNaN(v.paid)) && (
+        <p role="status">
+          Some payment totals need a current exchange rate. See Payment history
+          for original amounts.
+        </p>
+      )}
     </section>
   );
 }
