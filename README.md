@@ -271,3 +271,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 ### Phase 7.1 - Save a plan to start tracking monthly commitments by currency and up to 12 price revisions per service. No payments are inferred before tracking starts.
 
 **7.2** Open Spending trends on Overview, choose six or twelve months and select a bar. Edit any tracked plan for Price history. Totals use current rates for comparability.
+
+**7.3 and 8.1** Open Notifications for seven-day renewals, similar service names and an alert at 80% of a monthly budget. Mark a trial and enter its first paid date. Its eventual cost counts toward commitments. Enable renewal emails in settings for advance trial mail.

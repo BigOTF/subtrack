@@ -52,7 +52,7 @@ export async function GET(request: Request) {
             to: { name: "", address: account.email },
             messageId: "<renewal-" + key + "@" + auth.user.split("@")[1] + ">",
             ...renewalEmail(
-              plan.name,
+              plan.trial && due===plan.date?"Trial ending: "+plan.name:plan.name,
               due,
               money(plan.price, plan.currency) + " " + (plan.currency ?? "USD"),
             ),

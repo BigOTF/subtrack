@@ -60,7 +60,7 @@ const workspace = z.object({
           )
           .max(12)
           .optional(),
-        id: z.string().min(1).max(64),
+        trial:z.boolean().optional(),id: z.string().min(1).max(64),
         name: z.string().trim().min(1).max(40),
         category: z.string().trim().min(1).max(30),
         price: z.number().positive().max(99999999),

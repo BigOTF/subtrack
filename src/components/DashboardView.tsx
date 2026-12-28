@@ -1,5 +1,5 @@
 "use client";
-import {Insights} from "./Insights";import { SavingsPanel } from "./SavingsPanel";
+import {Notifications} from "./Notifications";import {Insights} from "./Insights";import { SavingsPanel } from "./SavingsPanel";
 import { useExchange } from "@/hooks/useExchange";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -15,7 +15,7 @@ import { Summary } from "./Summary";
 import type { Plan } from "@/types/subscription";
 import { Brand } from "@/components/Brand";
 
-import { total, money, renewal, convertPlans } from "@/utils/billing";
+import {dayKey, total, money, renewal, convertPlans } from "@/utils/billing";
 import { useDashboard } from "@/hooks/useDashboard";
 import Link from "next/link";
 const grid = "grid grid-cols-subgrid col-span-full items-center sm:px-3";
@@ -64,7 +64,7 @@ export default function DashboardView({
   return (
     <>
       {" "}
-      {!tab && !missing.length && (
+      {!previewNavigate&&<Notifications now={now} current={missing.length?undefined:total(included)}/>}{!tab && !missing.length && (
         <Summary active={included} count={active.length} />
       )}
       {!tab && !previewNavigate && !missing.length && <Insights rates={rates} current={total(included)}/>}{foreign.length > 0 && (
@@ -264,7 +264,7 @@ export default function DashboardView({
                       <span className="min-w-0">
                         <b className="block truncate">{p.name}</b>
                         <span className="hidden truncate text-sm text-neutral-600 sm:block">
-                          {p.category}
+                          {p.category}{p.trial&&p.date===dayKey(due(p))?" / Trial":""}
                         </span>
                         <span className="block text-sm text-neutral-600 sm:hidden">
                           {p.paused ? "Paused" : date(p)}
