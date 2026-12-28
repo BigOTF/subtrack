@@ -1,3 +1,4 @@
+import { monthlyReport } from "@/lib/monthlyReport";
 import { renewalEmail } from "@/lib/renewalEmail";
 import { gmailConfig, gmailTransport, failureStatus } from "@/lib/gmail";
 import {
@@ -30,10 +31,24 @@ export async function GET(request: Request) {
     const accounts = await sql.query(getAccounts);
     for (const account of accounts) {
       const { plans, profile } = account.content;
-      if (!profile.reminder) continue;
-      for (const { plan, due } of reminderDates(plans, profile.reminder, now)) {
+      const events = (
+        profile.reminder ? reminderDates(plans, profile.reminder, now) : []
+      ).map(({ plan, due }) => ({
+        due,
+        identifier: plan.id as string | null,
+        email: renewalEmail(
+          plan.trial && due === plan.date
+            ? "Trial ending: " + plan.name
+            : plan.name,
+          due,
+          money(plan.price, plan.currency) + " " + (plan.currency ?? "USD"),
+        ),
+      }));
+      const report = profile.reports && monthlyReport(plans, now);
+      if (report) events.push({ ...report, identifier: null });
+      for (const { identifier, due, email } of events) {
         const key = createHash("sha256")
-          .update(JSON.stringify([account.owner_id, plan.id, due]))
+          .update(JSON.stringify([account.owner_id, identifier, due]))
           .digest("hex");
         // Claim once, allowing a short retry window for explicit rejections.
         const claim = await sql.query(claimEvent, [
@@ -51,11 +66,7 @@ export async function GET(request: Request) {
             from: { name: "Subtrack", address: auth.user },
             to: { name: "", address: account.email },
             messageId: "<renewal-" + key + "@" + auth.user.split("@")[1] + ">",
-            ...renewalEmail(
-              plan.trial && due===plan.date?"Trial ending: "+plan.name:plan.name,
-              due,
-              money(plan.price, plan.currency) + " " + (plan.currency ?? "USD"),
-            ),
+            ...email,
           });
           id = result.messageId;
           status = "accepted";

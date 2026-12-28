@@ -21,7 +21,8 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
   },
 };
-import {Install} from "@/components/Install";export default function Layout({ children }: { children: ReactNode }) {
+import { Install } from "@/components/Install";
+export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html
       data-accounts={
@@ -34,7 +35,8 @@ import {Install} from "@/components/Install";export default function Layout({ ch
       className="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-pt-40 lg:scroll-pt-24"
     >
       <body className="bg-[#fbfcfc] bg-[url(./grain.svg)] selection:bg-[#a1e2d6]">
-        <Install/>{children}
+        <Install />
+        {children}
       </body>
     </html>
   );

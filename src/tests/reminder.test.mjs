@@ -93,6 +93,14 @@ test("cron denies guests and sends the original bill with a stable Gmail Message
     assert.equal((await run()).status, 502);
     assert.equal(events.at(-1)[1], status);
   }
+  const { monthlyReport } = await import("../lib/monthlyReport.ts");
+  assert.equal(monthlyReport([], new Date("2027-02-02T00:00Z")), undefined);
+  const report = monthlyReport(
+    [{ ...account.content.plans[0], date: "2027-02-01" }],
+    new Date("2027-02-01T08:00Z"),
+  );
+  assert.match(report.email.text, /12,000.00/);
+  assert.match(report.email.text, /1,000.00/);
   delete process.env.GMAIL_APP_PASSWORD;
   assert.equal((await run()).status, 503);
 });

@@ -14,7 +14,9 @@ import { Layers, Plus } from "lucide-react";
 import gsap from "gsap";
 import type { Plan } from "@/types/subscription";
 
-import {Transfer} from "./Transfer"; import { Commands } from "./Commands";import { Editor } from "@/components/Editor";
+import { Transfer } from "./Transfer";
+import { Commands } from "./Commands";
+import { Editor } from "@/components/Editor";
 
 import { tabs, icons } from "@/constants/navigation";
 const paths = [
@@ -42,7 +44,8 @@ export function DashboardShell({
     initial.version === 0 ? null : undefined,
   );
   const [settings, toggle] = useState(false);
-  const [removed,undo]=useState<Plan>();const [busy, setBusy] = useState(false);
+  const [removed, undo] = useState<Plan>();
+  const [busy, setBusy] = useState(false);
   const [error, warn] = useState("");
   async function persist(list: Plan[], preferences: Profile = profile) {
     if (busy) return;
@@ -52,7 +55,14 @@ export function DashboardShell({
       const tracked = record(plans, list, profile.timeline);
       list = tracked.plans;
       preferences = { ...preferences, timeline: tracked.timeline };
-      if(new Blob([JSON.stringify({plans:list,profile:preferences})]).size>850000){warn("Workspace full. Remove custom logos or reduce the import.");return}const version = await storeWorkspace(initial.owner, workspace.version, {
+      if (
+        new Blob([JSON.stringify({ plans: list, profile: preferences })]).size >
+        850000
+      ) {
+        warn("Workspace full. Remove custom logos or reduce the import.");
+        return;
+      }
+      const version = await storeWorkspace(initial.owner, workspace.version, {
         plans: list,
         profile: preferences,
       });
@@ -60,14 +70,17 @@ export function DashboardShell({
         warn("Your plans changed in another tab. Refresh to see them.");
         return;
       }
-      const deleted=plans.find(p=>!list.some(next=>next.id===p.id));if(deleted||list.some(p=>p.id===removed?.id))undo(deleted);setWorkspace({
+      const deleted = plans.find((p) => !list.some((next) => next.id === p.id));
+      if (deleted || list.some((p) => p.id === removed?.id)) undo(deleted);
+      setWorkspace({
         ...workspace,
         version,
         plans: list,
         profile: preferences,
       });
       open(undefined);
-      toggle(false);return true;
+      toggle(false);
+      return true;
     } catch {
       warn("Changes weren't saved. Please try again.");
     } finally {
@@ -213,7 +226,23 @@ export function DashboardShell({
               budget: profile.budget,
             }}
           >
-            <div className="flex flex-wrap items-center gap-4 text-sm"><Commands paths={paths}/><Transfer plans={plans} save={persist} busy={busy}/>{removed&&<button className="underline" disabled={busy} onClick={()=>void persist([removed,...plans])}>Undo deletion of {removed.name}</button>}{error&&!settings&&edit===undefined&&<span role="alert">{error}</span>}</div>{loaded ? (
+            <div className="flex flex-wrap items-center gap-4 text-sm rounded-2xl bg-white px-5 py-3">
+              <Commands paths={paths} />
+              <Transfer plans={plans} save={persist} busy={busy} />
+              {removed && (
+                <button
+                  className="underline"
+                  disabled={busy}
+                  onClick={() => void persist([removed, ...plans])}
+                >
+                  Undo deletion of {removed.name}
+                </button>
+              )}
+              {error && !settings && edit === undefined && (
+                <span role="alert">{error}</span>
+              )}
+            </div>
+            {loaded ? (
               children
             ) : (
               <section className="mx-auto max-w-xl rounded-3xl bg-white p-7 text-center sm:p-12">

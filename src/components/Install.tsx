@@ -1,3 +1,9 @@
 "use client";
-import {useEffect} from "react";
-export function Install(){useEffect(()=>{if("serviceWorker" in navigator)void navigator.serviceWorker.register("/sw.js").catch(()=>{})},[]);return null}
+import { useEffect } from "react";
+export function Install() {
+  useEffect(() => {
+    if ("serviceWorker" in navigator)
+      void navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }, []);
+  return null;
+}

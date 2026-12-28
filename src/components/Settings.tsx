@@ -14,6 +14,7 @@ export type Profile = {
 
   name: string;
   budget: number;
+  reports?: boolean;
   reduce?: boolean;
   reminder?: { days: 1 | 3 | 7; zone: string };
 };
@@ -53,6 +54,7 @@ export function Settings({
           const data = new FormData(e.currentTarget);
           save({
             ...profile,
+            reports: data.has("reports"),
             currency,
             name: profile.name,
             budget: Number(data.get("budget")),
@@ -83,6 +85,19 @@ export function Settings({
           value={reminder}
           change={update}
         />
+        <label className="flex items-center justify-between gap-3 text-sm">
+          <span>
+            <b className="block text-base">Monthly spending email</b>First of
+            each month, by billing currency.
+          </span>
+          <input
+            type="checkbox"
+            className="size-5 accent-teal-700"
+            name="reports"
+            disabled={!!reminderStatus && !profile.reports}
+            defaultChecked={profile.reports}
+          />
+        </label>
         {needsVerification && <EmailVerification email={email} />}
         <button
           role="switch"

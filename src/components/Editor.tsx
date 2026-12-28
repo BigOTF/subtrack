@@ -1,7 +1,9 @@
-import {Compare} from "./Compare";import {money as formatPrice} from "@/utils/billing";import { PlanField } from "./PlanField";
+import { Compare } from "./Compare";
+import { money as formatPrice } from "@/utils/billing";
+import { PlanField } from "./PlanField";
 import { PriceSuggestions } from "./PriceSuggestions";
 import { CurrencyPicker } from "./CurrencyPicker";
-import type { Currency } from "@/types/subscription";
+import {methods,type Currency} from "@/types/subscription";
 import { Brand } from "./Brand";
 import { motion } from "framer-motion";
 import { Check, X, Trash2, Pause, Play } from "lucide-react";
@@ -30,13 +32,19 @@ export function Editor({
   const [currency, change] = useState<Currency>(
     plan ? (plan.currency ?? "USD") : defaultCurrency,
   );
-  const [split,divide]=useState(plan?.split??1);const [payment,pay]=useState(plan?.payment);const [price, setPrice] = useState(plan?String(Number((plan.price*(plan.split??1)).toFixed(2))):"");
+  const [split, divide] = useState(plan?.split ?? 1);
+  const [payment, pay] = useState(plan?.payment);
+  const [price, setPrice] = useState(
+    plan ? String(Number((plan.price * (plan.split ?? 1)).toFixed(2))) : "",
+  );
   const [suggested, mark] = useState(false);
   function clearSuggestion() {
     if (suggested) setPrice("");
     mark(false);
   }
-  const [logo,setLogo]=useState(plan?.logo);const [logoError,logoWarn]=useState("");const [service, setService] = useState(plan?.name ?? "");
+  const [logo, setLogo] = useState(plan?.logo);
+  const [logoError, logoWarn] = useState("");
+  const [service, setService] = useState(plan?.name ?? "");
 
   const [annual, cycle] = useState(plan?.annual ?? false);
   const [paused, pause] = useState(plan?.paused ?? false);
@@ -52,12 +60,16 @@ export function Editor({
           e.preventDefault();
           setDeleting(false);
           const data = new FormData(e.currentTarget);
-          save({logo,trial:data.has("trial"),
+          save({
+            logo,
+            trial: data.has("trial"),
             currency,
             id: plan?.id ?? crypto.randomUUID(),
             name: String(data.get("name")).trim(),
             category: String(data.get("category")).trim(),
-            payment,split,price:Number(data.get("price"))/split,
+            payment,
+            split,
+            price: Number(data.get("price")) / split,
             date: String(data.get("date")),
             annual,
             paused,
@@ -88,17 +100,52 @@ export function Editor({
             />
           </div>
         </label>
-        <details><summary className="cursor-pointer text-sm">Custom logo</summary><input type="file" aria-label="Choose logo" accept="image/jpeg,image/png,image/webp" onChange={async e=>{
-const f=e.target.files?.[0];if(!f)return;logoWarn("");
-try{
-if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>2000000)throw Error();
-const bitmap=await createImageBitmap(f);
-const canvas=document.createElement("canvas");canvas.width=canvas.height=64;
-const size=Math.min(64/bitmap.width,64/bitmap.height),w=bitmap.width*size,h=bitmap.height*size;
-canvas.getContext("2d")!.drawImage(bitmap,(64-w)/2,(64-h)/2,w,h);bitmap.close();
-const value=canvas.toDataURL("image/webp",.75);if(!value.startsWith("data:image/webp;")||value.length>6000)throw Error();setLogo(value)
-}catch{logoWarn("Choose a smaller PNG, JPEG or WebP under 2 MB.")}
-}}/>{logoError&&<p role="alert">{logoError}</p>}{logo&&<button type="button" onClick={()=>setLogo(undefined)}>Remove logo</button>}</details><PlanField initial={plan?.category || "Other"} />
+        <details>
+          <summary className="cursor-pointer text-sm">Custom logo</summary>
+          <input
+            type="file"
+            aria-label="Choose logo"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              logoWarn("");
+              try {
+                if (
+                  !["image/jpeg", "image/png", "image/webp"].includes(f.type) ||
+                  f.size > 2000000
+                )
+                  throw Error();
+                const bitmap = await createImageBitmap(f);
+                const canvas = document.createElement("canvas");
+                canvas.width = canvas.height = 64;
+                const size = Math.min(64 / bitmap.width, 64 / bitmap.height),
+                  w = bitmap.width * size,
+                  h = bitmap.height * size;
+                canvas
+                  .getContext("2d")!
+                  .drawImage(bitmap, (64 - w) / 2, (64 - h) / 2, w, h);
+                bitmap.close();
+                const value = canvas.toDataURL("image/webp", 0.75);
+                if (
+                  !value.startsWith("data:image/webp;") ||
+                  value.length > 6000
+                )
+                  throw Error();
+                setLogo(value);
+              } catch {
+                logoWarn("Choose a smaller PNG, JPEG or WebP under 2 MB.");
+              }
+            }}
+          />
+          {logoError && <p role="alert">{logoError}</p>}
+          {logo && (
+            <button type="button" onClick={() => setLogo(undefined)}>
+              Remove logo
+            </button>
+          )}
+        </details>
+        <PlanField initial={plan?.category || "Other"} />
         <CurrencyPicker
           label="Billing currency"
           value={currency}
@@ -153,11 +200,45 @@ const value=canvas.toDataURL("image/webp",.75);if(!value.startsWith("data:image/
             }}
           />
         </label>
-        <details open={!!plan?.payment||!!plan?.split&&plan.split>1}><summary className="cursor-pointer text-sm font-medium">Split bill &amp; payment method</summary>
-<label className="block mt-3">People sharing the full price, including you<input type="number" min="1" max="100" required defaultValue={split} onChange={e=>divide(Number(e.target.value))}/></label>
-{split>1&&<p className="text-sm my-2">Your share: {formatPrice(Number(price)/split,currency)}. Only this amount counts toward your budget.</p>}
-<div className="flex flex-wrap gap-2 my-3">{["Bank","Card","Virtual dollar card","Wallet","Other"].map(method=><motion.button type="button" whileTap={{scale:.96}} key={method} aria-pressed={payment===method} className="rounded-xl px-3 py-2 text-sm border border-neutral-300 aria-pressed:bg-teal-800 aria-pressed:text-white" onClick={()=>pay(payment===method?undefined:method)}>{method}</motion.button>)}</div></details>
-{!annual && (
+        <details open={!!plan?.payment || (!!plan?.split && plan.split > 1)}>
+          <summary className="cursor-pointer text-sm font-medium">
+            Split bill &amp; payment method
+          </summary>
+          <label className="block mt-3">
+            People sharing the full price, including you
+            <input
+              type="number"
+              min="1"
+              max="100"
+              required
+              defaultValue={split}
+              onChange={(e) => divide(Number(e.target.value))}
+            />
+          </label>
+          {split > 1 && (
+            <p className="text-sm my-2">
+              Your share: {formatPrice(Number(price) / split, currency)}. Only
+              this amount counts toward your budget.
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2 my-3">
+            {methods.map(
+              (method) => (
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  key={method}
+                  aria-pressed={payment === method}
+                  className="rounded-xl px-3 py-2 text-sm border border-neutral-300 aria-pressed:bg-teal-800 aria-pressed:text-white"
+                  onClick={() => pay(payment === method ? undefined : method)}
+                >
+                  {method}
+                </motion.button>
+              ),
+            )}
+          </div>
+        </details>
+        {!annual && (
           <PriceSuggestions
             name={service}
             currency={currency}
@@ -167,7 +248,41 @@ const value=canvas.toDataURL("image/webp",.75);if(!value.startsWith("data:image/
             }}
           />
         )}
-        {!!plan?.history?.length && <details><summary className="cursor-pointer text-sm font-semibold">Price history</summary>{plan.history.slice().reverse().map((h,i)=><p className="flex justify-between text-sm py-1" key={i}>{h.date}<b>{formatPrice(h.price,h.currency)} / {h.annual?"year":"month"}</b></p>)}</details>}<label className="flex gap-2 items-center text-sm"><input className="max-w-4 accent-teal-700" type="checkbox" name="trial" defaultChecked={plan?.trial}/>Free trial &middot; set the first paid date below</label><Compare name={service} currency={currency} price={Number(price)/(annual?12:1)} split={split}/><PlanField date initial={plan?.date ?? dayKey(new Date())} />
+        {!!plan?.history?.length && (
+          <details>
+            <summary className="cursor-pointer text-sm font-semibold">
+              Price history
+            </summary>
+            {plan.history
+              .slice()
+              .reverse()
+              .map((h, i) => (
+                <p className="flex justify-between text-sm py-1" key={i}>
+                  {h.date}
+                  <b>
+                    {formatPrice(h.price, h.currency)} /{" "}
+                    {h.annual ? "year" : "month"}
+                  </b>
+                </p>
+              ))}
+          </details>
+        )}
+        <label className="flex gap-2 items-center text-sm">
+          <input
+            className="max-w-4 accent-teal-700"
+            type="checkbox"
+            name="trial"
+            defaultChecked={plan?.trial}
+          />
+          Free trial &middot; set the first paid date below
+        </label>
+        <Compare
+          name={service}
+          currency={currency}
+          price={Number(price) / (annual ? 12 : 1)}
+          split={split}
+        />
+        <PlanField date initial={plan?.date ?? dayKey(new Date())} />
         {plan && (
           <div className="flex justify-between">
             <button

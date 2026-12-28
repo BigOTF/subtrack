@@ -285,3 +285,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 ### Phase 9.1 - Enter the full price in the editor and choose how many people share it. Totals, CSV price and emails reflect your equal share. Search by payment type. No card credentials or money transfers are involved.
 
 **9.2** With USD plans in an NGN workspace, open Dollar impact for scenarios and changes since the previous distinct quote seen in this browser. Compare catalog prices for supported regions in the editor. Official guides cover Spotify, Netflix and iCloud. Cancelling with a provider is separate from removing a plan.
+
+**9.3** Enable Monthly spending email under Personal settings after verification. The daily authenticated job includes reports on the first UTC day only. Each report separates scheduled charges from monthly commitments in original currencies. The event log prevents repeat acceptance. Run npm test for simulated delivery.

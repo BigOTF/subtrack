@@ -19,6 +19,7 @@ const workspace = z.object({
     name: z.string().trim().min(1).max(32),
     budget: z.number().nonnegative().max(99999999),
     currency: currency.optional(),
+    reports: z.boolean().optional(),
     reduce: z.boolean().optional(),
     reminder: z
       .object({
@@ -60,7 +61,17 @@ const workspace = z.object({
           )
           .max(12)
           .optional(),
-        logo:z.string().max(6000).regex(/^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+=*$/).optional(),split:z.number().int().min(1).max(100).optional(),payment:z.enum(["Bank","Card","Virtual dollar card","Wallet","Other"]).optional(),trial:z.boolean().optional(),id: z.string().min(1).max(64),
+        logo: z
+          .string()
+          .max(6000)
+          .regex(/^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+=*$/)
+          .optional(),
+        split: z.number().int().min(1).max(100).optional(),
+        payment: z
+          .enum(["Bank", "Card", "Virtual dollar card", "Wallet", "Other"])
+          .optional(),
+        trial: z.boolean().optional(),
+        id: z.string().min(1).max(64),
         name: z.string().trim().min(1).max(40),
         category: z.string().trim().min(1).max(30),
         price: z.number().positive().max(99999999),

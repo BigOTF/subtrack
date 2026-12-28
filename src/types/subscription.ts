@@ -1,7 +1,11 @@
 export const currencies = ["NGN", "USD", "GBP", "EUR"] as const;
 export type Currency = (typeof currencies)[number];
 export type Rates = Partial<Record<Currency, { value: number; date: string }>>;
-export type Plan = {split?:number;payment?:string;trial?:boolean;logo?:string;
+export type Plan = {
+  split?: number;
+  payment?: (typeof methods)[number];
+  trial?: boolean;
+  logo?: string;
   history?: {
     date: string;
     price: number;
@@ -21,3 +25,4 @@ export type Snapshot = {
   month: string;
   totals: Partial<Record<Currency, number>>;
 };
+export const methods=["Bank", "Card", "Virtual dollar card", "Wallet", "Other"] as const;
