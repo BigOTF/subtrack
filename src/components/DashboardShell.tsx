@@ -14,7 +14,7 @@ import { Layers, Plus } from "lucide-react";
 import gsap from "gsap";
 import type { Plan } from "@/types/subscription";
 
-import { Commands } from "./Commands";import { Editor } from "@/components/Editor";
+import {Transfer} from "./Transfer"; import { Commands } from "./Commands";import { Editor } from "@/components/Editor";
 
 import { tabs, icons } from "@/constants/navigation";
 const paths = [
@@ -67,7 +67,7 @@ export function DashboardShell({
         profile: preferences,
       });
       open(undefined);
-      toggle(false);
+      toggle(false);return true;
     } catch {
       warn("Changes weren't saved. Please try again.");
     } finally {
@@ -213,7 +213,7 @@ export function DashboardShell({
               budget: profile.budget,
             }}
           >
-            <div className="flex flex-wrap items-center gap-4 text-sm"><Commands paths={paths}/>{removed&&<button className="underline" disabled={busy} onClick={()=>void persist([removed,...plans])}>Undo deletion of {removed.name}</button>}{error&&!settings&&edit===undefined&&<span role="alert">{error}</span>}</div>{loaded ? (
+            <div className="flex flex-wrap items-center gap-4 text-sm"><Commands paths={paths}/><Transfer plans={plans} save={persist} busy={busy}/>{removed&&<button className="underline" disabled={busy} onClick={()=>void persist([removed,...plans])}>Undo deletion of {removed.name}</button>}{error&&!settings&&edit===undefined&&<span role="alert">{error}</span>}</div>{loaded ? (
               children
             ) : (
               <section className="mx-auto max-w-xl rounded-3xl bg-white p-7 text-center sm:p-12">

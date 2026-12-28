@@ -275,3 +275,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **7.3 and 8.1** Open Notifications for seven-day renewals, similar service names and an alert at 80% of a monthly budget. Mark a trial and enter its first paid date. Its eventual cost counts toward commitments. Enable renewal emails in settings for advance trial mail.
 
 **8.2** Press Ctrl or Cmd + K to find services and pages. Use arrow keys and Enter. Undo restores the most recent deletion until reload or another deletion.
+
+**8.3** Download CSV to see the required header. Use ISO dates and true or false fields, one plan per line. Imports append new IDs. Files omit history and images. Keep exports private.
