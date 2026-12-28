@@ -1,3 +1,4 @@
+import { PaymentAction } from "./PaymentAction";
 import { MonthlyChart } from "./MonthlyChart";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, CalendarDays, List } from "lucide-react";
@@ -226,24 +227,40 @@ export function RenewalCalendar({
             </p>
           )}
           {due.map(({ plan, day }) => (
-            <button
+            <div
               key={plan.id}
-              onClick={() => open(plan)}
-              className="flex w-full flex-wrap items-center gap-3 border-t border-black/10 py-3 text-left last:pb-0"
+              className="flex flex-wrap gap-2 items-center border-t border-black/10 py-2"
             >
-              <span className="w-6 text-center font-semibold tabular-nums text-neutral-500">
-                {day}
-              </span>
-              <Brand custom={plan.logo} name={plan.name} />
-              <span className="min-w-0 flex-1 truncate font-semibold">
-                {plan.name}
-                <span className="block text-sm font-normal text-neutral-500">
-                  {plan.annual ? "Yearly" : "Monthly"}
+              <button
+                onClick={() => open(plan)}
+                className="flex min-w-[min(100%,225px)] flex-1 items-center gap-2 py-2 text-left"
+              >
+                <span className="w-6 text-center font-semibold tabular-nums text-neutral-500">
+                  {day}
                 </span>
-              </span>
-              <b className="tabular-nums">{money(plan.price, plan.currency)}</b>
-              <ChevronRight size={16} />
-            </button>
+                <Brand custom={plan.logo} name={plan.name} />
+                <span className="min-w-0 flex-1 truncate font-semibold">
+                  {plan.name}
+                  <span className="block text-sm font-normal text-neutral-500">
+                    {plan.annual ? "Yearly" : "Monthly"}
+                  </span>
+                </span>
+                <b className="tabular-nums">
+                  {money(plan.price, plan.currency)}
+                </b>
+                <ChevronRight size={16} />
+              </button>
+              <PaymentAction
+                bill={{
+                  name: plan.name,
+                  planId: plan.id,
+                  due: dayKey(new Date(y, m, day)),
+                  paid: dayKey(today),
+                  amount: plan.price,
+                  currency: plan.currency ?? "USD",
+                }}
+              />
+            </div>
           ))}
         </aside>
         {complete && (

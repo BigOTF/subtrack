@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import { X, Check, RotateCcw } from "lucide-react";
 import { ProfileFields } from "./ProfileFields";
 export type Profile = {
+  payments?: import("@/types/subscription").Payment[];
   timeline?: import("@/types/subscription").Snapshot[];
   currency?: Currency;
 

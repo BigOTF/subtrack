@@ -33,17 +33,25 @@ export async function GET(request: Request) {
       const { plans, profile } = account.content;
       const events = (
         profile.reminder ? reminderDates(plans, profile.reminder, now) : []
-      ).map(({ plan, due }) => ({
-        due,
-        identifier: plan.id as string | null,
-        email: renewalEmail(
-          plan.trial && due === plan.date
-            ? "Trial ending: " + plan.name
-            : plan.name,
+      )
+        .filter(
+          ({ plan, due }) =>
+            !profile.payments?.some(
+              (r: { planId: string; due: string }) =>
+                r.planId === plan.id && r.due === due,
+            ),
+        )
+        .map(({ plan, due }) => ({
           due,
-          money(plan.price, plan.currency) + " " + (plan.currency ?? "USD"),
-        ),
-      }));
+          identifier: plan.id as string | null,
+          email: renewalEmail(
+            plan.trial && due === plan.date
+              ? "Trial ending: " + plan.name
+              : plan.name,
+            due,
+            money(plan.price, plan.currency) + " " + (plan.currency ?? "USD"),
+          ),
+        }));
       const report = profile.reports && monthlyReport(plans, now);
       if (report) events.push({ ...report, identifier: null });
       for (const { identifier, due, email } of events) {

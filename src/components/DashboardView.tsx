@@ -1,4 +1,5 @@
 "use client";
+import { PaymentHistory } from "./PaymentAction";
 import { RateImpact } from "./RateImpact";
 import { Notifications } from "./Notifications";
 import { Insights } from "./Insights";
@@ -173,6 +174,7 @@ export default function DashboardView({
         />
       )}
       {tab === 2 && <RenewalSwitcher calendar={calendar} toggle={toggle} />}
+      {tab === 2 && !previewNavigate && <PaymentHistory />}
       {tab === 2 && calendar ? (
         <RenewalCalendar rates={rates} complete={!missing.length} />
       ) : (

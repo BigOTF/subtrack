@@ -32,3 +32,12 @@ export const methods = [
   "Wallet",
   "Other",
 ] as const;
+
+export type Payment = {
+  planId: string;
+  name: string;
+  due: string;
+  paid: string;
+  amount: number;
+  currency: Currency;
+};

@@ -11,8 +11,15 @@ export function Notifications({
   now: Date;
   current?: number;
 }) {
-  const { notificationSlot, plans, budget, currency, open, settings } =
-    useDashboard();
+  const {
+    payments = [],
+    notificationSlot,
+    plans,
+    budget,
+    currency,
+    open,
+    settings,
+  } = useDashboard();
   const active = plans.filter((p) => !p.paused);
   const seen = new Set<string>();
   const end = new Date(now);
@@ -24,7 +31,10 @@ export function Notifications({
     const due = dayKey(renewal(p, now));
     const messages = [];
     if (duplicate) messages.push("Possible duplicate");
-    if (due <= dayKey(end))
+    if (
+      due <= dayKey(end) &&
+      !payments.some((r) => r.planId === p.id && r.due === due)
+    )
       messages.push(
         (p.trial && due === p.date ? "Trial ends" : "Renews") + " " + due,
       );

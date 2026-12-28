@@ -7,6 +7,30 @@ import { currencies } from "@/types/subscription";
 const currency = z.enum(currencies);
 const workspace = z.object({
   profile: z.object({
+    payments: z
+      .array(
+        z.object({
+          planId: z.string().min(1).max(64),
+          name: z.string().trim().min(1).max(40),
+          due: z.iso.date(),
+          paid: z.iso
+            .date()
+            .refine(
+              (d) =>
+                d <=
+                new Date(Date.now() + 14 * 3600000).toISOString().slice(0, 10),
+            ),
+          amount: z.number().positive().max(99999999),
+          currency,
+        }),
+      )
+      .max(4000)
+      .refine(
+        (items) =>
+          new Set(items.map((p) => JSON.stringify([p.planId, p.due]))).size ===
+          items.length,
+      )
+      .optional(),
     timeline: z
       .array(
         z.object({

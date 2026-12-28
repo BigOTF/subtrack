@@ -295,3 +295,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Header** The bell opens alerts and shows a count only when needed. Escape or clicking outside dismisses the panel. Header controls retain accessible names without hover text.
 
 **Quick actions** Use the search or transfer icon beside Add subscription. CSV opens a modal with download, upload and confirmation. Run npm run e2e -- charts expansion walkthrough to verify the interactions.
+
+### Phase 10.1 - Open Renewals, choose Calendar, select a month and use Mark paid. Enter the amount and payment date. Find Edit and Undo under Payment history. Records survive plan deletion. A payment suppresses alerts for that service and due date. No bank access or payment processing. The workspace supports up to 4,000 records within its size limit.

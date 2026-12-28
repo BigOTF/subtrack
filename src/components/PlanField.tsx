@@ -26,15 +26,17 @@ const categories = [
 export function PlanField({
   initial,
   date = false,
+  dateLabel = "Billing date",
 }: {
   initial: string;
   date?: boolean;
+  dateLabel?: string;
 }) {
   const [value, set] = useState(initial);
   const [open, toggle] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
-  const label = date ? "Billing date" : "Category";
+  const label = date ? dateLabel : "Category";
   const Icon = date ? CalendarDays : Tag;
   const chosen = new Date(value + "T12:00:00");
   const [month, move] = useState(() => (date ? chosen : new Date()));

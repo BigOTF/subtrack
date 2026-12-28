@@ -76,7 +76,8 @@ export function DashboardShell({
         warn("Your plans changed in another tab. Refresh to see them.");
         return;
       }
-      const deleted = plans.find((p) => !list.some((next) => next.id === p.id));
+      const ids = new Set(list.map((p) => p.id));
+      const deleted = plans.find((p) => !ids.has(p.id));
       if (deleted || list.some((p) => p.id === removed?.id)) undo(deleted);
       setWorkspace({
         ...workspace,
@@ -206,6 +207,11 @@ export function DashboardShell({
               open,
               currency: profile.currency,
               timeline: profile.timeline,
+              payments: profile.payments,
+              savePayments: (payments) =>
+                persist(plans, { ...profile, payments }),
+              busy,
+              failure: error,
 
               settings: () => toggle(true),
               budget: profile.budget,
