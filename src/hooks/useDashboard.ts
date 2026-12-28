@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import type { Plan, Currency } from "@/types/subscription";
 export const DashboardContext = createContext<{
+  notificationSlot?: HTMLDivElement | null;
   plans: Plan[];
   timeline?: import("@/types/subscription").Snapshot[];
   budget?: number;

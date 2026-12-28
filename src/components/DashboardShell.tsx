@@ -34,6 +34,8 @@ export function DashboardShell({
   children: React.ReactNode;
   initial: Awaited<ReturnType<typeof loadWorkspace>>;
 }) {
+  const [notificationSlot, mountNotifications] =
+    useState<HTMLDivElement | null>(null);
   const [light, setLight] = useState(initialLight);
   const IconTheme = light ? Moon : Sun;
   const themeLabel = light ? "Switch to dark mode" : "Switch to light mode";
@@ -146,7 +148,7 @@ export function DashboardShell({
                       "relative flex flex-col items-center gap-1.5 rounded-full px-1 py-2 text-[13px] font-semibold sm:flex-row sm:px-3 sm:text-base " +
                       (tab === i
                         ? "text-[#101414]"
-                        : "text-neutral-300 hover:text-white group-data-[light=true]/shell:text-slate-700")
+                        : "text-neutral-300 group-data-[light=true]/shell:text-slate-700")
                     }
                   >
                     {tab === i && (
@@ -161,11 +163,11 @@ export function DashboardShell({
                 );
               })}
             </nav>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0 sm:gap-1">
               <motion.button
                 key={themeLabel}
                 aria-label={themeLabel}
-                title={themeLabel}
+
                 whileTap={{ scale: 0.9 }}
                 initial={{ rotate: -25 }}
                 animate={{ rotate: 0 }}
@@ -180,6 +182,7 @@ export function DashboardShell({
               >
                 <IconTheme size={19} />
               </motion.button>
+              <div ref={mountNotifications} />
               <AccountMenu name={profile.name} email={initial.email} />
               <button
                 aria-label="Workspace settings"
@@ -221,6 +224,7 @@ export function DashboardShell({
           </div>
           <DashboardContext.Provider
             value={{
+              notificationSlot,
               plans,
               open,
               currency: profile.currency,

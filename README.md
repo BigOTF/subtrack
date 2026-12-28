@@ -291,3 +291,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **7–9 release checks** Run npm run check, npm test, npm run e2e and npm run build. Tests cover CSV escaping, historical totals, exchange scenarios, undo, opt-in and shared trials. After release run node src/tests/production.mjs for public checks including manifest and icons.
 
 **Dashboard charts** Select a month by touch or keyboard to read its amount. Overview supports 6 and 12 months. Selecting a forecast month changes the renewal calendar. Grey months have no available data.
+
+**Header** The bell opens alerts and shows a count only when needed. Escape or clicking outside dismisses the panel. Header controls retain accessible names without hover text.

@@ -229,7 +229,7 @@ export function RenewalCalendar({
             <button
               key={plan.id}
               onClick={() => open(plan)}
-              className="flex w-full flex-wrap items-center gap-3 border-t border-black/10 py-3 text-left last:pb-0 hover:text-teal-800"
+              className="flex w-full flex-wrap items-center gap-3 border-t border-black/10 py-3 text-left last:pb-0"
             >
               <span className="w-6 text-center font-semibold tabular-nums text-neutral-500">
                 {day}
