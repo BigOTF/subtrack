@@ -1,4 +1,4 @@
-﻿# Subtrack
+# Subtrack
 
 [Live site](https://subtrack-tawny.vercel.app) | [Account](https://subtrack-tawny.vercel.app/account)
 
@@ -14,11 +14,9 @@ Subtrack helps people who pay subscriptions in different currencies answer two q
 
 For example, a yearly USD 120 plan adds USD 10 to the monthly estimate. The renewal calendar shows USD 120 when the bill comes due. Recording USD 118 after a discount changes only the payment history. Set the display currency to NGN to compare amounts at the current reference rate.
 
-![Sample dashboard comparing six months of estimates and payments](docs/dashboard-1440.png)
-
 The screenshots use synthetic data. The public demo supports savings simulations. Sign in to record payments and keep personal history.
 
-[Desktop dashboard](docs/dashboard-1440.png) | [Mobile dashboard](docs/dashboard-390.png) | [Savings](docs/savings-1440.png) | [Neon configuration](#neon-account-setup)
+[Savings](docs/savings-1440.png) | [Neon configuration](#neon-account-setup)
 
 Run npm ci, then npm run dev. Use Explore demo for the walkthrough. The source archive contains tracked files only. See the release notes below for hosting status.
 

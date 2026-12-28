@@ -19,6 +19,6 @@ Explain three product decisions in plain language.
 
 Tech stack - Next.js App Router, TypeScript, Tailwind CSS, Recharts, Framer Motion, GSAP, Neon PostgreSQL, Neon Auth and Vercel. Mention Playwright for browser testing.
 
-Use the supplied Subtrack screenshots as local assets. Lead with dashboard-1440.png and use dashboard-390.png on phones. Include payments.png and forecast.png as supporting details if the layout allows. Keep their aspect ratios and provide meaningful alt text. If the images are missing, capture the public demo in desktop and mobile viewports. Never use private account data. Link 'Try demo' to the demo URL. Hide the source button because the repository is private.
+Use the supplied Subtrack screenshots as local assets. Lead with savings-1440.png and use savings-390.png on phones. Include payments.png and forecast.png as supporting details if the layout allows. Keep their aspect ratios and provide meaningful alt text. If the images are missing, capture the public demo in desktop and mobile viewports. Never use private account data. Link 'Try demo' to the demo URL. Hide the source button because the repository is private.
 
 Keep the page responsive and keyboard accessible, respect reduced motion, and match the existing portfolio theme. Do not invent user numbers, testimonials, performance scores, bank integrations or payment processing. Verify the links and check phone and desktop layouts. Report changed files and test results.
