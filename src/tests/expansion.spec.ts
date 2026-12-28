@@ -54,8 +54,8 @@ test("empty workspace imports and edits a shared trial", async ({ page }) => {
   await page.getByText("Add 1 plan").click();
   await expect(page.getByText("Add 1 plan")).toHaveCount(0);
   await expect(page.getByText("Spotify").first()).toBeVisible();
-  await page.getByText("Spending trends").click();
-  await page.getByText("12 months").click();
+  await expect(page.getByRole("heading",{name:"Spending trends"})).toBeVisible();
+  await page.getByText("12 months").click();await expect(page.locator(".recharts-bar-rectangle").first()).toBeVisible();
   await page.keyboard.press("Control+k");
   await page.getByLabel("Find plan or page").fill("spotify");
   await page.keyboard.press("Enter");

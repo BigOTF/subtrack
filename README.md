@@ -289,3 +289,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **9.3** Enable Monthly spending email under Personal settings after verification. The daily authenticated job includes reports on the first UTC day only. Each report separates scheduled charges from monthly commitments in original currencies. The event log prevents repeat acceptance. Run npm test for simulated delivery.
 
 **7–9 release checks** Run npm run check, npm test, npm run e2e and npm run build. Tests cover CSV escaping, historical totals, exchange scenarios, undo, opt-in and shared trials. After release run node src/tests/production.mjs for public checks including manifest and icons.
+
+**Dashboard charts** Select a month by touch or keyboard to read its amount. Overview supports 6 and 12 months. Selecting a forecast month changes the renewal calendar. Grey months have no available data.

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { MonthlyChart } from "./MonthlyChart";
 import { useDashboard } from "@/hooks/useDashboard";
 import type { Rates } from "@/types/subscription";
 import { dayKey, money } from "@/utils/billing";
@@ -31,95 +31,68 @@ export function Insights({
         0,
       );
     return {
+      date,
       month,
       label: date.toLocaleString("en", { month: "short" }),
       value,
     };
   });
-  const max = Math.max(
-    1,
-    ...values.map((v) => v.value).filter(Number.isFinite),
-  );
   const idx = length - offset - 1,
     point = values[idx],
     delta = point.value - values[idx - 1]?.value;
   const format = (n: number) =>
     Number.isFinite(n) ? money(n, currency) : "Unavailable";
-  const [expanded, expand] = useState(false);
   return (
-    <details
-      onToggle={(event) => expand(event.currentTarget.open)}
-      className="rounded-3xl bg-white border border-black/10 p-5"
-    >
-      <summary className="cursor-pointer font-semibold">
-        Spending trends{" "}
-        <span className="ml-2 text-sm text-teal-800">
-          {Number.isFinite(delta) && !offset
-            ? (delta > 0 ? "+" : "") + format(delta) + " vs last month"
-            : ""}
+    <section className="min-w-0 rounded-3xl border border-black/10 bg-white p-5 shadow-sm sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-semibold tracking-tight">
+          Spending trends
+        </h2>
+        <div className="flex rounded-full bg-slate-100 p-1">
+          {[6, 12].map((n) => (
+            <button
+              key={n}
+              aria-pressed={length === n}
+              className="rounded-full px-3 py-2 text-sm font-medium aria-pressed:bg-white aria-pressed:shadow-sm aria-pressed:text-teal-900"
+              onClick={() => {
+                setLength(n);
+                select(0);
+              }}
+            >
+              {n} months
+            </button>
+          ))}
+        </div>
+      </div>
+      <div
+        aria-live="polite"
+        className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1"
+      >
+        <strong className="text-2xl tracking-tight tabular-nums">
+          {format(point.value)}
+        </strong>
+        <span className="text-sm text-slate-600">
+          {point.date.toLocaleString("en", { month: "long", year: "numeric" })}
         </span>
-      </summary>
-      {expanded && (
-        <>
-          <div className="mt-5 flex flex-wrap justify-between gap-3">
-            <div aria-live="polite">
-              {point.month} <b>{format(point.value)}</b>
-              <p className="text-sm">
-                {Number.isFinite(delta)
-                  ? (delta > 0 ? "+" : "") +
-                    format(delta) +
-                    " vs previous month"
-                  : ""}
-              </p>
-            </div>
-            <div>
-              {[6, 12].map((n) => (
-                <button
-                  key={n}
-                  className={
-                    "rounded-full px-3 py-2 text-sm " +
-                    (length === n ? "bg-teal-800 text-white" : "")
-                  }
-                  onClick={() => {
-                    setLength(n);
-                    select(0);
-                  }}
-                >
-                  {n} months
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="mt-4 flex h-36 gap-1">
-            {values.map(({ month, label, value }, i) => (
-              <button
-                key={month}
-                aria-label={month + " " + format(value)}
-                onClick={() => select(length - i - 1)}
-                className="flex min-w-0 flex-1 flex-col items-center justify-end gap-2 rounded-lg text-xs hover:bg-teal-50"
-              >
-                <motion.span
-                  animate={{
-                    height: Number.isFinite(value)
-                      ? Math.max(2, (105 * value) / max)
-                      : 0,
-                  }}
-                  className={
-                    "w-full max-w-12 rounded-t-md " +
-                    (idx === i ? "bg-teal-800" : "bg-teal-300")
-                  }
-                />
-                {!Number.isFinite(value) && "?"}
-                <span>{length === 12 ? label[0] : label}</span>
-              </button>
-            ))}
-          </div>
-          <p className="mt-4 text-xs text-neutral-600">
-            Monthly commitments at current exchange rates. Unchanged months
-            carry forward. ? means no record or missing rate.
-          </p>
-        </>
-      )}
-    </details>
+        {Number.isFinite(delta) && (
+          <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-900">
+            {delta > 0 ? "+" : ""}
+            {format(delta)} vs previous month
+          </span>
+        )}
+      </div>
+      <MonthlyChart
+        points={values}
+        currency={currency}
+        index={idx}
+        choose={(i) => select(length - i - 1)}
+      />
+      <p className="mt-3 text-sm text-slate-600">
+        Monthly commitments in {currency} at current rates.
+        {values.some((v) => !Number.isFinite(v.value))
+          ? " Grey dates have no available data."
+          : ""}
+      </p>
+    </section>
   );
 }

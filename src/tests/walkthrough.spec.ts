@@ -6,7 +6,7 @@ for (const width of [390, 1440]) {
     await expect(
       page.getByText("Monthly spend", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("$145.95")).toBeVisible();
+    await expect(page.getByText("$145.95").first()).toBeVisible();
     await page.screenshot({
       path: test.info().outputPath("dashboard-" + width + ".png"),
       animations: "disabled",

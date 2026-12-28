@@ -1,3 +1,4 @@
+import { MonthlyChart } from "./MonthlyChart";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, CalendarDays, List } from "lucide-react";
 import { motion } from "framer-motion";
@@ -74,7 +75,7 @@ export function RenewalCalendar({
     const month = new Date(y, m + i, 1);
     return { month, amount: cashFlow(included, month).scheduled };
   });
-  const peak = Math.max(0.01, ...forecast.map((f) => f.amount));
+
   const monthName = start.toLocaleDateString("en-US", {
     month: "long",
     year: "numeric",
@@ -247,42 +248,24 @@ export function RenewalCalendar({
         </aside>
         {complete && (
           <section className={card}>
-            <h3 className="font-bold">Projected cash flow</h3>
-            <div className="mt-4 grid grid-cols-6 gap-1 sm:gap-3">
-              {forecast.map(({ month, amount }, i) => {
-                const name = month.toLocaleDateString("en-US", {
-                  month: "short",
-                });
-                return (
-                  <button
-                    key={i}
-                    title={money(amount, currency)}
-                    aria-label={name + " " + money(amount, currency)}
-                    onClick={() => move(i)}
-                    className="group flex min-w-0 flex-col items-center gap-1 text-xs"
-                  >
-                    <span className="text-neutral-600">
-                      {amount.toLocaleString("en-US", {
-                        notation: "compact",
-                        maximumFractionDigits: 1,
-                      })}
-                    </span>
-                    <span className="flex h-14 w-full items-end">
-                      <motion.span
-                        animate={{ height: (100 * amount) / peak + "%" }}
-                        className={
-                          "mx-auto w-3/4 rounded-t-md group-hover:bg-teal-600 " +
-                          (i ? "bg-teal-200" : "bg-teal-900")
-                        }
-                      />
-                    </span>
-                    <span className="w-full border-t border-black/10 pt-2 font-semibold">
-                      {name}
-                    </span>
-                  </button>
-                );
-              })}
+            <h3 className="text-lg font-semibold tracking-tight">
+              Projected cash flow
+            </h3>
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-3">
+              <strong className="text-2xl tabular-nums">
+                {money(scheduled, currency)}
+              </strong>
+              <span className="text-sm text-slate-600">{monthName}</span>
             </div>
+            <MonthlyChart
+              points={forecast.map(({ month, amount }) => ({
+                date: month,
+                value: amount,
+              }))}
+              index={0}
+              choose={move}
+              currency={currency}
+            />
             <p className="mt-4 text-sm text-neutral-600">
               Monthly average {money(average, currency)}
               {budget > 0 && <> &middot; Budget {money(budget, currency)}</>}
