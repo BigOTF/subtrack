@@ -1,0 +1,24 @@
+Add Subtrack as a featured project in my existing portfolio. Inspect the repository first. Follow its current design, project data model, routing, typography and component patterns. Keep all existing projects. Implement the change and run the available checks.
+
+Project name - Subtrack
+Role - Olamide Olorunfemi, full-stack developer
+Category - Personal finance / SaaS
+Live app - https://subtrack-tawny.vercel.app
+Interactive demo - https://subtrack-tawny.vercel.app/#demo
+
+Card copy
+Track subscriptions in naira and foreign currencies, see upcoming renewals and compare recorded payments with monthly estimates.
+
+Case study
+Open with a practical question. What will my subscriptions cost in naira this month if some bills are in dollars and one renews annually?
+
+Explain three product decisions in plain language.
+1. Preserve the original billing currency and use dated CBN reference rates for estimates. When exchange rates are unavailable, keep the original amounts visible.
+2. Spread a yearly plan over twelve months for budgeting and show the full renewal in the cash flow forecast. Show recorded payments separately so users can compare what they paid with their estimate.
+3. Let visitors try savings scenarios using sample data. Signed-in users can track their own plans and opt into email reminders.
+
+Tech stack - Next.js App Router, TypeScript, Tailwind CSS, Recharts, Framer Motion, GSAP, Neon PostgreSQL, Neon Auth and Vercel. Mention Playwright for browser testing.
+
+Use the supplied Subtrack screenshots as local assets. Lead with dashboard-1440.png and use dashboard-390.png on phones. Include payments.png and forecast.png as supporting details if the layout allows. Keep their aspect ratios and provide meaningful alt text. If the images are missing, capture the public demo in desktop and mobile viewports. Never use private account data. Link 'Try demo' to the demo URL. Hide the source button because the repository is private.
+
+Keep the page responsive and keyboard accessible, respect reduced motion, and match the existing portfolio theme. Do not invent user numbers, testimonials, performance scores, bank integrations or payment processing. Verify the links and check phone and desktop layouts. Report changed files and test results.

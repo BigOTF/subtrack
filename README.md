@@ -8,6 +8,16 @@ A personal subscription planner built with Next.js App Router and strict TypeScr
 
 ## Portfolio walkthrough
 
+[Try the interactive demo](https://subtrack-tawny.vercel.app/#demo) | [Portfolio prompt](docs/portfolio-prompt.txt) | [Payment comparison](docs/payments.png) | [Renewal forecast](docs/forecast.png)
+
+Subtrack helps people who pay subscriptions in different currencies answer two questions. How much should I set aside each month? How much did I actually pay?
+
+For example, a yearly USD 120 plan adds USD 10 to the monthly estimate. The renewal calendar shows USD 120 when the bill comes due. Recording USD 118 after a discount changes only the payment history. Set the display currency to NGN to compare amounts at the current reference rate.
+
+![Sample dashboard comparing six months of estimates and payments](docs/dashboard-1440.png)
+
+The screenshots use synthetic data. The public demo supports savings simulations. Sign in to record payments and keep personal history.
+
 [Desktop dashboard](docs/dashboard-1440.png) | [Mobile dashboard](docs/dashboard-390.png) | [Savings](docs/savings-1440.png) | [Neon configuration](#neon-account-setup)
 
 Run npm ci, then npm run dev. Use Explore demo for the walkthrough. The source archive contains tracked files only. See the release notes below for hosting status.
@@ -49,7 +59,7 @@ The portfolio goal is a two-minute demo. A visitor should be able to see what th
 | `1097abd` | Overview, Subscriptions, Renewals and Savings views | `src/app/page.tsx`, `src/components/Breakdown.tsx` |
 | `0fc5f07` | Scroll progress, back-to-top control and three billing tests | `src/components/ScrollProgress.tsx`, `src/tests` |
 
-The landing page at `/` opens the demo or personal workspace. The dashboard views have separate URLs. Renewals shows the next charge per active plan. The category chart shows current monthly equivalents. Run npm run e2e for the Edge regression suite. Cross-browser and physical-device testing remain pending.
+The landing page at `/` opens the demo or personal workspace. The dashboard views have separate URLs. Renewals shows the next charge per active plan. The category chart shows current monthly equivalents. Run npm run e2e for the Edge regression suite. Phase 10 covers Edge, Firefox and WebKit with emulated phone widths. Physical-device checks remain pending.
 
 ### Proposed frontend milestones
 
@@ -301,3 +311,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **10.2** Select a month on Overview to compare recorded payments with the monthly estimate. Records are grouped by payment date, with current CBN quotes used for conversions. Unrecorded payments are unknown. The comparison is not proof of savings. Run npm test and npm run e2e -- payments.
 
 **10.3** Recharts loads on demand and payment history opens in groups of 20. Install Edge and run npx playwright install firefox webkit. Set SUBTRACK_ENGINE to all and run npm run e2e -- accessibility charts payments walkthrough for three browser engines. Unset it for the default Edge suite. Axe scans the dashboard and payment dialog. Phone widths use emulation. Portfolio walkthroughs use synthetic payment history.
+
+**10.4** The docs folder includes sample desktop and phone screenshots, payment and forecast charts and portfolio-prompt.txt. Use the live demo as the public link. The private repository link is intentionally omitted from the portfolio prompt.
