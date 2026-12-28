@@ -14,7 +14,7 @@ import { Layers, Plus } from "lucide-react";
 import gsap from "gsap";
 import type { Plan } from "@/types/subscription";
 
-import { Editor } from "@/components/Editor";
+import { Commands } from "./Commands";import { Editor } from "@/components/Editor";
 
 import { tabs, icons } from "@/constants/navigation";
 const paths = [
@@ -42,7 +42,7 @@ export function DashboardShell({
     initial.version === 0 ? null : undefined,
   );
   const [settings, toggle] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [removed,undo]=useState<Plan>();const [busy, setBusy] = useState(false);
   const [error, warn] = useState("");
   async function persist(list: Plan[], preferences: Profile = profile) {
     if (busy) return;
@@ -60,7 +60,7 @@ export function DashboardShell({
         warn("Your plans changed in another tab. Refresh to see them.");
         return;
       }
-      setWorkspace({
+      const deleted=plans.find(p=>!list.some(next=>next.id===p.id));if(deleted||list.some(p=>p.id===removed?.id))undo(deleted);setWorkspace({
         ...workspace,
         version,
         plans: list,
@@ -213,7 +213,7 @@ export function DashboardShell({
               budget: profile.budget,
             }}
           >
-            {loaded ? (
+            <div className="flex flex-wrap items-center gap-4 text-sm"><Commands paths={paths}/>{removed&&<button className="underline" disabled={busy} onClick={()=>void persist([removed,...plans])}>Undo deletion of {removed.name}</button>}{error&&!settings&&edit===undefined&&<span role="alert">{error}</span>}</div>{loaded ? (
               children
             ) : (
               <section className="mx-auto max-w-xl rounded-3xl bg-white p-7 text-center sm:p-12">
