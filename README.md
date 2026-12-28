@@ -279,3 +279,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **8.3** Download CSV to see the required header. Use ISO dates and true or false fields, one plan per line. Imports append new IDs. Files omit history and images. Keep exports private.
 
 **8.4** Expand Custom logo in the editor. Choose a PNG, JPEG or WebP up to 2 MB. Only a small locally rendered WebP thumbnail is stored with the plan.
+
+**8.5** Use Install or Add to Home Screen in a supported browser over HTTPS. Installed launches open the dashboard. A connection is required. The worker never caches private routes. Loading rows respect reduced motion.
