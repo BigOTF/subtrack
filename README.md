@@ -254,7 +254,7 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 
 **Branded reminders** The production email uses the deployment domain for View renewals. Both HTML and plain text include the original amount. The template test covers escaped service names.
 
-**Account recovery** Use Forgot password or Verify email on /account. Neon sends recovery links to /account and verification links to /dashboard. Unverified members can also request a link in Account details. Allow the deployment origin in Neon. Dashboard branding returns to Overview.
+**Account recovery** Use Forgot password or Verify email on /account. Neon sends recovery links to /account and verification codes to your email. Unverified members can also request a link in Account details. Allow the deployment origin in Neon. Dashboard branding returns to Overview.
 
 **Live isolation** Two approved Gmail aliases signed up in separate Edge contexts. Each saved one unique test bill, reloaded and saw only its own bill. Both bills were removed and sessions signed out. The two test identities remain in Neon. The opt-in isolation-live.mjs script creates new users on localhost port 3000.
 
@@ -262,6 +262,8 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 
 **Sharing** The landing page has an [Open Graph preview](docs/share.png), Twitter card, sitemap and robots policy. Account and dashboard metadata request no indexing. The production build passed.
 
-**Production checks** Vercel serves https://subtrack-tawny.vercel.app. Run node src/tests/production.mjs to check the mobile preview, sharing image, sitemap, cron authorization, anonymous session and recovery origin. Add the exact HTTPS origin in Neon trusted domains if INVALID_REDIRECT_URL appears. Confirm the first scheduled run in the Vercel Cron Jobs view. The upload uses the Vercel deployment API and is not linked to a Git remote.
+**Production checks** Vercel serves https://subtrack-tawny.vercel.app. Run node src/tests/production.mjs to check the mobile preview, sharing image, sitemap, cron authorization, anonymous session and recovery origin. Add the exact HTTPS origin in Neon trusted domains if INVALID_REDIRECT_URL appears. Confirm the first scheduled run in the Vercel Cron Jobs view. Release from [BigOTF/subtrack](https://github.com/BigOTF/subtrack) on main. Push commits to origin and confirm the same Git SHA in Vercel. Keep production secrets in Vercel settings.
 
 **Verification codes** In Workspace settings choose Send verification code and enter the latest code. Neon handles verification separately from Gmail renewal messages. The production build and simulated recovery and invalid-code checks passed.
+
+**Release workflow** Use the private GitHub repository as the source for Vercel deployments. Run the production smoke test after the live alias updates.
