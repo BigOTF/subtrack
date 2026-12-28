@@ -177,7 +177,7 @@ export function RenewalCalendar({
               filter(true);
             }}
           >
-            <Brand name={next.plan.name} />
+            <Brand custom={next.plan.logo} name={next.plan.name} />
             <span className="min-w-0">
               <span className="text-sm font-medium">
                 Next payment &middot;{" "}
@@ -233,7 +233,7 @@ export function RenewalCalendar({
               <span className="w-6 text-center font-semibold tabular-nums text-neutral-500">
                 {day}
               </span>
-              <Brand name={plan.name} />
+              <Brand custom={plan.logo} name={plan.name} />
               <span className="min-w-0 flex-1 truncate font-semibold">
                 {plan.name}
                 <span className="block text-sm font-normal text-neutral-500">

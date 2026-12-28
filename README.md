@@ -277,3 +277,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **8.2** Press Ctrl or Cmd + K to find services and pages. Use arrow keys and Enter. Undo restores the most recent deletion until reload or another deletion.
 
 **8.3** Download CSV to see the required header. Use ISO dates and true or false fields, one plan per line. Imports append new IDs. Files omit history and images. Keep exports private.
+
+**8.4** Expand Custom logo in the editor. Choose a PNG, JPEG or WebP up to 2 MB. Only a small locally rendered WebP thumbnail is stored with the plan.

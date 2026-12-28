@@ -260,7 +260,7 @@ export default function DashboardView({
                     }
                   >
                     <span className="flex min-w-0 items-center gap-3">
-                      <Brand name={p.name} />
+                      <Brand custom={p.logo} name={p.name} />
                       <span className="min-w-0">
                         <b className="block truncate">{p.name}</b>
                         <span className="hidden truncate text-sm text-neutral-600 sm:block">

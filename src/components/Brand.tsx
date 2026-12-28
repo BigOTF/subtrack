@@ -1,5 +1,5 @@
 import { logos, serviceIndex } from "@/constants/services";
-export function Brand({ name }: { name: string }) {
+export function Brand({ name,custom }: { name: string;custom?:string }) {if(custom)return <span aria-hidden="true" className="size-10 shrink-0 rounded-xl bg-center bg-contain bg-no-repeat" style={{backgroundImage:"url("+custom+")"}}/>;
   const i = serviceIndex(name);
   const logo = logos[i];
   return (

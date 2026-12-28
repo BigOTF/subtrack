@@ -60,7 +60,7 @@ const workspace = z.object({
           )
           .max(12)
           .optional(),
-        trial:z.boolean().optional(),id: z.string().min(1).max(64),
+        logo:z.string().max(6000).regex(/^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+=*$/).optional(),trial:z.boolean().optional(),id: z.string().min(1).max(64),
         name: z.string().trim().min(1).max(40),
         category: z.string().trim().min(1).max(30),
         price: z.number().positive().max(99999999),

@@ -52,7 +52,7 @@ export function DashboardShell({
       const tracked = record(plans, list, profile.timeline);
       list = tracked.plans;
       preferences = { ...preferences, timeline: tracked.timeline };
-      const version = await storeWorkspace(initial.owner, workspace.version, {
+      if(new Blob([JSON.stringify({plans:list,profile:preferences})]).size>850000){warn("Workspace full. Remove custom logos or reduce the import.");return}const version = await storeWorkspace(initial.owner, workspace.version, {
         plans: list,
         profile: preferences,
       });

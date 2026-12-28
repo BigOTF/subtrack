@@ -36,7 +36,7 @@ export function Editor({
     if (suggested) setPrice("");
     mark(false);
   }
-  const [service, setService] = useState(plan?.name ?? "");
+  const [logo,setLogo]=useState(plan?.logo);const [logoError,logoWarn]=useState("");const [service, setService] = useState(plan?.name ?? "");
 
   const [annual, cycle] = useState(plan?.annual ?? false);
   const [paused, pause] = useState(plan?.paused ?? false);
@@ -52,7 +52,7 @@ export function Editor({
           e.preventDefault();
           setDeleting(false);
           const data = new FormData(e.currentTarget);
-          save({trial:data.has("trial"),
+          save({logo,trial:data.has("trial"),
             currency,
             id: plan?.id ?? crypto.randomUUID(),
             name: String(data.get("name")).trim(),
@@ -73,7 +73,7 @@ export function Editor({
         <label>
           Service
           <div className="flex items-center gap-2">
-            <Brand name={service} />
+            <Brand custom={logo} name={service} />
             <input
               onChange={(e) => {
                 clearSuggestion();
@@ -88,7 +88,17 @@ export function Editor({
             />
           </div>
         </label>
-        <PlanField initial={plan?.category || "Other"} />
+        <details><summary className="cursor-pointer text-sm">Custom logo</summary><input type="file" aria-label="Choose logo" accept="image/jpeg,image/png,image/webp" onChange={async e=>{
+const f=e.target.files?.[0];if(!f)return;logoWarn("");
+try{
+if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>2000000)throw Error();
+const bitmap=await createImageBitmap(f);
+const canvas=document.createElement("canvas");canvas.width=canvas.height=64;
+const size=Math.min(64/bitmap.width,64/bitmap.height),w=bitmap.width*size,h=bitmap.height*size;
+canvas.getContext("2d")!.drawImage(bitmap,(64-w)/2,(64-h)/2,w,h);bitmap.close();
+const value=canvas.toDataURL("image/webp",.75);if(!value.startsWith("data:image/webp;")||value.length>6000)throw Error();setLogo(value)
+}catch{logoWarn("Choose a smaller PNG, JPEG or WebP under 2 MB.")}
+}}/>{logoError&&<p role="alert">{logoError}</p>}{logo&&<button type="button" onClick={()=>setLogo(undefined)}>Remove logo</button>}</details><PlanField initial={plan?.category || "Other"} />
         <CurrencyPicker
           label="Billing currency"
           value={currency}
