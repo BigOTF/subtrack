@@ -80,6 +80,7 @@ export async function loadWorkspace() {
     ...data,
     owner: user.id,
     email: user.email,
+    needsVerification: !user.emailVerified,
     reminderStatus: !user.emailVerified
       ? "Verify your account email to receive reminders."
       : gmailConfig() && process.env.CRON_SECRET

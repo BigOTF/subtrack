@@ -1,4 +1,5 @@
 "use client";
+import { EmailVerification } from "./EmailVerification";
 import { useState } from "react";
 import { createAuthClient } from "@neondatabase/auth/next";
 const client = createAuthClient();
@@ -40,17 +41,11 @@ export function AccountForm({
         password: String(data.get("password")),
         callbackURL: location.origin + "/dashboard",
       };
-      if (stage === "forgot" || stage === "verify") {
-        const result =
-          stage === "forgot"
-            ? await client.requestPasswordReset({
-                email: credentials.email,
-                redirectTo: location.origin + "/account",
-              })
-            : await client.sendVerificationEmail({
-                email: credentials.email,
-                callbackURL: credentials.callbackURL,
-              });
+      if (stage === "forgot") {
+        const result = await client.requestPasswordReset({
+          email: credentials.email,
+          redirectTo: location.origin + "/account",
+        });
         show(
           result.error?.status === 429
             ? "Please wait before trying again."
@@ -98,6 +93,14 @@ export function AccountForm({
       pending(false);
     }
   }
+  if (stage === "verify")
+    return (
+      <div className="mt-6 grid gap-4">
+        <h1 className="text-3xl font-semibold">Verify email</h1>
+        <EmailVerification />
+        <button onClick={() => switchTo("login")}>Back to sign in</button>
+      </div>
+    );
   return (
     <form
       onSubmit={(e) => {

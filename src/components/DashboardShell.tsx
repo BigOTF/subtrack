@@ -228,6 +228,7 @@ export function DashboardShell({
         </main>
         {settings && (
           <Settings
+            needsVerification={initial.needsVerification}
             reminderStatus={initial.reminderStatus}
             email={initial.email}
             profile={profile}

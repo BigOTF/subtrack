@@ -38,7 +38,11 @@ test("recovery links and verification use Neon routes", async ({ page }) => {
   test.skip(!!(await page.getByText("Sign-in unavailable").count()));
   for (const [name, submit, path] of [
     ["Forgot password?", "Send reset link", "request-password-reset"],
-    ["Verify email", "Resend verification email", "send-verification-email"],
+    [
+      "Verify email",
+      "Send verification code",
+      "email-otp/send-verification-otp",
+    ],
   ]) {
     await page.route("**/api/auth/" + path + "*", (r) =>
       r.fulfill({ json: { status: true } }),
@@ -49,8 +53,21 @@ test("recovery links and verification use Neon routes", async ({ page }) => {
       .fill("demo@example.invalid");
     await page.getByRole("button", { name: submit }).click();
     await expect(page.getByRole("status").first()).toContainText(
-      "check your email",
+      /check your email|Check your inbox/,
     );
+    if (name === "Verify email") {
+      await page.route("**/api/auth/email-otp/verify-email*", (r) =>
+        r.fulfill({
+          status: 400,
+          json: { code: "INVALID_OTP", message: "Invalid code" },
+        }),
+      );
+      await page.getByLabel("Verification code").fill("123456");
+      await page
+        .getByRole("button", { name: "Verify email", exact: true })
+        .click();
+      await expect(page.getByText(/invalid or expired/)).toBeVisible();
+    }
     await page.getByText("Back to sign in").click();
   }
   await page.route("**/api/auth/reset-password*", (r) =>

@@ -263,3 +263,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **Sharing** The landing page has an [Open Graph preview](docs/share.png), Twitter card, sitemap and robots policy. Account and dashboard metadata request no indexing. The production build passed.
 
 **Production checks** Vercel serves https://subtrack-tawny.vercel.app. Run node src/tests/production.mjs to check the mobile preview, sharing image, sitemap, cron authorization, anonymous session and recovery origin. Add the exact HTTPS origin in Neon trusted domains if INVALID_REDIRECT_URL appears. Confirm the first scheduled run in the Vercel Cron Jobs view. The upload uses the Vercel deployment API and is not linked to a Git remote.
+
+**Verification codes** In Workspace settings choose Send verification code and enter the latest code. Neon handles verification separately from Gmail renewal messages. The production build and simulated recovery and invalid-code checks passed.

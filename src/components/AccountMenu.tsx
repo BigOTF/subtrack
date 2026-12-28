@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, LogOut, UserRound, X } from "lucide-react";
 import { createAuthClient } from "@neondatabase/auth/next";
 import { ActionSpinner, ActionMessage } from "./ActionFeedback";
+import { EmailVerification } from "./EmailVerification";
 import { Modal } from "./Modal";
 const client = createAuthClient();
 export function AccountMenu({ name, email }: { name: string; email: string }) {
@@ -231,31 +232,7 @@ export function LandingAccount() {
 
 function Verification({ email }: { email: string }) {
   const { data } = client.useSession();
-  const [note, set] = useState("");
-  if (!data?.user || data.user.emailVerified) return null;
-  return (
-    <button
-      className="text-sm text-teal-800 underline"
-      type="button"
-      disabled={!!note}
-      onClick={async () => {
-        set("Requesting link...");
-        try {
-          const r = await client.sendVerificationEmail({
-            email,
-            callbackURL: location.origin + "/dashboard",
-          });
-          set(
-            r.error
-              ? "Could not send. Reopen details to retry."
-              : "Check your inbox for a verification link.",
-          );
-        } catch {
-          set("Could not send. Reopen details to retry.");
-        }
-      }}
-    >
-      {note || "Send verification link"}
-    </button>
-  );
+  return data?.user && !data.user.emailVerified ? (
+    <EmailVerification email={email} />
+  ) : null;
 }

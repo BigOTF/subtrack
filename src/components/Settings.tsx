@@ -1,3 +1,4 @@
+import { EmailVerification } from "./EmailVerification";
 import { ReminderFields } from "./ReminderFields";
 import { type Currency } from "@/types/subscription";
 
@@ -17,6 +18,7 @@ export type Profile = {
 };
 export function Settings({
   email,
+  needsVerification,
   reminderStatus,
   profile,
   save,
@@ -26,6 +28,7 @@ export function Settings({
   reset,
 }: {
   email: string;
+  needsVerification?: boolean;
   reminderStatus: string;
   profile: Profile;
   save: (p: Profile) => void;
@@ -78,6 +81,7 @@ export function Settings({
           value={reminder}
           change={update}
         />
+        {needsVerification && <EmailVerification email={email} />}
         <button
           role="switch"
           type="button"
