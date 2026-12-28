@@ -281,3 +281,5 @@ Open Workspace settings using the sliders icon beside the workspace link. The bu
 **8.4** Expand Custom logo in the editor. Choose a PNG, JPEG or WebP up to 2 MB. Only a small locally rendered WebP thumbnail is stored with the plan.
 
 **8.5** Use Install or Add to Home Screen in a supported browser over HTTPS. Installed launches open the dashboard. A connection is required. The worker never caches private routes. Loading rows respect reduced motion.
+
+### Phase 9.1 - Enter the full price in the editor and choose how many people share it. Totals, CSV price and emails reflect your equal share. Search by payment type. No card credentials or money transfers are involved.

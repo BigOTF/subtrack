@@ -58,7 +58,7 @@ export default function DashboardView({
   const list = tab === 2 ? sorted : tab === 3 ? active : plans;
   const shown = tab
     ? list.filter((p) =>
-        (p.name + " " + p.category).toLowerCase().includes(query.toLowerCase()),
+        (p.name + " " + p.category+" "+(p.payment??"")).toLowerCase().includes(query.toLowerCase()),
       )
     : plans.slice(0, 6);
   return (
@@ -179,7 +179,7 @@ export default function DashboardView({
                   <Search size={18} />
                   <input
                     aria-label="Search"
-                    placeholder="Search services or categories"
+                    placeholder="Search services, categories or payment methods"
                     type="search"
                     className="min-w-0 flex-1 py-2 outline-none placeholder:text-neutral-600"
                     value={query}
@@ -264,7 +264,7 @@ export default function DashboardView({
                       <span className="min-w-0">
                         <b className="block truncate">{p.name}</b>
                         <span className="hidden truncate text-sm text-neutral-600 sm:block">
-                          {p.category}{p.trial&&p.date===dayKey(due(p))?" / Trial":""}
+                          {p.category}{p.payment?" / "+p.payment:""}{(p.split??1)>1?" / 1 of "+p.split:""}{p.trial&&p.date===dayKey(due(p))?" / Trial":""}
                         </span>
                         <span className="block text-sm text-neutral-600 sm:hidden">
                           {p.paused ? "Paused" : date(p)}

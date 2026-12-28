@@ -30,7 +30,7 @@ export function Editor({
   const [currency, change] = useState<Currency>(
     plan ? (plan.currency ?? "USD") : defaultCurrency,
   );
-  const [price, setPrice] = useState(plan?.price.toString() ?? "");
+  const [split,divide]=useState(plan?.split??1);const [payment,pay]=useState(plan?.payment);const [price, setPrice] = useState(plan?String(Number((plan.price*(plan.split??1)).toFixed(2))):"");
   const [suggested, mark] = useState(false);
   function clearSuggestion() {
     if (suggested) setPrice("");
@@ -57,7 +57,7 @@ export function Editor({
             id: plan?.id ?? crypto.randomUUID(),
             name: String(data.get("name")).trim(),
             category: String(data.get("category")).trim(),
-            price: Number(data.get("price")),
+            payment,split,price:Number(data.get("price"))/split,
             date: String(data.get("date")),
             annual,
             paused,
@@ -153,7 +153,11 @@ const value=canvas.toDataURL("image/webp",.75);if(!value.startsWith("data:image/
             }}
           />
         </label>
-        {!annual && (
+        <details open={!!plan?.payment||!!plan?.split&&plan.split>1}><summary className="cursor-pointer text-sm font-medium">Split bill &amp; payment method</summary>
+<label className="block mt-3">People sharing the full price, including you<input type="number" min="1" max="100" required defaultValue={split} onChange={e=>divide(Number(e.target.value))}/></label>
+{split>1&&<p className="text-sm my-2">Your share: {formatPrice(Number(price)/split,currency)}. Only this amount counts toward your budget.</p>}
+<div className="flex flex-wrap gap-2 my-3">{["Bank","Card","Virtual dollar card","Wallet","Other"].map(method=><motion.button type="button" whileTap={{scale:.96}} key={method} aria-pressed={payment===method} className="rounded-xl px-3 py-2 text-sm border border-neutral-300 aria-pressed:bg-teal-800 aria-pressed:text-white" onClick={()=>pay(payment===method?undefined:method)}>{method}</motion.button>)}</div></details>
+{!annual && (
           <PriceSuggestions
             name={service}
             currency={currency}
