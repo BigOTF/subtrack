@@ -2,17 +2,15 @@
 
 [Live site](https://subtrack-tawny.vercel.app) | [Account](https://subtrack-tawny.vercel.app/account)
 
-A personal subscription planner built with Next.js App Router and strict TypeScript.
+Subtrack tracks recurring expenses across currencies. Compare estimated monthly costs with actual payments, check upcoming renewals and see how cancelling or sharing a subscription changes your budget.
 
 **Start here** · [Build roadmap](#build-roadmap) · [Setup](#1-set-up-the-project) · [Demo walkthrough](#4-run-the-dashboard-demo) · [Verification](#5-verification)
 
 ## Portfolio walkthrough
 
-[Try the interactive demo](https://subtrack-tawny.vercel.app/#demo) | [Portfolio prompt](docs/portfolio-prompt.txt) | [Payment comparison](docs/payments.png) | [Renewal forecast](docs/forecast.png)
+[Try the interactive demo](https://subtrack-tawny.vercel.app/#demo) | [Payment comparison](docs/payments.png) | [Renewal forecast](docs/forecast.png)
 
-Subtrack helps people who pay subscriptions in different currencies answer two questions. How much should I set aside each month? How much did I actually pay?
-
-For example, a yearly USD 120 plan adds USD 10 to the monthly estimate. The renewal calendar shows USD 120 when the bill comes due. Recording USD 118 after a discount changes only the payment history. Set the display currency to NGN to compare amounts at the current reference rate.
+A $120 annual subscription adds $10 to the monthly estimate. The calendar shows the full $120 on the renewal date. If a discount brings the payment down to $118, the payment history records that amount. Switch the display currency to naira to compare costs at the current reference rate.
 
 The screenshots use synthetic data. The public demo supports savings simulations. Sign in to record payments and keep personal history.
 
